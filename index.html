@@ -33,29 +33,45 @@
       </aside>
     </div>
   </main>
-  <aside class="contact-rail" aria-label="微信与群聊">
+  <aside class="contact-rail" aria-label="社交与交流群">
     <div class="contact-item" data-contact="personal">
-      <button class="contact-trigger" type="button" aria-expanded="false" aria-controls="contact-personal"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M26 14c0 6-5 10-11 10l-6 3 1-5c-4-2-6-5-6-8C4 8 9 4 15 4s11 4 11 10Z"/><circle cx="11" cy="13" r="1" fill="currentColor" stroke="none"/><circle cx="19" cy="13" r="1" fill="currentColor" stroke="none"/></svg><span>个人微信</span></button>
-      <section id="contact-personal" class="contact-card" aria-label="个人微信" hidden>
-        <h2>个人微信</h2>
+      <button class="contact-trigger" type="button" aria-label="微信" title="微信" aria-expanded="false" aria-controls="contact-personal"><img src="/assets/social/wechat-icon.svg" alt="" width="22" height="22"></button>
+      <section id="contact-personal" class="contact-card" aria-label="微信" hidden>
+        <h2>微信</h2>
         <div class="contact-value" data-slot="wechat-id"></div>
-        <div class="contact-qr" data-slot="wechat-qr" aria-label="个人微信二维码位置留空"></div>
+        <div class="contact-qr" data-slot="wechat-qr" aria-label="微信二维码位置留空"></div>
+      </section>
+    </div>
+    <div class="contact-item" data-contact="xiaohongshu">
+      <button class="contact-trigger" type="button" aria-label="小红书" title="小红书" aria-expanded="false" aria-controls="contact-xiaohongshu"><img src="/assets/social/xiaohongshu-icon.png" alt="" width="22" height="22"></button>
+      <section id="contact-xiaohongshu" class="contact-card" aria-label="小红书" hidden>
+        <h2>小红书</h2>
+        <div class="contact-value" data-slot="xiaohongshu-id"></div>
+        <div class="contact-qr" data-slot="xiaohongshu-qr" aria-label="小红书二维码位置留空"></div>
+      </section>
+    </div>
+    <div class="contact-item" data-contact="douyin">
+      <button class="contact-trigger" type="button" aria-label="抖音" title="抖音" aria-expanded="false" aria-controls="contact-douyin"><img src="/assets/social/douyin-icon.png" alt="" width="22" height="22"></button>
+      <section id="contact-douyin" class="contact-card" aria-label="抖音" hidden>
+        <h2>抖音</h2>
+        <div class="contact-value" data-slot="douyin-id"></div>
+        <div class="contact-qr" data-slot="douyin-qr" aria-label="抖音二维码位置留空"></div>
       </section>
     </div>
     <div class="contact-item" data-contact="wechat-group">
-      <button class="contact-trigger" type="button" aria-expanded="false" aria-controls="contact-wechat-group"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12c0 5-4 8-9 8l-5 3 1-4c-3-2-5-4-5-7 0-5 4-8 9-8s9 3 9 8Z"/><path d="M23 12c4 1 6 4 6 7s-2 6-5 7l1 3-5-2c-4 0-7-2-8-5"/></svg><span>微信群</span></button>
-      <section id="contact-wechat-group" class="contact-card" aria-label="微信群" hidden>
-        <h2>微信群</h2>
+      <button class="contact-trigger" type="button" aria-label="微信交流群" title="微信交流群" aria-expanded="false" aria-controls="contact-wechat-group"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12c0 5-4 8-9 8l-5 3 1-4c-3-2-5-4-5-7 0-5 4-8 9-8s9 3 9 8Z"/><path d="M23 12c4 1 6 4 6 7s-2 6-5 7l1 3-5-2c-4 0-7-2-8-5"/></svg></button>
+      <section id="contact-wechat-group" class="contact-card" aria-label="微信交流群" hidden>
+        <h2>微信交流群</h2>
         <div class="contact-value" data-slot="wechat-group-link"></div>
-        <div class="contact-qr" data-slot="wechat-group-qr" aria-label="微信群二维码位置留空"></div>
+        <div class="contact-qr" data-slot="wechat-group-qr" aria-label="微信交流群二维码位置留空"></div>
       </section>
     </div>
     <div class="contact-item" data-contact="qq-group">
-      <button class="contact-trigger" type="button" aria-expanded="false" aria-controls="contact-qq-group"><span class="qq-symbol" aria-hidden="true">QQ</span><span>QQ群</span></button>
-      <section id="contact-qq-group" class="contact-card" aria-label="QQ群" hidden>
-        <h2>QQ群</h2>
+      <button class="contact-trigger" type="button" aria-label="QQ交流群" title="QQ交流群" aria-expanded="false" aria-controls="contact-qq-group"><span class="qq-symbol" aria-hidden="true">QQ</span></button>
+      <section id="contact-qq-group" class="contact-card" aria-label="QQ交流群" hidden>
+        <h2>QQ交流群</h2>
         <div class="contact-value" data-slot="qq-group-id"></div>
-        <div class="contact-qr" data-slot="qq-group-qr" aria-label="QQ群二维码位置留空"></div>
+        <div class="contact-qr" data-slot="qq-group-qr" aria-label="QQ交流群二维码位置留空"></div>
       </section>
     </div>
   </aside>

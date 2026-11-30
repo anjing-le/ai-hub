@@ -36,22 +36,24 @@ button{font:inherit;color:inherit}button:focus-visible,a:focus-visible,[tabindex
 @media(max-width:480px){.module-nav{gap:8px}.tabs{gap:4px}.tab{padding:11px 10px;font-size:16px}}
 
 
-/* Slim, non-modal contact rail; each item owns its hover/focus panel. */
-.hub{width:calc(100% - 124px);margin-left:32px;margin-right:92px}
-.contact-rail{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:20;width:62px;padding:7px 4px;background:#f2f0eae8;border:1px solid #e2ddd2;border-radius:32px 29px 31px 28px;box-shadow:0 3px 12px #302d2908}
-.contact-item{position:relative}.contact-item+.contact-item{margin-top:4px}
-.contact-trigger{width:100%;min-height:78px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:0;background:transparent;border-radius:24px;color:#69836a;cursor:pointer;transition:background .22s,color .22s}
-.contact-trigger>span:last-child{font-size:14px;line-height:1.3;writing-mode:vertical-rl;text-orientation:upright;letter-spacing:2px}
-.contact-trigger svg{width:27px;height:27px;flex:none}.qq-symbol{font:650 21px/1 system-ui,sans-serif;letter-spacing:-1px}
-.contact-item[data-contact="personal"] .contact-trigger{color:#758e73}
-.contact-item[data-contact="wechat-group"] .contact-trigger{color:#619980}
-.contact-item[data-contact="qq-group"] .contact-trigger{color:#7399b1}
-.contact-trigger:hover,.contact-trigger[aria-expanded="true"]{background:#fffaf0;color:var(--ink)}
-.contact-item::before{content:"";position:absolute;right:100%;top:0;width:15px;height:100%;pointer-events:none}
+
+/* Horizontal social dock, matching anjing.cc's small icons and upward cards. */
+.hub{width:calc(100% - 64px);margin-inline:auto;padding-bottom:112px}
+.module-panel,.cards{min-height:calc(100svh - 218px)}
+.detail{min-height:calc(100svh - 282px)}
+.contact-rail{position:fixed;left:24px;bottom:max(20px,env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:8px;isolation:isolate}
+.contact-item{--social-color:#1aad19;--social-soft:#1aad1914;--social-border:#1aad193d}
+.contact-item[data-contact="xiaohongshu"]{--social-color:#ff2442;--social-soft:#ff244214;--social-border:#ff24423d}
+.contact-item[data-contact="douyin"]{--social-color:#292727;--social-soft:#2927270d;--social-border:#29272730}
+.contact-item[data-contact="qq-group"]{--social-color:#558db0;--social-soft:#558db014;--social-border:#558db03d}
+.contact-trigger{display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:11px;background:#eeece6e8;color:var(--social-color);cursor:pointer;transition:background .22s,transform .22s}
+.contact-trigger img{width:22px;height:22px;border-radius:7px;display:block}.contact-trigger svg{width:25px;height:25px}.qq-symbol{font:650 18px/1 system-ui,sans-serif;letter-spacing:-1px}
+.contact-trigger:hover,.contact-trigger[aria-expanded="true"]{background:var(--social-soft);transform:translateY(-2px)}
+.contact-item::before{content:"";position:absolute;left:0;bottom:100%;width:100%;height:16px;pointer-events:none}
 .contact-item:has(.contact-trigger[aria-expanded="true"])::before{pointer-events:auto}
-.contact-card{position:absolute;right:calc(100% + 14px);top:50%;transform:translateY(-50%);width:min(240px,calc(100vw - 106px));padding:20px;background:var(--paper);border:1px solid #d5ccbe;border-radius:19px 17px 21px 16px;box-shadow:0 8px 24px #302d2917}
-.contact-card h2{font-size:16px;font-weight:550}.contact-value{font-size:14px;line-height:1.6;overflow-wrap:anywhere}.contact-value:not(:empty){margin-top:16px}.contact-qr{min-height:156px}.contact-qr img{display:block;width:100%;height:auto;margin-top:16px}
-.contact-card:not([hidden]){animation:contact-appear .18s ease-out}@keyframes contact-appear{from{opacity:0;translate:5px 0}to{opacity:1;translate:0 0}}
-@media(max-width:800px){.hub{width:calc(100% - 106px);margin-left:20px;margin-right:86px}.contact-rail{right:10px;width:58px}}
-@media(max-width:480px){.hub{width:calc(100% - 96px);margin-left:16px;margin-right:80px}.contact-rail{right:8px;width:54px}.contact-trigger{min-height:76px}.contact-trigger svg{width:24px;height:24px}.contact-card{right:calc(100% + 12px);width:min(240px,calc(100vw - 90px));padding:16px}.contact-qr{min-height:144px}.tabs{gap:4px}.tab{padding:11px 10px}}
+.contact-card{position:absolute;left:0;bottom:calc(100% + 12px);width:min(224px,calc(100vw - 48px));max-height:calc(100svh - 112px);overflow-y:auto;overscroll-behavior:contain;padding:16px;border:1px solid var(--social-border);border-radius:16px;background:var(--paper);box-shadow:0 10px 32px #302d2912,0 6px 18px var(--social-soft)}
+.contact-card h2{font-size:14px;font-weight:550;color:var(--social-color)}.contact-value{font-size:14px;line-height:1.6;overflow-wrap:anywhere}.contact-value:not(:empty){margin-top:14px}.contact-qr{min-height:156px}.contact-qr img{display:block;width:100%;height:auto;margin-top:14px}
+.contact-card:not([hidden]){animation:social-appear .2s ease-out}@keyframes social-appear{from{opacity:0;translate:0 4px}to{opacity:1;translate:0 0}}
+@media(max-width:800px){.module-panel,.cards{min-height:0}.detail{min-height:420px}.hub{width:calc(100% - 40px);margin-inline:auto}.contact-rail{left:20px}}
+@media(max-width:480px){.hub{width:calc(100% - 32px);margin-inline:auto}.contact-rail{left:16px;gap:8px;bottom:max(16px,env(safe-area-inset-bottom))}.contact-card{width:min(224px,calc(100vw - 32px))}}
 @media(prefers-reduced-motion:reduce){.contact-trigger{transition:none}.contact-card:not([hidden]){animation:none}}
