@@ -61,10 +61,7 @@ function render() {
     const line = document.createElement('span');
     line.className = 'column-rule';
     line.setAttribute('aria-hidden', 'true');
-    const mark = document.createElement('span');
-    mark.className = 'toggle-mark';
-    mark.setAttribute('aria-hidden', 'true');
-    toggle.append(title, line, mark);
+    toggle.append(title, line);
     heading.append(toggle);
     const preview = document.createElement('div');
     preview.className = 'overview-card';

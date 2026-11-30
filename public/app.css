@@ -108,3 +108,12 @@ button{font:inherit;color:inherit}button:focus-visible,a:focus-visible,[tabindex
 .bottom-bar .reserved-space{flex:1;min-width:0;min-height:20px}
 @media(max-width:560px){.bottom-bar{gap:12px;margin-top:24px}.bottom-bar .contact-rail{gap:4px}.bottom-bar .contact-trigger{width:34px;height:44px}.bottom-bar .ad-reserve{gap:4px;padding:10px 8px}.bottom-bar .contact-card{width:min(224px,calc(100vw - 32px))}}
 @media(max-width:360px){.bottom-bar .contact-trigger{width:32px}.bottom-bar .contact-rail{gap:2px}}
+
+/* A quiet title row with a full-width horizontal divider underneath. */
+.column-toggle{display:block;min-height:58px;padding:0;text-align:left;border-radius:6px}
+.column-toggle .card-title{display:block;font-size:17px;line-height:1.6;font-weight:600}
+.column-toggle .card-title::before{display:none}
+.column-rule{display:block;width:100%;min-width:0;height:1px;margin-top:16px;background:var(--ink);opacity:.22;border-radius:0;transform:none;transition:opacity .22s,background .22s}
+.column-toggle:hover .column-rule{opacity:.42}
+.column-toggle[aria-expanded="true"] .column-rule{background:var(--accent);opacity:1}
+@media(prefers-reduced-motion:reduce){.column-rule{transition:none}}
