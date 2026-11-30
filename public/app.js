@@ -381,7 +381,8 @@ function buildZoneMain(key, prod, st, nowMs) {
 
 function buildZoneExtra(key, prod, st, nowMs, isOpen) {
   const extra = el('div', 'zone-extra');
-  extra.hidden = !isOpen;
+  extra.inert = !isOpen;
+  extra.setAttribute('aria-hidden', String(!isOpen));
 
   const extraHead = el('div', 'zone-extra-head');
   extraHead.append(el('span', 'zone-extra-title', '近一年分布'));
@@ -588,7 +589,7 @@ function render(animateSwitch = false) {
   function updateExpansion() {
     const active = expandedColumns.get(module);
     columns.style.setProperty('--column-tracks', modules[module].items.map(([id]) =>
-      active ? (id === active ? 'minmax(0, 4fr)' : 'minmax(140px, 1fr)') : 'minmax(0, 1fr)'
+      active ? (id === active ? 'minmax(0, 3.6fr)' : 'minmax(150px, 1fr)') : 'minmax(0, 1fr)'
     ).join(' '));
     columns.querySelectorAll('.module-column').forEach(column => {
       const colId = column.dataset.column;
@@ -599,7 +600,8 @@ function render(animateSwitch = false) {
         column.querySelector('.column-summary').hidden = false;
         column.querySelector('.column-detail').hidden = true;
         column.querySelectorAll('.zone-extra').forEach(extraNode => {
-          extraNode.hidden = !open;
+          extraNode.inert = !open;
+          extraNode.setAttribute('aria-hidden', String(!open));
           if (open) {
             const scroller = extraNode.querySelector('.heatmap-scroll');
             if (scroller && scroller.scrollWidth > scroller.clientWidth) {

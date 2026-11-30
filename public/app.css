@@ -82,18 +82,17 @@ button{font:inherit;color:inherit}button:focus-visible,a:focus-visible,[tabindex
 .reserved-space{flex:1;min-width:0;min-height:20px}
 
 /* Reset monitoring: persistent left summary + progressive right heatmap reveal inside soft pastel zones. */
+.module-column[data-column="reset"] .column-summary{overflow:hidden}
 .reset-summary{font-family:var(--font-ui);font-variant-numeric:tabular-nums;container-type:inline-size;height:100%;display:flex;flex-direction:column;min-width:0}
 .reset-zones{flex:1;display:flex;flex-direction:column;gap:14px;min-height:0}
-.reset-zone{flex:1;border:0;box-shadow:none;border-radius:18px 20px 17px 19px;padding:22px 24px;min-width:0;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch}
+.reset-zone{flex:1;border:0;box-shadow:none;border-radius:18px 20px 17px 19px;padding:22px 24px;min-width:0;min-height:0;display:flex;align-items:stretch;gap:24px;overflow:hidden}
 .reset-zone.is-codex{background:rgba(234,209,139,.17)}
 .reset-zone.is-agy{background:rgba(185,203,215,.19)}
 
-/* Expanded: keep original left block size/content intact, reveal extra heatmap on the right. */
-.module-column.expanded .reset-zone{grid-template-columns:288px minmax(0,1fr);gap:24px}
-
-.zone-main{display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-width:0}
-.zone-extra{display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-width:0;padding-left:24px;border-left:1px solid rgba(48,45,41,.065);animation:extra-reveal .24s ease-out}
-@keyframes extra-reveal{from{opacity:0;translate:6px 0}to{opacity:1;translate:0 0}}
+/* Keep left block width locked at min(100%, 304px) before, during, and after expansion so 0px reflow occurs on any frame. */
+.zone-main{flex:none;width:min(100%,304px);display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-width:0}
+.zone-extra{flex:1 0 420px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-width:0;padding-left:24px;border-left:1px solid rgba(48,45,41,.065);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .16s ease,visibility 0s linear .16s}
+.module-column.expanded .zone-extra{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .24s ease .08s,visibility 0s}
 
 .reset-zone-head{display:flex;align-items:center;gap:10px}
 .reset-product-name{font-family:var(--font-hand);font-size:26px;line-height:1.15;letter-spacing:.02em;color:var(--ink)}
@@ -125,9 +124,9 @@ button{font:inherit;color:inherit}button:focus-visible,a:focus-visible,[tabindex
 .reset-empty-msg{font-size:13.5px;color:var(--muted);line-height:1.6}
 
 /* Right-side revealed heatmap panel. */
-.zone-extra-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;min-height:28px}
+.zone-extra-head{display:flex;align-items:center;justify-content:space-between;gap:10px;white-space:nowrap;min-height:28px}
 .zone-extra-title{font-size:13.5px;font-weight:550;color:#5c564e}
-.heatmap-legend{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:#7c766d}
+.heatmap-legend{display:flex;align-items:center;gap:10px;white-space:nowrap;font-size:12px;color:#7c766d}
 .legend-item{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 .hm-swatch{width:10px;height:10px;border-radius:2.5px;display:inline-block}
 
@@ -151,22 +150,26 @@ button.hm-cell.is-selected{box-shadow:0 0 0 2px var(--ink)}
 .hm-cell.is-split,.hm-swatch.is-split{background:linear-gradient(135deg,#57b968 0 50%,#5a99f2 50% 100%)}
 .hm-cell.is-scheduled,.hm-swatch.is-scheduled{background:#a47cd9}
 
-.zone-extra-foot{display:flex;align-items:center;min-height:24px;font-size:13.5px;line-height:1.55;color:var(--ink)}
+.zone-extra-foot{display:flex;align-items:center;min-height:24px;font-size:13.5px;line-height:1.55;color:var(--ink);white-space:nowrap}
 
 /* Narrowed side column when sibling expands. */
 @container (max-width:265px){
-  .reset-zone{padding:16px}
+  .reset-zone{padding:14px}
   .zone-main{gap:12px}
-  .product-brand-icon{width:36px;height:36px}
-  .reset-product-name{font-size:22px}
-  .status-hero-text{font-size:20px}
-  .zone-fact-line{font-size:12.5px}
+  .product-brand{gap:6px}
+  .product-brand-icon{width:30px;height:30px}
+  .reset-product-name{font-size:18px}
+  .status-hero-text{font-size:18px}
+  .zone-fact-line{font-size:12px}
 }
 
-/* Medium container width when expanded on smaller laptops/tablets. */
-@container (max-width:680px){
-  .module-column.expanded .reset-zone{grid-template-columns:minmax(0,1fr);gap:16px}
-  .zone-extra{padding-left:0;padding-top:14px;border-left:0;border-top:1px solid rgba(48,45,41,.07)}
+/* Smaller viewports (<1080px): stack vertically only when expanded, hide when collapsed. */
+@media(max-width:1080px){
+  .reset-zone{flex-direction:column;gap:16px}
+  .zone-main{width:100%}
+  .module-column:not(.expanded) .zone-extra{display:none}
+  .module-column.expanded .zone-extra{flex:none;width:100%;padding-left:0;padding-top:14px;border-left:0;border-top:1px solid rgba(48,45,41,.07)}
+  .zone-extra-head,.heatmap-legend,.zone-extra-foot{white-space:normal;flex-wrap:wrap}
 }
 
 @media(max-width:1100px){.cards.library{grid-template-columns:repeat(2,minmax(0,1fr));height:auto}}
@@ -175,9 +178,7 @@ button.hm-cell.is-selected{box-shadow:0 0 0 2px var(--ink)}
   .cards,.cards.news{grid-template-columns:minmax(0,1fr);height:auto;min-height:0}
   .module-column,.overview-card{height:auto}
   .overview-card{min-height:200px}
-  .column-summary,.column-detail{overflow:visible}
-  .module-column.expanded .reset-zone{grid-template-columns:minmax(0,1fr);gap:16px}
-  .zone-extra{padding-left:0;padding-top:14px;border-left:0;border-top:1px solid rgba(48,45,41,.07)}
+  .column-summary,.column-detail,.module-column[data-column="reset"] .column-summary{overflow:visible}
   .heatmap-scroll{overflow-x:auto;scrollbar-width:thin;padding-bottom:4px}
   .heatmap-board{min-width:500px}
 }
