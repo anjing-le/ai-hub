@@ -1,6 +1,6 @@
 # AI Hub
 
-安静的 AI 门户。当前为只有暖米白纸张纹理的纯前端空白页，栏目及内容由用户逐步规划。重置监控是第一个候选模块，当前未接入。
+安静的 AI 门户。当前为暖米白蜡笔风格的双 Tab 交互框架，业务内容留空，栏目及内容由用户逐步规划。重置监控是第一个候选模块，当前未接入。
 
 - GitHub： https://github.com/anjing-le/ai-hub
 - 本地目录：`/Users/lvxianghe/project/anjing/ai-hub.anjing.cc`
@@ -32,4 +32,6 @@ npm run dev
 
 代码发布和监控数据刷新是两件事。当前已准备代码发布链路，数据采集、定时任务和监控 UI 均未启用。候选来源、限制和后续验收点见 `docs/reference-sources.md`。
 
-视觉规范见 `docs/design.md`。当前 body 为空，无可见文字、页头、页脚、图标或装饰组件。
+视觉规范见 `docs/design.md`。包含 AI 时报、AI 经验库及分类空卡片，点击查看空白详情；广告、微信和二维码位已预留。无页头、页脚或虚构数据。
+
+交互代码在 `public/app.js`，样式在 `public/app.css`。`data-summary-slot` 与 `data-content-slot` 为后续内容接入点；`data-slot` 标识广告和联系位置。路由示例：`#news/reset`、`#library/prompts`。不支持 JS 时目前没有交互内容。

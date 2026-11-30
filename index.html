@@ -9,29 +9,31 @@
   <link rel="canonical" href="https://ai-hub.anjing.cc/">
   <link rel="icon" href="data:,">
   <title>AI Hub · 安静</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --paper: #FBFAF6;
-      --ink: #26231f;
-      --yolk: #ead18b;
-      --sage: #b9c5a6;
-      --peach: #edc9ba;
-      --mist: #b9cbd7;
-      --lavender: #cec3dd;
-      background: var(--paper);
-    }
-    html, body { margin: 0; min-height: 100%; }
-    body { min-height: 100svh; background: var(--paper); }
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      opacity: .14;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cfilter id='paper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.68 .26' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath fill='%238c806b' filter='url(%23paper)' opacity='.55' d='M0 0h240v240H0z'/%3E%3C/svg%3E");
-    }
-  </style>
+  <link rel="stylesheet" href="/app.css">
+  <script type="module" src="/app.js"></script>
 </head>
-<body></body>
+<body>
+  <main class="hub">
+    <nav class="module-nav" aria-label="门户模块">
+      <div class="tabs" role="tablist" aria-label="内容模块">
+        <button id="tab-news" class="tab" role="tab" aria-selected="true" aria-controls="module-panel" data-module="news">AI 时报</button>
+        <button id="tab-library" class="tab" role="tab" aria-selected="false" aria-controls="module-panel" tabindex="-1" data-module="library">AI 经验库</button>
+      </div>
+    </nav>
+    <div class="layout">
+      <section id="module-panel" class="module-panel" role="tabpanel" aria-labelledby="tab-news" tabindex="-1"></section>
+      <aside class="cooperation" aria-label="合作与联系">
+        <section class="reserve ad-reserve" aria-labelledby="ad-title" data-slot="sidebar-ad">
+          <h2 id="ad-title">广告位</h2>
+          <div class="reserved-space" aria-label="广告内容留空"></div>
+        </section>
+        <section class="reserve contact-reserve" aria-labelledby="contact-title" data-slot="contact">
+          <h2 id="contact-title">联系与合作</h2>
+          <div class="contact-row"><span>微信</span><div class="wechat-value" data-slot="wechat-id"></div></div>
+          <div class="qr-space" data-slot="wechat-qr" aria-label="微信二维码位置留空"></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+</body>
 </html>
