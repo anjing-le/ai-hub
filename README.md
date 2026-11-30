@@ -50,4 +50,4 @@ npm run dev
 
 ## 数据源
 
-当前来源已清空（0个），后续在本聊天逐项重新积累。来源与栏目映射见 [数据源清单](docs/data-sources.md)，机器清单为 [public/data/sources.json](public/data/sources.json)。当前只登记来源，未启用自动采集。运行 `npm run check:sources` 校验；构建时也会执行。
+当前收录用户指定的两个重置监控来源，其他栏目为空；后续在本聊天逐项积累。来源与栏目映射见 [数据源清单](docs/data-sources.md)，机器清单为 [public/data/sources.json](public/data/sources.json)。当前只登记来源，未启用自动采集。运行 `npm run check:sources` 校验；构建时也会执行。

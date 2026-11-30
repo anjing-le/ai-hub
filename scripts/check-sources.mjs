@@ -6,7 +6,7 @@ const expected = ['news/reset', 'news/updates', 'news/rankings', 'library/prompt
 assert.deepEqual(data.categories.map(c => c.id), expected, '来源栏目须与页面栏目一致');
 const ids = new Set(data.sources.map(s => s.id));
 assert.equal(ids.size, data.sources.length, '来源 ID 重复');
-const states = new Set(['http_json_verified', 'http_feed_verified', 'http_page_verified', 'http_shell_only', 'web_read_verified', 'github_metadata_verified']);
+const states = new Set(['user_provided_pending', 'http_json_verified', 'http_feed_verified', 'http_page_verified', 'http_shell_only', 'web_read_verified', 'github_metadata_verified']);
 for (const source of data.sources) {
   for (const key of ['id', 'name', 'category', 'publisherType', 'provides', 'limitations', 'reusePolicy']) assert.ok(source[key]?.trim(), `${source.id}: 缺少 ${key}`);
   for (const key of ['url', 'updateUrl']) {

@@ -5,7 +5,10 @@
     {
       "id": "news/reset",
       "name": "重置监控",
-      "sourceIds": []
+      "sourceIds": [
+        "didcodexreset",
+        "agyreset"
+      ]
     },
     {
       "id": "news/updates",
@@ -38,7 +41,37 @@
       "sourceIds": []
     }
   ],
-  "sources": [],
+  "sources": [
+    {
+      "id": "didcodexreset",
+      "name": "Did Codex Reset",
+      "category": "news/reset",
+      "url": "https://didcodexreset.com/zh.html",
+      "publisherType": "第三方重置信号汇总",
+      "provides": "Codex 重置信息来源",
+      "method": "web",
+      "updateUrl": "https://didcodexreset.com/zh.html",
+      "verification": "user_provided_pending",
+      "limitations": "用户指定来源，已确认收录；本轮未重新核验接口与再发布条件，尚未接入自动监控。",
+      "reusePolicy": "先登记原站链接；后续内容与数据接入时核实来源标注及使用条件。",
+      "monitoringEnabled": false
+    },
+    {
+      "id": "agyreset",
+      "name": "Agy Reset",
+      "category": "news/reset",
+      "url": "https://agyreset.com/zh",
+      "publisherType": "第三方重置信号汇总",
+      "provides": "Antigravity 重置信息来源",
+      "method": "web",
+      "updateUrl": "https://agyreset.com/zh",
+      "verification": "user_provided_pending",
+      "limitations": "用户指定来源，已确认收录；本轮未重新核验接口与再发布条件，尚未接入自动监控。",
+      "reusePolicy": "先登记原站链接；后续内容与数据接入时核实来源标注及使用条件。",
+      "monitoringEnabled": false
+    }
+  ],
   "evidenceFiles": [],
-  "resetOn": "2026-11-30"
+  "resetOn": "2026-11-30",
+  "updatedOn": "2026-11-30"
 }
