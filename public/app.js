@@ -61,14 +61,6 @@ function el(tag, className, text) {
   return node;
 }
 
-function extLink(label, href, className = 'reset-link') {
-  const a = el('a', className, label);
-  a.href = href;
-  a.target = '_blank';
-  a.rel = 'noopener noreferrer';
-  return a;
-}
-
 function getZonedParts(input) {
   const ms = typeof input === 'number' ? input : Date.parse(input || '');
   if (!Number.isFinite(ms)) return null;
@@ -168,12 +160,7 @@ function evaluateFreshness(data, nowMs) {
   const snapshotMs = candidates.length ? Math.min(...candidates) : Date.parse(data.syncedAt || '');
   const ageHours = Number.isFinite(snapshotMs) ? Math.max(0, (nowMs - snapshotMs) / 3600000) : Infinity;
   const expireHours = data.staleExpireHours || 6;
-  return {
-    snapshotMs,
-    snapshotIso: Number.isFinite(snapshotMs) ? new Date(snapshotMs).toISOString() : null,
-    ageHours,
-    isExpired: ageHours >= expireHours
-  };
+  return { isExpired: ageHours >= expireHours };
 }
 
 function deriveAlertState(prod, freshness, nowMs) {
@@ -214,126 +201,19 @@ function createAlertBadge(alertState) {
   return pill;
 }
 
-function renderResetSummary(container) {
-  container.replaceChildren();
-  const wrap = el('div', 'reset-summary');
-
-  if (resetState.status === 'loading') {
-    wrap.append(el('p', 'reset-empty-msg', '正在读取监控状态…'));
-    container.append(wrap);
-    return;
-  }
-
-  if (resetState.status === 'error' || !resetState.data) {
-    const zone = el('div', 'reset-zone is-codex');
-    zone.append(
-      el('div', 'reset-empty-msg', '当前未能读取重置快照，暂无法判断最新预警。'),
-      el('div', 'reset-inline-links')
-    );
-    zone.lastChild.append(
-      extLink('Did Codex Reset', 'https://didcodexreset.com/zh.html'),
-      el('span', 'link-sep', '·'),
-      extLink('Agy Reset', 'https://agyreset.com/zh')
-    );
-    wrap.append(zone);
-    container.append(wrap);
-    return;
-  }
-
-  const nowMs = Date.now();
-  const { data } = resetState;
-  const freshness = evaluateFreshness(data, nowMs);
-  const zonesWrap = el('div', 'reset-zones');
-
-  for (const key of ['codex', 'agy']) {
-    const prod = data.products[key];
-    const st = deriveAlertState(prod, freshness, nowMs);
-    const zone = el('section', `reset-zone is-${key}`);
-    zone.setAttribute('aria-label', `${prod.name} 最新监控状态`);
-
-    const head = el('div', 'reset-zone-head');
-    head.append(createProductBrand(prod, 'reset-product-name'), createAlertBadge(st));
-    zone.append(head);
-
-    const hero = el('div', 'reset-hero');
-    const footMeta = el('div', 'reset-zone-meta');
-
-    if (st.activePending) {
-      const eyebrow = el('div', 'reset-eyebrow is-upcoming');
-      eyebrow.append(
-        el('span', '', '预计下次'),
-        el('span', `type-tag is-${resetTypeTone(st.activePending.resetType)}`, formatResetType(st.activePending.resetType))
-      );
-      const winEnd = st.activePending.scheduleWindow?.endAt;
-      const remainHrs = winEnd ? Math.max(1, Math.ceil((Date.parse(winEnd) - nowMs) / 3600000)) : null;
-      const heroMainText = st.activePending.schedulePrecision === 'datetime' && remainHrs
-        ? `约 ${remainHrs} 小时内`
-        : '排期进行中';
-      hero.append(
-        eyebrow,
-        el('div', 'reset-hero-primary is-upcoming', heroMainText),
-        el('div', 'reset-hero-sub', formatUpcomingEta(st.activePending, nowMs))
-      );
-      if (st.latest) {
-        const lastMetaRow = el('div', 'reset-meta-item');
-        lastMetaRow.append(
-          el('span', 'reset-meta-label', '上次完成'),
-          el('span', 'reset-meta-val', `${formatSlashDateTime(st.latest.time)}（${formatRelativeDays(st.latest.time, nowMs)}）`)
-        );
-        footMeta.append(lastMetaRow);
-      }
-      const modelLabel = key === 'agy' ? formatModelScope(st.activePending.modelScope, st.activePending.modelIds) : '';
-      const planLabel = formatPlans(st.activePending.plans);
-      const scopeParts = [modelLabel, planLabel].filter(Boolean);
-      const scopeRow = el('div', 'reset-meta-item');
-      scopeRow.append(
-        el('span', 'reset-meta-label', '重置范围'),
-        el('span', 'reset-meta-val', scopeParts.length ? scopeParts.join(' · ') : '未指明')
-      );
-      footMeta.append(scopeRow);
-    } else if (st.latest) {
-      const eyebrow = el('div', 'reset-eyebrow');
-      eyebrow.append(
-        el('span', 'reset-eyebrow-label', '最近完成'),
-        el('span', `type-tag is-${resetTypeTone(st.latest.resetType)}`, formatResetType(st.latest.resetType))
-      );
-      const relHero = formatRelativeDays(st.latest.time, nowMs, true) || '已记录';
-      hero.append(
-        eyebrow,
-        el('div', 'reset-hero-primary', relHero),
-        el('div', 'reset-hero-sub', `${formatSlashDateTime(st.latest.time)}（UTC+8）`)
-      );
-      if (st.activeElapsed) {
-        const elapsedItem = el('div', 'reset-meta-item is-warn');
-        elapsedItem.append(
-          el('span', 'reset-meta-label', '排期状态'),
-          el('span', 'reset-meta-val', '原排期已过点，待公开确认')
-        );
-        footMeta.append(elapsedItem);
-      }
-      const modelLabel = key === 'agy' ? formatModelScope(st.latest.modelScope, st.latest.modelIds) : '';
-      const planLabel = formatPlans(st.latest.plans);
-      const scopeParts = [modelLabel, planLabel].filter(Boolean);
-      const scopeItem = el('div', 'reset-meta-item');
-      scopeItem.append(
-        el('span', 'reset-meta-label', '重置范围'),
-        el('span', 'reset-meta-val', scopeParts.length ? scopeParts.join(' · ') : '未指明')
-      );
-      footMeta.append(scopeItem);
-    } else {
-      hero.append(el('div', 'reset-hero-sub', '暂无公开记录'));
-    }
-
-    zone.append(hero);
-    if (footMeta.childNodes.length) zone.append(footMeta);
-    zonesWrap.append(zone);
-  }
-
-  wrap.append(zonesWrap);
-  container.append(wrap);
+function createProductBrand(prod) {
+  const brand = el('span', 'product-brand');
+  const icon = el('img', 'product-brand-icon');
+  icon.src = `/assets/brands/${prod.id === 'agy' ? 'antigravity' : 'codex'}-crayon-v2.png`;
+  icon.alt = '';
+  icon.width = 44;
+  icon.height = 44;
+  icon.decoding = 'async';
+  brand.append(icon, el('span', 'reset-product-name', prod.name));
+  return brand;
 }
 
-// Compute 53-week calendar grid in Asia/Shanghai (UTC+8, fixed offset +8h, no DST).
+// Compute 53-week calendar grid in Asia/Shanghai (UTC+8).
 function buildHeatmapModel(prod, nowMs) {
   const TZ_OFFSET_MS = 8 * 3600000;
   const shiftedNow = new Date(nowMs + TZ_OFFSET_MS);
@@ -342,7 +222,7 @@ function buildHeatmapModel(prod, nowMs) {
     shiftedNow.getUTCMonth(),
     shiftedNow.getUTCDate()
   );
-  const todayDow = new Date(todayUtcMidnight).getUTCDay(); // 0=Sun..6=Sat
+  const todayDow = new Date(todayUtcMidnight).getUTCDay();
   const currentWeekSunday = todayUtcMidnight - todayDow * DAY_MS;
   const startSunday = currentWeekSunday - (HEATMAP_WEEKS - 1) * 7 * DAY_MS;
 
@@ -354,18 +234,10 @@ function buildHeatmapModel(prod, nowMs) {
     return `${y}-${m}-${day}`;
   };
 
-  const todayKey = fmtKey(todayUtcMidnight);
-  const startKey = fmtKey(startSunday);
-
   const byDate = new Map();
-  let signalCountInWindow = 0;
-
   for (const ev of prod.events || []) {
     const key = dateKeyInTz(ev.time);
     if (!key) continue;
-    if (key >= startKey && key <= todayKey && ev.state === 'completed') {
-      signalCountInWindow++;
-    }
     if (!byDate.has(key)) byDate.set(key, []);
     byDate.get(key).push(ev);
   }
@@ -377,13 +249,11 @@ function buildHeatmapModel(prod, nowMs) {
   for (let col = 0; col < HEATMAP_WEEKS; col++) {
     for (let row = 0; row < 7; row++) {
       const utcDayMs = startSunday + (col * 7 + row) * DAY_MS;
-      const d = new Date(utcDayMs);
       const key = fmtKey(utcDayMs);
       const isFuture = utcDayMs > todayUtcMidnight;
       const dayEvents = byDate.get(key) || [];
 
       if (row === 0) {
-        // Place month marker on the week containing the 1st of a month, avoiding right-edge clipping.
         let firstOfMonth = null;
         for (let offset = 0; offset < 7; offset++) {
           const candMs = utcDayMs + offset * DAY_MS;
@@ -426,82 +296,144 @@ function buildHeatmapModel(prod, nowMs) {
     }
   }
 
-  return { cells, monthMarkers, signalCountInWindow };
+  return { cells, monthMarkers };
 }
 
-function renderInspectStrip(stripNode, prod, dayKey, events, isDefaultLatest, nowMs) {
+function renderExtraInspect(stripNode, prod, events, isComplementary, complementaryLabel, nowMs) {
   stripNode.replaceChildren();
   if (!events || !events.length) {
-    stripNode.append(el('span', 'inspect-muted', '暂无重置记录'));
+    stripNode.append(el('span', 'inspect-muted', '悬停或点选色块可查看当日记录'));
+    return;
+  }
+  const primary = events[0];
+  if (isComplementary) {
+    stripNode.append(
+      el('span', 'reset-meta-label', complementaryLabel),
+      el('span', 'reset-meta-val', `${formatSlashDateTime(primary.time)}（${formatRelativeDays(primary.time, nowMs)} · UTC+8）`)
+    );
     return;
   }
 
-  const primary = events[0];
-  const prefix = isDefaultLatest ? '最近：' : `${dayKey}：`;
-  stripNode.append(el('span', 'inspect-prefix', prefix));
-  stripNode.append(el('span', 'inspect-time', formatSlashDateTime(primary.time)));
-
-  const rel = formatRelativeDays(primary.time, nowMs);
-  stripNode.append(el('span', 'rel-time', rel && isDefaultLatest ? `（${rel} · UTC+8）` : '（UTC+8）'));
-
-  stripNode.append(
+  const left = el('div', 'inspect-selected-left');
+  left.append(
+    el('span', 'inspect-time', `${formatSlashDateTime(primary.time)}（UTC+8）`),
     el('span', `type-tag is-${primary.state !== 'completed' ? 'purple' : resetTypeTone(primary.resetType)}`, formatResetType(primary.resetType))
   );
-
   if (events.length > 1) {
-    stripNode.append(el('span', 'inspect-extra', `当日共 ${events.length} 条`));
+    left.append(el('span', 'inspect-extra', `当日 ${events.length} 次`));
   }
 
   const modelLabel = prod.id === 'agy' ? formatModelScope(primary.modelScope, primary.modelIds) : '';
   const planLabel = formatPlans(primary.plans);
-  const scopeStr = [modelLabel, planLabel].filter(Boolean).join(' · ');
-  stripNode.append(el('span', 'scope-note', `重置范围：${scopeStr || '未指明'}`));
+  const scopeStr = [modelLabel, planLabel].filter(Boolean).join(' · ') || '未指明';
+  const right = el('span', 'inspect-scope', `重置范围：${scopeStr}`);
 
-  const links = el('span', 'inspect-links');
-  const postHref = primary.postUrl || primary.schedulePostUrl;
-  if (postHref) {
-    links.append(extLink('𝕏 原帖', postHref));
-  } else if (primary.origin === 'operator') {
-    links.append(el('span', 'inspect-muted', '人工确认'));
-  }
-  if (primary.detailUrl) {
-    if (links.childNodes.length) links.append(el('span', 'link-sep', '·'));
-    links.append(extLink('记录', primary.detailUrl));
-  }
-  if (links.childNodes.length) stripNode.append(links);
+  stripNode.append(left, right);
 }
 
-function createProductBrand(prod, nameClass) {
-  const brand = el('span', 'product-brand');
-  const icon = el('img', 'product-brand-icon');
-  icon.src = `/assets/brands/${prod.id === 'agy' ? 'antigravity' : 'codex'}-crayon-v2.png`;
-  icon.alt = '';
-  icon.width = 44;
-  icon.height = 44;
-  icon.decoding = 'async';
-  brand.append(icon, el('span', nameClass, prod.name));
-  return brand;
+function buildZoneMain(key, prod, st, nowMs) {
+  const main = el('div', 'zone-main');
+
+  const head = el('div', 'reset-zone-head');
+  head.append(createProductBrand(prod), createAlertBadge(st));
+  main.append(head);
+
+  const hero = el('div', 'reset-hero');
+  const footMeta = el('div', 'reset-zone-meta');
+
+  if (st.activePending) {
+    const eyebrow = el('div', 'reset-eyebrow is-upcoming');
+    eyebrow.append(
+      el('span', '', '预计下次'),
+      el('span', `type-tag is-${resetTypeTone(st.activePending.resetType)}`, formatResetType(st.activePending.resetType))
+    );
+    const winEnd = st.activePending.scheduleWindow?.endAt;
+    const remainHrs = winEnd ? Math.max(1, Math.ceil((Date.parse(winEnd) - nowMs) / 3600000)) : null;
+    const heroMainText = st.activePending.schedulePrecision === 'datetime' && remainHrs
+      ? `约 ${remainHrs} 小时内`
+      : '排期进行中';
+    hero.append(
+      eyebrow,
+      el('div', 'reset-hero-primary is-upcoming', heroMainText),
+      el('div', 'reset-hero-sub', formatUpcomingEta(st.activePending, nowMs))
+    );
+    if (st.latest) {
+      const lastMetaRow = el('div', 'reset-meta-item');
+      lastMetaRow.append(
+        el('span', 'reset-meta-label', '上次完成'),
+        el('span', 'reset-meta-val', `${formatSlashDateTime(st.latest.time)}（${formatRelativeDays(st.latest.time, nowMs)}）`)
+      );
+      footMeta.append(lastMetaRow);
+    }
+    const modelLabel = key === 'agy' ? formatModelScope(st.activePending.modelScope, st.activePending.modelIds) : '';
+    const planLabel = formatPlans(st.activePending.plans);
+    const scopeParts = [modelLabel, planLabel].filter(Boolean);
+    const scopeRow = el('div', 'reset-meta-item');
+    scopeRow.append(
+      el('span', 'reset-meta-label', '重置范围'),
+      el('span', 'reset-meta-val', scopeParts.length ? scopeParts.join(' · ') : '未指明')
+    );
+    footMeta.append(scopeRow);
+  } else if (st.latest) {
+    const eyebrow = el('div', 'reset-eyebrow');
+    eyebrow.append(
+      el('span', 'reset-eyebrow-label', '最近完成'),
+      el('span', `type-tag is-${resetTypeTone(st.latest.resetType)}`, formatResetType(st.latest.resetType))
+    );
+    const relHero = formatRelativeDays(st.latest.time, nowMs, true) || '已记录';
+    hero.append(
+      eyebrow,
+      el('div', 'reset-hero-primary', relHero),
+      el('div', 'reset-hero-sub', `${formatSlashDateTime(st.latest.time)}（UTC+8）`)
+    );
+    if (st.activeElapsed) {
+      const elapsedItem = el('div', 'reset-meta-item is-warn');
+      elapsedItem.append(
+        el('span', 'reset-meta-label', '排期状态'),
+        el('span', 'reset-meta-val', '原排期已过点，待公开确认')
+      );
+      footMeta.append(elapsedItem);
+    }
+    const modelLabel = key === 'agy' ? formatModelScope(st.latest.modelScope, st.latest.modelIds) : '';
+    const planLabel = formatPlans(st.latest.plans);
+    const scopeParts = [modelLabel, planLabel].filter(Boolean);
+    const scopeItem = el('div', 'reset-meta-item');
+    scopeItem.append(
+      el('span', 'reset-meta-label', '重置范围'),
+      el('span', 'reset-meta-val', scopeParts.length ? scopeParts.join(' · ') : '未指明')
+    );
+    footMeta.append(scopeItem);
+  } else {
+    hero.append(el('div', 'reset-hero-sub', '暂无公开记录'));
+  }
+
+  main.append(hero);
+  if (footMeta.childNodes.length) main.append(footMeta);
+  return main;
 }
 
-function renderProductHeatmapZone(prod, freshness, nowMs) {
-  const st = deriveAlertState(prod, freshness, nowMs);
+function buildZoneExtra(key, prod, st, nowMs, isOpen) {
+  const extra = el('div', 'zone-extra');
+  extra.hidden = !isOpen;
+
+  const extraHead = el('div', 'zone-extra-head');
+  extraHead.append(el('span', 'zone-extra-title', '近一年分布'));
+
+  const legend = el('div', 'heatmap-legend');
+  const legendItems = key === 'codex'
+    ? [['is-global', '全局重置'], ['is-banked', '重置卡'], ['is-split', '全局+卡'], ['is-scheduled', '计划']]
+    : [['is-global', '全局重置'], ['is-scheduled', '计划']];
+  for (const [cls, text] of legendItems) {
+    const item = el('span', 'legend-item');
+    item.append(el('span', `hm-swatch ${cls}`), document.createTextNode(text));
+    legend.append(item);
+  }
+  extraHead.append(legend);
+
   const model = buildHeatmapModel(prod, nowMs);
-  const zone = el('section', `reset-zone reset-heatmap-zone is-${prod.id}`);
-  zone.setAttribute('aria-label', `${prod.name} 重置热力图`);
-
-  const head = el('div', 'heatmap-head');
-  const titleWrap = el('h3', 'heatmap-title');
-  titleWrap.append(
-    createProductBrand(prod, 'heatmap-brand'),
-    el('span', 'heatmap-sub', '重置热力图')
-  );
-  head.append(titleWrap, createAlertBadge(st));
-  zone.append(head);
-
   const boardScroll = el('div', 'heatmap-scroll');
   const board = el('div', 'heatmap-board');
 
-  // Month header row
   const monthRow = el('div', 'heatmap-months');
   for (const m of model.monthMarkers) {
     const lbl = el('span', 'heatmap-month', m.label);
@@ -509,7 +441,6 @@ function renderProductHeatmapZone(prod, freshness, nowMs) {
     monthRow.append(lbl);
   }
 
-  // Weekday labels + 53x7 cells
   const bodyRow = el('div', 'heatmap-body');
   const weekdays = el('div', 'heatmap-weekdays');
   weekdays.setAttribute('aria-hidden', 'true');
@@ -518,20 +449,32 @@ function renderProductHeatmapZone(prod, freshness, nowMs) {
   }
 
   const grid = el('div', 'heatmap-grid');
-  const strip = el('div', 'heatmap-inspect');
+  const strip = el('div', 'zone-extra-foot');
 
-  const defaultDayCell = [...model.cells].reverse().find(c => c.events.length > 0) || null;
+  // Complementary default fact in newly revealed space (e.g. last global reset when latest was banked, or last all-models reset on Agy).
+  let compRecord = null;
+  let compLabel = '';
+  if (key === 'codex' && st.latest?.resetType === 'banked' && prod.latestGlobal) {
+    compRecord = prod.latestGlobal;
+    compLabel = '上次全局重置';
+  } else if (key === 'agy' && st.latest?.modelScope !== 'all_models') {
+    const allModelsEv = (prod.events || []).find(e => e.state === 'completed' && e.modelScope === 'all_models');
+    if (allModelsEv) {
+      compRecord = allModelsEv;
+      compLabel = '上次全模型重置';
+    }
+  }
+
   let activeLockedNode = null;
-
-  const showDefaultOrLocked = () => {
+  const refreshStrip = () => {
     const lockedKey = resetState.lockedDayByProduct[prod.id];
     const lockedCell = lockedKey ? model.cells.find(c => c.key === lockedKey && c.events.length) : null;
     if (lockedCell) {
-      renderInspectStrip(strip, prod, lockedCell.key, lockedCell.events, false, nowMs);
-    } else if (defaultDayCell) {
-      renderInspectStrip(strip, prod, defaultDayCell.key, defaultDayCell.events, true, nowMs);
+      renderExtraInspect(strip, prod, lockedCell.events, false, '', nowMs);
+    } else if (compRecord) {
+      renderExtraInspect(strip, prod, [compRecord], true, compLabel, nowMs);
     } else {
-      renderInspectStrip(strip, prod, '', [], true, nowMs);
+      renderExtraInspect(strip, prod, [], false, '', nowMs);
     }
   };
 
@@ -552,19 +495,17 @@ function renderProductHeatmapZone(prod, freshness, nowMs) {
       }
       node.addEventListener('pointerenter', () => {
         if (!resetState.lockedDayByProduct[prod.id]) {
-          renderInspectStrip(strip, prod, cell.key, cell.events, false, nowMs);
+          renderExtraInspect(strip, prod, cell.events, false, '', nowMs);
         }
       });
       node.addEventListener('pointerleave', () => {
-        if (!resetState.lockedDayByProduct[prod.id]) {
-          showDefaultOrLocked();
-        }
+        if (!resetState.lockedDayByProduct[prod.id]) refreshStrip();
       });
       node.addEventListener('focus', () => {
-        renderInspectStrip(strip, prod, cell.key, cell.events, false, nowMs);
+        renderExtraInspect(strip, prod, cell.events, false, '', nowMs);
       });
       node.addEventListener('blur', () => {
-        showDefaultOrLocked();
+        refreshStrip();
       });
       node.addEventListener('click', () => {
         if (resetState.lockedDayByProduct[prod.id] === cell.key) {
@@ -577,39 +518,34 @@ function renderProductHeatmapZone(prod, freshness, nowMs) {
           node.classList.add('is-selected');
           activeLockedNode = node;
         }
-        showDefaultOrLocked();
+        refreshStrip();
       });
     }
     grid.append(node);
   }
 
-  showDefaultOrLocked();
+  refreshStrip();
   bodyRow.append(weekdays, grid);
   board.append(monthRow, bodyRow);
   boardScroll.append(board);
-  zone.append(boardScroll, strip);
-
-  requestAnimationFrame(() => {
-    if (boardScroll.scrollWidth > boardScroll.clientWidth) {
-      boardScroll.scrollLeft = boardScroll.scrollWidth;
-    }
-  });
-
-  return zone;
+  extra.append(extraHead, boardScroll, strip);
+  return extra;
 }
 
-function renderResetDetail(container) {
+function renderResetUnified(container, isOpen) {
   container.replaceChildren();
-  const wrap = el('div', 'reset-detail');
+  const wrap = el('div', 'reset-summary');
 
   if (resetState.status === 'loading') {
-    wrap.append(el('p', 'reset-empty-msg', '正在读取热力图数据…'));
+    wrap.append(el('p', 'reset-empty-msg', '正在读取监控状态…'));
     container.append(wrap);
     return;
   }
 
   if (resetState.status === 'error' || !resetState.data) {
-    wrap.append(el('p', 'reset-empty-msg', '当前未能读取热力图快照，请稍后重试或访问原汇总站。'));
+    const zone = el('div', 'reset-zone is-codex');
+    zone.append(el('div', 'reset-empty-msg', '当前未能读取重置快照，暂无法判断最新预警。'));
+    wrap.append(zone);
     container.append(wrap);
     return;
   }
@@ -617,37 +553,30 @@ function renderResetDetail(container) {
   const nowMs = Date.now();
   const { data } = resetState;
   const freshness = evaluateFreshness(data, nowMs);
+  const zonesWrap = el('div', 'reset-zones');
 
-  const zones = el('div', 'reset-heatmap-stack');
-  zones.append(
-    renderProductHeatmapZone(data.products.codex, freshness, nowMs),
-    renderProductHeatmapZone(data.products.agy, freshness, nowMs)
-  );
-
-  const bottom = el('div', 'heatmap-footer');
-  const legend = el('div', 'heatmap-legend');
-  const legendItems = [
-    ['is-global', '全局重置'],
-    ['is-banked', '重置卡'],
-    ['is-split', '全局 + 重置卡'],
-    ['is-scheduled', '计划']
-  ];
-  for (const [cls, text] of legendItems) {
-    const item = el('span', 'legend-item');
-    item.append(el('span', `hm-swatch ${cls}`), document.createTextNode(text));
-    legend.append(item);
+  for (const key of ['codex', 'agy']) {
+    const prod = data.products[key];
+    const st = deriveAlertState(prod, freshness, nowMs);
+    const zone = el('section', `reset-zone is-${key}`);
+    zone.setAttribute('aria-label', `${prod.name} 重置监控`);
+    zone.append(
+      buildZoneMain(key, prod, st, nowMs),
+      buildZoneExtra(key, prod, st, nowMs, isOpen)
+    );
+    zonesWrap.append(zone);
   }
 
-  bottom.append(legend);
-  wrap.append(zones, bottom);
+  wrap.append(zonesWrap);
   container.append(wrap);
 }
 
 function mountResetSlots() {
   const summarySlot = panel.querySelector('[data-summary-slot="news/reset"]');
-  const detailSlot = panel.querySelector('[data-content-slot="news/reset"]');
-  if (summarySlot) renderResetSummary(summarySlot);
-  if (detailSlot) renderResetDetail(detailSlot);
+  if (summarySlot) {
+    const isOpen = expandedColumns.get('news') === 'reset';
+    renderResetUnified(summarySlot, isOpen);
+  }
 }
 
 async function loadResetSnapshot() {
@@ -692,14 +621,29 @@ function render(animateSwitch = false) {
   function updateExpansion() {
     const active = expandedColumns.get(module);
     columns.style.setProperty('--column-tracks', modules[module].items.map(([id]) =>
-      active ? (id === active ? 'minmax(0, 3.1fr)' : 'minmax(155px, 1fr)') : 'minmax(0, 1fr)'
+      active ? (id === active ? 'minmax(0, 4fr)' : 'minmax(140px, 1fr)') : 'minmax(0, 1fr)'
     ).join(' '));
     columns.querySelectorAll('.module-column').forEach(column => {
-      const open = column.dataset.column === active;
+      const colId = column.dataset.column;
+      const open = colId === active;
       column.classList.toggle('expanded', open);
       column.querySelector('.column-toggle').setAttribute('aria-expanded', String(open));
-      column.querySelector('.column-summary').hidden = open;
-      column.querySelector('.column-detail').hidden = !open;
+      if (module === 'news' && colId === 'reset') {
+        column.querySelector('.column-summary').hidden = false;
+        column.querySelector('.column-detail').hidden = true;
+        column.querySelectorAll('.zone-extra').forEach(extraNode => {
+          extraNode.hidden = !open;
+          if (open) {
+            const scroller = extraNode.querySelector('.heatmap-scroll');
+            if (scroller && scroller.scrollWidth > scroller.clientWidth) {
+              requestAnimationFrame(() => { scroller.scrollLeft = scroller.scrollWidth; });
+            }
+          }
+        });
+      } else {
+        column.querySelector('.column-summary').hidden = open;
+        column.querySelector('.column-detail').hidden = !open;
+      }
     });
   }
   modules[currentModule].items.forEach(([id, name, accent]) => {
@@ -711,7 +655,9 @@ function render(animateSwitch = false) {
     const toggle = document.createElement('button');
     toggle.className = 'column-toggle';
     toggle.id = `column-${currentModule}-${id}`;
-    toggle.setAttribute('aria-controls', `detail-${currentModule}-${id}`);
+    const summaryId = `summary-${currentModule}-${id}`;
+    const detailId = `detail-${currentModule}-${id}`;
+    toggle.setAttribute('aria-controls', currentModule === 'news' && id === 'reset' ? summaryId : detailId);
     const title = document.createElement('span');
     title.className = 'card-title';
     title.textContent = name;
@@ -724,12 +670,13 @@ function render(animateSwitch = false) {
     preview.className = 'overview-card';
     const summary = document.createElement('div');
     summary.className = 'column-summary';
+    summary.id = summaryId;
     summary.setAttribute('role', 'region');
     summary.setAttribute('aria-label', `${name}简况`);
     summary.dataset.summarySlot = `${currentModule}/${id}`;
     const detail = document.createElement('div');
     detail.className = 'column-detail';
-    detail.id = `detail-${currentModule}-${id}`;
+    detail.id = detailId;
     detail.setAttribute('role', 'region');
     detail.setAttribute('aria-label', `${name}详情`);
     detail.dataset.contentSlot = `${currentModule}/${id}`;
@@ -741,9 +688,9 @@ function render(animateSwitch = false) {
     column.append(preview);
     columns.append(column);
   });
-  updateExpansion();
   panel.replaceChildren(columns);
   mountResetSlots();
+  updateExpansion();
   if (animateSwitch) {
     panel.classList.remove('enter');
     requestAnimationFrame(() => panel.classList.add('enter'));

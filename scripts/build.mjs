@@ -144,9 +144,10 @@ function buildPrerenderedNewsHtml(resetData, buildMs) {
           `<div class="reset-zone-meta"><div class="reset-meta-item"><span class="reset-meta-label">重置范围</span><span class="reset-meta-val">${escapeHtml(scopeStr)}</span></div></div>`;
       }
 
-      return `<section class="reset-zone is-${key}" aria-label="${escapeHtml(prod.name)} 最新监控状态">` +
+      return `<section class="reset-zone is-${key}" aria-label="${escapeHtml(prod.name)} 重置监控">` +
+        `<div class="zone-main">` +
         `<div class="reset-zone-head"><span class="product-brand"><img class="product-brand-icon" src="/assets/brands/${key === 'agy' ? 'antigravity' : 'codex'}-crayon-v2.png" width="44" height="44" alt="" decoding="async"><span class="reset-product-name">${escapeHtml(prod.name)}</span></span><span class="alert-pill is-${pillTone}"><span class="alert-dot"></span>${escapeHtml(pillLabel)}</span></div>` +
-        `${heroHtml}${metaHtml}</section>`;
+        `${heroHtml}${metaHtml}</div></section>`;
     }).join('');
 
     resetSummaryInner = `<div class="reset-summary"><div class="reset-zones">${zonesHtml}</div></div>`;
@@ -154,10 +155,11 @@ function buildPrerenderedNewsHtml(resetData, buildMs) {
 
   const columnsHtml = cols.map(([id, name, accent]) => {
     const summaryBody = id === 'reset' ? resetSummaryInner : '';
+    const ctrlId = id === 'reset' ? `summary-news-${id}` : `detail-news-${id}`;
     return `<section class="module-column" data-column="${id}" style="--accent:${accent}">` +
       `<div class="overview-card">` +
-      `<h2><button class="column-toggle" id="column-news-${id}" aria-controls="detail-news-${id}" aria-expanded="false"><span class="card-title">${escapeHtml(name)}</span><span class="column-rule" aria-hidden="true"></span></button></h2>` +
-      `<div class="column-summary" role="region" aria-label="${escapeHtml(name)}简况" data-summary-slot="news/${id}">${summaryBody}</div>` +
+      `<h2><button class="column-toggle" id="column-news-${id}" aria-controls="${ctrlId}" aria-expanded="false"><span class="card-title">${escapeHtml(name)}</span><span class="column-rule" aria-hidden="true"></span></button></h2>` +
+      `<div class="column-summary" id="summary-news-${id}" role="region" aria-label="${escapeHtml(name)}简况" data-summary-slot="news/${id}">${summaryBody}</div>` +
       `<div class="column-detail" id="detail-news-${id}" role="region" aria-label="${escapeHtml(name)}详情" data-content-slot="news/${id}" hidden></div>` +
       `</div></section>`;
   }).join('');
