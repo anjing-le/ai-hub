@@ -6,8 +6,8 @@ const panel = document.querySelector('#module-panel');
 const tabs = [...document.querySelectorAll('[role="tab"]')];
 const initialView = readInitialView();
 let currentModule = initialView.module;
-const expandedColumns = new Map(Object.keys(modules).map(id => [id, new Set()]));
-if (initialView.item) expandedColumns.get(currentModule).add(initialView.item[0]);
+const expandedColumns = new Map(Object.keys(modules).map(id => [id, null]));
+if (initialView.item) expandedColumns.set(currentModule, initialView.item[0]);
 if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
 
 function readInitialView() {
@@ -31,9 +31,24 @@ function render() {
   panel.setAttribute('aria-labelledby', `tab-${currentModule}`);
   const columns = document.createElement('div');
   columns.className = `cards ${currentModule}`;
+  const module = currentModule;
+  function updateExpansion() {
+    const active = expandedColumns.get(module);
+    columns.style.setProperty('--column-tracks', modules[module].items.map(([id]) =>
+      active ? (id === active ? 'minmax(0, 2.8fr)' : 'minmax(150px, 1fr)') : 'minmax(0, 1fr)'
+    ).join(' '));
+    columns.querySelectorAll('.module-column').forEach(column => {
+      const open = column.dataset.column === active;
+      column.classList.toggle('expanded', open);
+      column.querySelector('.column-toggle').setAttribute('aria-expanded', String(open));
+      column.querySelector('.column-summary').hidden = open;
+      column.querySelector('.column-detail').hidden = !open;
+    });
+  }
   modules[currentModule].items.forEach(([id, name, accent]) => {
     const column = document.createElement('section');
     column.className = 'module-column';
+    column.dataset.column = id;
     column.style.setProperty('--accent', accent);
     const heading = document.createElement('h2');
     const toggle = document.createElement('button');
@@ -53,10 +68,10 @@ function render() {
     heading.append(toggle);
     const preview = document.createElement('div');
     preview.className = 'overview-card';
-    preview.setAttribute('role', 'region');
-    preview.setAttribute('aria-label', `${name}简况`);
     const summary = document.createElement('div');
     summary.className = 'column-summary';
+    summary.setAttribute('role', 'region');
+    summary.setAttribute('aria-label', `${name}简况`);
     summary.dataset.summarySlot = `${currentModule}/${id}`;
     const detail = document.createElement('div');
     detail.className = 'column-detail';
@@ -64,20 +79,15 @@ function render() {
     detail.setAttribute('role', 'region');
     detail.setAttribute('aria-label', `${name}详情`);
     detail.dataset.contentSlot = `${currentModule}/${id}`;
-    const module = currentModule;
-    function setExpanded(open) {
-      toggle.setAttribute('aria-expanded', String(open));
-      detail.hidden = !open;
-      column.classList.toggle('expanded', open);
-      if (open) expandedColumns.get(module).add(id);
-      else expandedColumns.get(module).delete(id);
-    }
-    setExpanded(expandedColumns.get(module).has(id));
-    toggle.addEventListener('click', () => setExpanded(detail.hidden));
-    preview.append(summary, detail);
-    column.append(heading, preview);
+    toggle.addEventListener('click', () => {
+      expandedColumns.set(module, expandedColumns.get(module) === id ? null : id);
+      updateExpansion();
+    });
+    preview.append(heading, summary, detail);
+    column.append(preview);
     columns.append(column);
   });
+  updateExpansion();
   panel.replaceChildren(columns);
   panel.classList.remove('enter');
   requestAnimationFrame(() => panel.classList.add('enter'));
