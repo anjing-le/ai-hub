@@ -7,3 +7,5 @@
 - npm run build 输出 dist；Cloudflare Pages 从 GitHub main 自动构建。部署结果核对 build-info.json 的 commit。
 - 不引入服务端、数据库或前端密钥。数据接口接入前验证 CORS、限制、来源标注及再发布条件。
 - 新增正式内容时同步考虑 robots.txt 和 noindex；占位期保持不收录。
+
+- 视觉以 docs/design.md 为准：当前内容完全空白，仅暖米白纸张纹理，不显示文字、Logo、页头页脚或装饰组件；后续仅在真实内容需要时应用条件组件规则。

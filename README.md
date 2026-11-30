@@ -1,6 +1,6 @@
 # AI Hub
 
-安静的 AI 门户。当前为纯前端空白首页，栏目及内容由用户逐步规划。重置监控是第一个候选模块，当前未接入。
+安静的 AI 门户。当前为只有暖米白纸张纹理的纯前端空白页，栏目及内容由用户逐步规划。重置监控是第一个候选模块，当前未接入。
 
 - GitHub： https://github.com/anjing-le/ai-hub
 - 本地目录：`/Users/lvxianghe/project/anjing/ai-hub.anjing.cc`
@@ -31,3 +31,5 @@ npm run dev
 ## 数据更新
 
 代码发布和监控数据刷新是两件事。当前已准备代码发布链路，数据采集、定时任务和监控 UI 均未启用。候选来源、限制和后续验收点见 `docs/reference-sources.md`。
+
+视觉规范见 `docs/design.md`。当前 body 为空，无可见文字、页头、页脚、图标或装饰组件。
