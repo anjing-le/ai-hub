@@ -27,7 +27,7 @@ for (const path of data.evidenceFiles) await access(path);
 try {
   const resetRaw = await readFile('public/data/reset.json', 'utf8');
   const resetData = JSON.parse(resetRaw);
-  assert.equal(resetData.version, 1, 'reset.json: 版本须为 1');
+  assert.ok([1, 2].includes(resetData.version), 'reset.json: 版本无效');
   assert.ok(!resetRaw.includes('"text"') && !resetRaw.includes('"translatedText"'), 'reset.json: 不得包含原文或译文引用字段');
   for (const key of ['codex', 'agy']) {
     assert.ok(resetData.products?.[key]?.sourceUrl?.startsWith('https://'), `reset.json: 缺少 ${key} 来源链接`);

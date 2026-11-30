@@ -10,14 +10,22 @@ const expandedColumns = new Map(Object.keys(modules).map(id => [id, null]));
 if (initialView.item) expandedColumns.set(currentModule, initialView.item[0]);
 if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
 
+const inlineScript = document.querySelector('#reset-snapshot');
+let initialSnapshot = null;
+if (inlineScript?.textContent) {
+  try { initialSnapshot = JSON.parse(inlineScript.textContent); } catch {}
+}
+
 const resetState = {
-  status: 'loading',
-  data: null,
-  filter: 'all',
-  visibleCount: 8
+  status: initialSnapshot ? 'ready' : 'loading',
+  data: initialSnapshot,
+  lockedDayByProduct: { codex: null, agy: null }
 };
 
 const DISPLAY_TZ = 'Asia/Shanghai';
+const HEATMAP_WEEKS = 53;
+const DAY_MS = 86400000;
+
 const dtfShanghai = new Intl.DateTimeFormat('zh-CN', {
   timeZone: DISPLAY_TZ,
   year: 'numeric',
@@ -34,12 +42,9 @@ const PLAN_LABELS = {
   plus: 'Plus',
   pro: 'Pro',
   ultra: 'Ultra',
-  business: 'Business'
-};
-
-const WINDOW_LABELS = {
-  five_hour: '5 小时窗口',
-  weekly: '每周窗口'
+  business: 'Business',
+  team: 'Team',
+  enterprise: 'Enterprise'
 };
 
 const MODEL_NAMES = {
@@ -80,86 +85,77 @@ function dateKeyInTz(input) {
   return p ? `${p.year}-${p.month}-${p.day}` : '';
 }
 
-function formatShortTime(iso, nowMs = Date.now()) {
+function formatSlashDateTime(iso) {
   const p = getZonedParts(iso);
-  if (!p) return '时间未指明';
-  const nowParts = getZonedParts(nowMs);
-  const sameYear = nowParts && nowParts.year === p.year;
-  return sameYear ? `${p.month}-${p.day} ${p.hour}:${p.minute}` : `${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute}`;
+  return p ? `${p.year}/${p.month}/${p.day} ${p.hour}:${p.minute}` : '时间未知';
 }
 
-function formatFullTime(iso) {
+function formatShortClock(iso, nowMs = Date.now()) {
   const p = getZonedParts(iso);
-  return p ? `${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute}` : '时间未指明';
+  if (!p) return '未知';
+  const nowP = getZonedParts(nowMs);
+  return nowP && nowP.year === p.year
+    ? `${p.month}-${p.day} ${p.hour}:${p.minute}`
+    : `${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute}`;
 }
 
-function formatRelative(iso, nowMs) {
+function formatRelativeDays(iso, nowMs) {
   const p = getZonedParts(iso);
   if (!p) return '';
   const diffMs = nowMs - p.ms;
   if (diffMs < 0) return '';
-  if (dateKeyInTz(p.ms) === dateKeyInTz(nowMs)) return '今日';
-  const days = Math.floor(diffMs / 86400000);
-  if (days < 1) return `${Math.max(1, Math.floor(diffMs / 3600000))}小时前`;
+  if (dateKeyInTz(p.ms) === dateKeyInTz(nowMs)) {
+    const hrs = Math.floor(diffMs / 3600000);
+    return hrs < 1 ? '刚刚' : `今日 · ${hrs}小时前`;
+  }
+  const days = Math.max(1, Math.floor(diffMs / DAY_MS));
   return `${days}天前`;
 }
 
 function formatResetType(resetType) {
   if (resetType === 'banked') return '重置卡';
-  if (resetType === 'global_and_banked') return '全局重置 + 重置卡';
+  if (resetType === 'global_and_banked') return '全局 + 重置卡';
   return '全局重置';
 }
 
+function resetTypeTone(resetType) {
+  if (resetType === 'banked') return 'blue';
+  if (resetType === 'global_and_banked') return 'split';
+  return 'green';
+}
+
 function formatPlans(plans) {
-  if (!Array.isArray(plans) || !plans.length) return '套餐未指明';
+  if (!Array.isArray(plans) || !plans.length) return '';
   if (plans.includes('all')) return '全部套餐';
   const known = plans.filter(p => p && p !== 'unknown').map(p => PLAN_LABELS[p] || p);
-  return known.length ? `${known.join(' / ')} 套餐` : '套餐未指明';
+  return known.length ? `${known.join('/')} 套餐` : '';
 }
 
-function formatWindows(windows) {
-  if (!Array.isArray(windows) || !windows.length) return '额度窗口未指明';
-  const known = windows.filter(w => w && w !== 'unknown').map(w => WINDOW_LABELS[w] || w);
-  return known.length ? known.join(' + ') : '额度窗口未指明';
-}
-
-function formatModelName(id) {
-  if (!id) return '';
-  return MODEL_NAMES[id] || (id.charAt(0).toUpperCase() + id.slice(1));
-}
-
-function formatModelScope(scope) {
-  const ms = scope?.modelScope;
-  if (!ms) return '';
-  if (ms === 'gemini') return '仅 Gemini 配额';
-  if (ms === 'all_models') return '全部模型';
-  if (ms === 'third_party') return '第三方模型';
-  if (ms === 'named') {
-    const names = (scope.modelIds || []).map(formatModelName).filter(Boolean);
-    return names.length ? `指定模型：${names.join(' · ')}` : '指定模型';
+function formatModelScope(modelScope, modelIds) {
+  if (!modelScope || modelScope === 'unknown') return '';
+  if (modelScope === 'gemini') return '仅 Gemini';
+  if (modelScope === 'all_models') return '全部模型';
+  if (modelScope === 'third_party') return '第三方模型';
+  if (modelScope === 'named') {
+    const names = (modelIds || []).map(id => MODEL_NAMES[id] || (id ? id[0].toUpperCase() + id.slice(1) : '')).filter(Boolean);
+    return names.length ? names.join(' · ') : '指定模型';
   }
-  return '模型范围未指明';
+  return '';
 }
 
-function formatScheduleWindow(sched, nowMs) {
+function formatUpcomingEta(sched, nowMs) {
   const win = sched?.scheduleWindow;
-  if (!win?.startAt || !win?.endAt) return '未指明具体时段';
+  if (!win?.endAt) return '已发布排期预告';
+  const endMs = Date.parse(win.endAt);
+  if (!Number.isFinite(endMs)) return '已发布排期预告';
+  const remainHrs = Math.max(1, Math.ceil((endMs - nowMs) / 3600000));
   if (sched.schedulePrecision === 'datetime' && sched.scheduleConstraint === 'deadline') {
-    return `预计 ${formatShortTime(win.endAt, nowMs)} 前`;
+    return `${formatShortClock(win.endAt, nowMs)} 前（约 ${remainHrs} 小时内）`;
   }
-  if (win.startAt === win.endAt) {
-    const p = getZonedParts(win.startAt);
-    if (sched.schedulePrecision === 'date' && p) return `预计 ${p.month}-${p.day} 当日`;
-    return `预计 ${formatShortTime(win.endAt, nowMs)}`;
+  if (dateKeyInTz(win.startAt) === dateKeyInTz(nowMs) || remainHrs <= 24) {
+    return `预计今日内（${formatShortClock(win.endAt, nowMs)} 前）`;
   }
-  return `${formatShortTime(win.startAt, nowMs)} ～ ${formatShortTime(win.endAt, nowMs)}`;
-}
-
-function formatConfirmMoment(rec, nowMs) {
-  if (!rec) return '暂无记录';
-  const ts = rec.origin === 'operator' ? (rec.completedAt || rec.announcedAt) : (rec.announcedAt || rec.completedAt);
-  const mode = rec.origin === 'operator' ? '人工确认' : '发帖确认';
-  return `${formatShortTime(ts, nowMs)} ${mode}`;
+  return `预计 ${formatShortClock(win.startAt, nowMs)} ～ ${formatShortClock(win.endAt, nowMs)}`;
 }
 
 function evaluateFreshness(data, nowMs) {
@@ -171,93 +167,50 @@ function evaluateFreshness(data, nowMs) {
   const snapshotMs = candidates.length ? Math.min(...candidates) : Date.parse(data.syncedAt || '');
   const ageHours = Number.isFinite(snapshotMs) ? Math.max(0, (nowMs - snapshotMs) / 3600000) : Infinity;
   const expireHours = data.staleExpireHours || 6;
-  const warnHours = data.staleWarnHours || 2;
   return {
     snapshotMs,
     snapshotIso: Number.isFinite(snapshotMs) ? new Date(snapshotMs).toISOString() : null,
     ageHours,
-    isExpired: ageHours >= expireHours,
-    isWarn: ageHours >= warnHours && ageHours < expireHours
+    isExpired: ageHours >= expireHours
   };
 }
 
-function deriveProductState(product, freshness, nowMs) {
+function deriveAlertState(prod, freshness, nowMs) {
   let activePending = null;
-  let activeElapsed = product.latestElapsedSchedule || null;
-  if (product.nextScheduled) {
-    const endMs = Date.parse(product.nextScheduled.scheduleWindow?.endAt || '');
+  let activeElapsed = prod.latestElapsedSchedule || null;
+  if (prod.nextScheduled) {
+    const endMs = Date.parse(prod.nextScheduled.scheduleWindow?.endAt || '');
     if (Number.isFinite(endMs) && nowMs > endMs) {
-      activeElapsed = product.nextScheduled;
+      activeElapsed = prod.nextScheduled;
     } else {
-      activePending = product.nextScheduled;
+      activePending = prod.nextScheduled;
     }
   }
+
   const todayKey = dateKeyInTz(nowMs);
-  const globalTs = product.latestGlobal?.announcedAt || product.latestGlobal?.completedAt;
-  const bankedTs = product.latestBanked?.announcedAt || product.latestBanked?.completedAt;
-  const globalToday = globalTs && dateKeyInTz(globalTs) === todayKey;
-  const bankedToday = bankedTs && dateKeyInTz(bankedTs) === todayKey;
+  const latest = prod.latestCompleted || prod.latestGlobal || prod.latestBanked;
+  const completedToday = latest?.time && dateKeyInTz(latest.time) === todayKey;
 
   if (freshness.isExpired) {
-    return { code: 'expired', label: '数据已过期', tone: 'peach', activePending, activeElapsed };
+    return { tone: 'expired', pillText: '快照已过期', activePending, activeElapsed, latest };
   }
   if (activePending) {
-    return { code: 'scheduled', label: '有新排期', tone: 'yolk', activePending, activeElapsed };
+    return { tone: 'active', pillText: '有排期预警', activePending, activeElapsed, latest };
+  }
+  if (completedToday) {
+    const label = latest.resetType === 'banked' ? '今日已发卡' : '今日已重置';
+    return { tone: 'active', pillText: label, activePending, activeElapsed, latest };
   }
   if (activeElapsed) {
-    return { code: 'elapsed', label: '过窗待确认', tone: 'yolk', activePending, activeElapsed };
+    return { tone: 'warn', pillText: '过点待确认', activePending, activeElapsed, latest };
   }
-  if (globalToday) {
-    return { code: 'reset_today', label: '今日已重置', tone: 'sage', activePending, activeElapsed };
-  }
-  if (bankedToday) {
-    return { code: 'banked_today', label: '今日发重置卡', tone: 'lavender', activePending, activeElapsed };
-  }
-  return { code: 'quiet', label: '暂无新信号', tone: 'neutral', activePending, activeElapsed };
+  return { tone: 'idle', pillText: '暂无排期预警', activePending, activeElapsed, latest };
 }
 
-function buildEventSummary(event) {
-  const plansText = formatPlans(event.scope?.plans);
-  const prefix = plansText === '套餐未指明' ? '按公开信号记录，' : `面向${plansText}`;
-  const modelScope = event.product === 'agy' ? formatModelScope(event.scope) : '';
-  const modelClause = modelScope && modelScope !== '模型范围未指明' ? `（${modelScope}）` : '';
-
-  if (event.state === 'pending') {
-    return `${prefix}已发布${formatResetType(event.resetType)}排期预告${modelClause}，尚未确认完成。`;
-  }
-  if (event.state === 'elapsed') {
-    return `${prefix}原定${formatResetType(event.resetType)}排期时段已过${modelClause}，暂未见完成确认信号。`;
-  }
-  if (event.resetType === 'banked') {
-    return `${prefix}发放 1 次重置卡（存入可用次数，当前用量窗口不会自动清零）。`;
-  }
-  if (event.resetType === 'global_and_banked') {
-    return `${prefix}同步执行全局配额重置并发放 1 次重置卡${modelClause}。`;
-  }
-  if (event.product === 'agy') {
-    const ms = event.scope?.modelScope;
-    if (ms === 'gemini') return `${prefix}执行全局配额重置，适用范围为仅 Gemini 模型。`;
-    if (ms === 'all_models') return `${prefix}执行全部模型配额重置。`;
-    if (ms === 'third_party') return `${prefix}执行第三方模型配额重置。`;
-    if (ms === 'named') {
-      const names = (event.scope?.modelIds || []).map(formatModelName).filter(Boolean).join(' · ') || '指定模型';
-      return `${prefix}执行指定模型（${names}）配额重置。`;
-    }
-    return `${prefix}执行全局配额重置（公开信号未指明具体模型范围）。`;
-  }
-  return `${prefix}执行全局配额重置，直接刷新适用窗口用量。`;
-}
-
-function createFactItem(label, primaryText, relText, subText, highlightSub = false) {
-  const li = el('li', 'reset-fact');
-  const main = el('div', 'reset-fact-main');
-  main.append(el('span', 'reset-fact-label', `${label}：`), el('span', 'reset-fact-val', primaryText));
-  if (relText) main.append(el('span', 'rel-time', `（${relText}）`));
-  li.append(main);
-  if (subText) {
-    li.append(el('div', highlightSub ? 'reset-fact-sub is-key' : 'reset-fact-sub', subText));
-  }
-  return li;
+function createAlertBadge(alertState) {
+  const pill = el('span', `alert-pill is-${alertState.tone}`);
+  pill.append(el('span', 'alert-dot'), document.createTextNode(alertState.pillText));
+  return pill;
 }
 
 function renderResetSummary(container) {
@@ -265,22 +218,23 @@ function renderResetSummary(container) {
   const wrap = el('div', 'reset-summary');
 
   if (resetState.status === 'loading') {
-    wrap.append(el('p', 'reset-placeholder', '正在读取重置快照…'));
+    wrap.append(el('p', 'reset-empty-msg', '正在读取监控状态…'));
     container.append(wrap);
     return;
   }
 
   if (resetState.status === 'error' || !resetState.data) {
-    const head = el('div', 'reset-product-head');
-    head.append(el('span', 'reset-product-name', '信号状态'), el('span', 'crayon-pill tone-peach', '暂不可用'));
-    const msg = el('p', 'reset-unavailable-msg', '当前未能读取公开重置快照，暂无法判断最新状态。');
-    const links = el('div', 'reset-inline-links');
-    links.append(
+    const zone = el('div', 'reset-zone is-codex');
+    zone.append(
+      el('div', 'reset-empty-msg', '当前未能读取重置快照，暂无法判断最新预警。'),
+      el('div', 'reset-inline-links')
+    );
+    zone.lastChild.append(
       extLink('Did Codex Reset', 'https://didcodexreset.com/zh.html'),
       el('span', 'link-sep', '·'),
       extLink('Agy Reset', 'https://agyreset.com/zh')
     );
-    wrap.append(head, msg, links);
+    wrap.append(zone);
     container.append(wrap);
     return;
   }
@@ -288,280 +242,340 @@ function renderResetSummary(container) {
   const nowMs = Date.now();
   const { data } = resetState;
   const freshness = evaluateFreshness(data, nowMs);
-  const body = el('div', 'reset-summary-body');
+  const zonesWrap = el('div', 'reset-zones');
 
   for (const key of ['codex', 'agy']) {
     const prod = data.products[key];
-    const st = deriveProductState(prod, freshness, nowMs);
-    const block = el('section', 'reset-product-block');
-    block.setAttribute('aria-label', `${prod.name} 状态摘要`);
+    const st = deriveAlertState(prod, freshness, nowMs);
+    const zone = el('section', `reset-zone is-${key}`);
+    zone.setAttribute('aria-label', `${prod.name} 最新监控状态`);
 
-    const head = el('div', 'reset-product-head');
-    head.append(
-      el('span', 'reset-product-name', prod.name),
-      el('span', `crayon-pill tone-${st.tone}`, st.label)
-    );
-    block.append(head);
+    const head = el('div', 'reset-zone-head');
+    head.append(el('span', 'reset-product-name', prod.name), createAlertBadge(st));
+    zone.append(head);
 
-    const list = el('ul', 'reset-facts');
+    const rows = el('div', 'reset-zone-rows');
+
+    // Row 1: Upcoming warning / ETA
+    const nextRow = el('div', st.activePending ? 'reset-row is-upcoming-active' : 'reset-row is-upcoming-idle');
+    nextRow.append(el('span', 'reset-row-label', '预计下次'));
+    const nextVal = el('div', 'reset-row-val');
     if (st.activePending) {
-      list.append(createFactItem(
-        '待执行排期',
-        formatScheduleWindow(st.activePending, nowMs),
-        '',
-        `${formatResetType(st.activePending.resetType)} · ${formatPlans(st.activePending.scope?.plans)}`,
-        true
-      ));
+      nextVal.append(
+        el('span', 'upcoming-eta', formatUpcomingEta(st.activePending, nowMs)),
+        el('span', `type-tag is-${resetTypeTone(st.activePending.resetType)}`, formatResetType(st.activePending.resetType))
+      );
     } else if (st.activeElapsed) {
-      list.append(createFactItem(
-        '排期状态',
-        '原排期时段已过，待确认',
-        '',
-        `原窗口：${formatScheduleWindow(st.activeElapsed, nowMs)}`,
-        true
-      ));
-    }
-
-    if (key === 'codex') {
-      if (prod.latestBanked) {
-        const ts = prod.latestBanked.announcedAt || prod.latestBanked.completedAt;
-        list.append(createFactItem(
-          '最近重置卡',
-          formatConfirmMoment(prod.latestBanked, nowMs),
-          formatRelative(ts, nowMs),
-          `${formatPlans(prod.latestBanked.scope?.plans)} · 存入可用次数，不自动清零`
-        ));
-      }
-      if (prod.latestGlobal) {
-        const ts = prod.latestGlobal.announcedAt || prod.latestGlobal.completedAt;
-        list.append(createFactItem(
-          '最近全局重置',
-          formatConfirmMoment(prod.latestGlobal, nowMs),
-          formatRelative(ts, nowMs),
-          formatPlans(prod.latestGlobal.scope?.plans)
-        ));
-      }
+      nextVal.textContent = '原排期窗口已过，等待公开确认';
     } else {
-      if (prod.latestGlobal) {
-        const ts = prod.latestGlobal.announcedAt || prod.latestGlobal.completedAt;
-        const modelLabel = formatModelScope(prod.latestGlobal.scope);
-        const planLabel = formatPlans(prod.latestGlobal.scope?.plans);
-        list.append(createFactItem(
-          '最近全局重置',
-          formatConfirmMoment(prod.latestGlobal, nowMs),
-          formatRelative(ts, nowMs),
-          modelLabel ? `${modelLabel} · ${planLabel}` : planLabel,
-          Boolean(modelLabel && modelLabel !== '全部模型')
-        ));
-      }
-      if (prod.latestBanked) {
-        const ts = prod.latestBanked.announcedAt || prod.latestBanked.completedAt;
-        list.append(createFactItem(
-          '最近重置卡',
-          formatConfirmMoment(prod.latestBanked, nowMs),
-          formatRelative(ts, nowMs),
-          `${formatPlans(prod.latestBanked.scope?.plans)} · 存入可用次数`
-        ));
-      }
+      nextVal.textContent = '暂无公开排期';
     }
+    nextRow.append(nextVal);
+    rows.append(nextRow);
 
-    if (!st.activePending && !st.activeElapsed) {
-      list.append(createFactItem('下次排期', '暂无公开安排', '', ''));
+    // Row 2: Latest completed reset + relative days + type
+    const lastRow = el('div', 'reset-row');
+    lastRow.append(el('span', 'reset-row-label', '最近完成'));
+    const lastVal = el('div', 'reset-row-val');
+    if (st.latest) {
+      const timeLine = el('div', 'latest-time-line');
+      timeLine.append(el('span', 'latest-time', formatSlashDateTime(st.latest.time)));
+      const rel = formatRelativeDays(st.latest.time, nowMs);
+      if (rel) timeLine.append(el('span', 'rel-time', `（${rel}）`));
+      lastVal.append(timeLine);
+
+      const metaLine = el('div', 'latest-meta-line');
+      metaLine.append(
+        el('span', `type-tag is-${resetTypeTone(st.latest.resetType)}`, formatResetType(st.latest.resetType))
+      );
+      const modelLabel = key === 'agy' ? formatModelScope(st.latest.modelScope, st.latest.modelIds) : '';
+      const planLabel = formatPlans(st.latest.plans);
+      const scopeParts = [modelLabel, planLabel].filter(Boolean);
+      if (scopeParts.length) {
+        metaLine.append(el('span', 'scope-note', scopeParts.join(' · ')));
+      }
+      lastVal.append(metaLine);
+    } else {
+      lastVal.textContent = '暂无公开记录';
     }
+    lastRow.append(lastVal);
+    rows.append(lastRow);
 
-    block.append(list);
-    body.append(block);
+    zone.append(rows);
+    zonesWrap.append(zone);
   }
 
-  const foot = el('p', freshness.isExpired ? 'reset-summary-foot is-expired' : 'reset-summary-foot');
-  const snapText = freshness.snapshotIso ? formatShortTime(freshness.snapshotIso, nowMs) : '未知';
-  if (freshness.isExpired) {
-    foot.textContent = `旧快照 ${snapText}（距今 ${Math.floor(freshness.ageHours)} 小时） · 公开信号非个人额度`;
-  } else if (freshness.isWarn) {
-    foot.textContent = `快照 ${snapText} (UTC+8，${Math.floor(freshness.ageHours)}小时前) · 公开信号非个人额度`;
-  } else {
-    foot.textContent = `快照 ${snapText} (UTC+8) · 公开信号，非个人额度`;
-  }
+  const foot = el('p', freshness.isExpired ? 'reset-foot is-expired' : 'reset-foot');
+  const snapStr = freshness.snapshotIso ? formatShortClock(freshness.snapshotIso, nowMs) : '未知';
+  foot.textContent = freshness.isExpired
+    ? `旧快照 ${snapStr}（已超 ${Math.floor(freshness.ageHours)} 小时） · 公开信号非个人额度`
+    : `快照 ${snapStr} (UTC+8) · 公开信号，非个人额度`;
 
-  wrap.append(body, foot);
+  wrap.append(zonesWrap, foot);
   container.append(wrap);
 }
 
-function createRecordRow(term, rec, nowMs, extraSub, sourceName) {
-  const row = el('div', 'reset-kv-row');
-  row.append(el('dt', '', term));
-  const dd = el('dd', '');
-  if (!rec) {
-    dd.textContent = '暂无公开记录';
-    row.append(dd);
-    return row;
-  }
-  const ts = rec.announcedAt || rec.completedAt;
-  const mainLine = el('div', 'reset-kv-main');
-  const rel = formatRelative(ts, nowMs);
-  mainLine.textContent = `${formatConfirmMoment(rec, nowMs)}${rel ? `（${rel}）` : ''}`;
-  dd.append(mainLine);
+// Compute 53-week calendar grid in Asia/Shanghai (UTC+8, fixed offset +8h, no DST).
+function buildHeatmapModel(prod, nowMs) {
+  const TZ_OFFSET_MS = 8 * 3600000;
+  const shiftedNow = new Date(nowMs + TZ_OFFSET_MS);
+  const todayUtcMidnight = Date.UTC(
+    shiftedNow.getUTCFullYear(),
+    shiftedNow.getUTCMonth(),
+    shiftedNow.getUTCDate()
+  );
+  const todayDow = new Date(todayUtcMidnight).getUTCDay(); // 0=Sun..6=Sat
+  const currentWeekSunday = todayUtcMidnight - todayDow * DAY_MS;
+  const startSunday = currentWeekSunday - (HEATMAP_WEEKS - 1) * 7 * DAY_MS;
 
-  if (extraSub) {
-    dd.append(el('div', 'reset-kv-sub', extraSub));
-  }
+  const fmtKey = utcDayMs => {
+    const d = new Date(utcDayMs);
+    const y = d.getUTCFullYear();
+    const m = String(d.getUTCMonth() + 1).padStart(2, '0');
+    const day = String(d.getUTCDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  };
 
-  const links = el('div', 'reset-inline-links');
-  if (rec.postUrl) {
-    links.append(extLink(`原帖 @${rec.handle || 'x'}`, rec.postUrl));
-  } else if (rec.origin === 'operator') {
-    links.append(el('span', 'provenance-tag', '人工确认·无原帖'));
-  }
-  if (rec.detailUrl) {
-    if (links.childNodes.length) links.append(el('span', 'link-sep', '·'));
-    links.append(extLink(`${sourceName} 记录`, rec.detailUrl));
-  }
-  if (links.childNodes.length) dd.append(links);
-  row.append(dd);
-  return row;
-}
+  const todayKey = fmtKey(todayUtcMidnight);
+  const startKey = fmtKey(startSunday);
 
-function describeCurrentVerdict(st, nowMs) {
-  const todayP = getZonedParts(nowMs);
-  const todayLabel = todayP ? `${todayP.month}-${todayP.day}` : '今日';
-  if (st.code === 'expired') return '快照已超有效期，以下为上次同步记录，最新状态未确认';
-  if (st.code === 'scheduled') return '已有公开排期预告，尚未确认完成';
-  if (st.code === 'elapsed') return '原定排期窗口已过，暂未见完成确认（到点不等于已完成）';
-  if (st.code === 'reset_today') return `今日（${todayLabel}）已发布全局重置确认信号`;
-  if (st.code === 'banked_today') return `今日（${todayLabel}）已发放可用重置卡（非自动全局刷新）`;
-  return `今日（${todayLabel}）暂无已完成或待执行的公开信号`;
-}
+  const byDate = new Map();
+  let signalCountInWindow = 0;
 
-function buildProcessText(event, nowMs) {
-  const scheds = event.schedules || [];
-  const comp = event.completion;
-  if (scheds.length && comp) {
-    const first = scheds[0];
-    const schedActor = first.origin === 'operator' ? '汇总站登记排期' : '发帖预告';
-    const schedPart = `${formatShortTime(first.announcedAt, nowMs)} ${schedActor}（${formatScheduleWindow(first, nowMs)}）`;
-    const compTime = comp.origin === 'operator' ? (comp.completedAt || comp.announcedAt) : (comp.announcedAt || comp.completedAt);
-    const compActor = comp.origin === 'operator' ? '汇总站人工确认完成' : '发帖确认完成';
-    return `过程：${schedPart} → ${formatShortTime(compTime, nowMs)} ${compActor}`;
-  }
-  if (comp) {
-    if (comp.origin === 'operator') {
-      return `时间：${formatFullTime(comp.completedAt || comp.announcedAt)} 汇总站人工确认完成`;
+  for (const ev of prod.events || []) {
+    const key = dateKeyInTz(ev.time);
+    if (!key) continue;
+    if (key >= startKey && key <= todayKey && ev.state === 'completed') {
+      signalCountInWindow++;
     }
-    return `时间：${formatFullTime(comp.announcedAt || comp.completedAt)} 发帖确认（未单独公布后台精确生效秒数）`;
+    if (!byDate.has(key)) byDate.set(key, []);
+    byDate.get(key).push(ev);
   }
-  if (scheds.length) {
-    const first = scheds[0];
-    return `预告于 ${formatFullTime(first.announcedAt)} · 排期窗口：${formatScheduleWindow(first, nowMs)}`;
+
+  const cells = [];
+  const monthMarkers = [];
+  let prevMonth = -1;
+
+  for (let col = 0; col < HEATMAP_WEEKS; col++) {
+    for (let row = 0; row < 7; row++) {
+      const utcDayMs = startSunday + (col * 7 + row) * DAY_MS;
+      const d = new Date(utcDayMs);
+      const key = fmtKey(utcDayMs);
+      const isFuture = utcDayMs > todayUtcMidnight;
+      const dayEvents = byDate.get(key) || [];
+
+      if (row === 0) {
+        // Place month marker on the week containing the 1st of a month, avoiding right-edge clipping.
+        let firstOfMonth = null;
+        for (let offset = 0; offset < 7; offset++) {
+          const candMs = utcDayMs + offset * DAY_MS;
+          if (candMs > todayUtcMidnight) break;
+          const cd = new Date(candMs);
+          if (cd.getUTCDate() === 1) {
+            firstOfMonth = cd.getUTCMonth();
+            break;
+          }
+        }
+        if (firstOfMonth !== null && firstOfMonth !== prevMonth && col <= HEATMAP_WEEKS - 3) {
+          if (!monthMarkers.length || col - monthMarkers.at(-1).col >= 3) {
+            monthMarkers.push({ col, label: `${firstOfMonth + 1}月` });
+          }
+          prevMonth = firstOfMonth;
+        }
+      }
+
+      let cellKind = 'empty';
+      let intensity = 0;
+      if (dayEvents.length) {
+        const completed = dayEvents.filter(e => e.state === 'completed');
+        const pending = dayEvents.filter(e => e.state !== 'completed');
+        if (completed.length) {
+          const hasGlobal = completed.some(e => e.resetType === 'global' || e.resetType === 'global_and_banked');
+          const hasBanked = completed.some(e => e.resetType === 'banked' || e.resetType === 'global_and_banked');
+          if (hasGlobal && hasBanked) cellKind = 'split';
+          else if (hasBanked) cellKind = 'banked';
+          else cellKind = 'global';
+          intensity = completed.length >= 2 ? 2 : 1;
+        } else if (pending.length) {
+          cellKind = 'scheduled';
+          intensity = 1;
+        }
+      } else if (isFuture) {
+        cellKind = 'future';
+      }
+
+      cells.push({ key, col, row, isFuture, cellKind, intensity, events: dayEvents });
+    }
   }
-  return '';
+
+  return { cells, monthMarkers, signalCountInWindow };
 }
 
-function renderTimelineInto(listWrap, data, nowMs) {
-  listWrap.replaceChildren();
-  const filtered = data.events.filter(ev => resetState.filter === 'all' || ev.product === resetState.filter);
-  if (!filtered.length) {
-    listWrap.append(el('p', 'reset-placeholder', '当前筛选条件下暂无公开事件记录。'));
+function renderInspectStrip(stripNode, prod, dayKey, events, isDefaultLatest, nowMs) {
+  stripNode.replaceChildren();
+  if (!events || !events.length) {
+    stripNode.append(el('span', 'inspect-muted', '暂无重置记录'));
     return;
   }
 
-  const visible = filtered.slice(0, resetState.visibleCount);
-  const ol = el('ol', 'reset-timeline');
+  const primary = events[0];
+  const prefix = isDefaultLatest ? '最近：' : `${dayKey}：`;
+  stripNode.append(el('span', 'inspect-prefix', prefix));
+  stripNode.append(el('span', 'inspect-time', formatSlashDateTime(primary.time)));
 
-  for (const ev of visible) {
-    const item = el('li', 'reset-event');
-    const top = el('div', 'reset-event-top');
-    const badges = el('div', 'reset-event-badges');
+  const rel = formatRelativeDays(primary.time, nowMs);
+  if (rel && isDefaultLatest) {
+    stripNode.append(el('span', 'rel-time', `（${rel}）`));
+  }
 
-    badges.append(el('span', `crayon-pill is-product is-${ev.product}`, ev.productName));
+  stripNode.append(
+    el('span', `type-tag is-${primary.state !== 'completed' ? 'purple' : resetTypeTone(primary.resetType)}`, formatResetType(primary.resetType))
+  );
 
-    let stateText = '已确认';
-    let stateTone = 'sage';
-    if (ev.state === 'pending') {
-      stateText = '待执行排期';
-      stateTone = 'yolk';
-    } else if (ev.state === 'elapsed') {
-      stateText = '过窗待确认';
-      stateTone = 'yolk';
-    } else if (ev.completion?.origin === 'operator') {
-      stateText = '人工确认';
-      stateTone = 'neutral';
-    } else if (ev.resetType === 'banked') {
-      stateTone = 'lavender';
+  if (events.length > 1) {
+    stripNode.append(el('span', 'inspect-extra', `当日共 ${events.length} 条`));
+  }
+
+  const modelLabel = prod.id === 'agy' ? formatModelScope(primary.modelScope, primary.modelIds) : '';
+  const planLabel = formatPlans(primary.plans);
+  const scopeStr = [modelLabel, planLabel].filter(Boolean).join(' · ');
+  if (scopeStr) {
+    stripNode.append(el('span', 'scope-note', scopeStr));
+  }
+
+  const links = el('span', 'inspect-links');
+  const postHref = primary.postUrl || primary.schedulePostUrl;
+  if (postHref) {
+    links.append(extLink('𝕏 原帖', postHref));
+  } else if (primary.origin === 'operator') {
+    links.append(el('span', 'inspect-muted', '人工确认'));
+  }
+  if (primary.detailUrl) {
+    if (links.childNodes.length) links.append(el('span', 'link-sep', '·'));
+    links.append(extLink('记录', primary.detailUrl));
+  }
+  if (links.childNodes.length) stripNode.append(links);
+}
+
+function renderProductHeatmapZone(prod, freshness, nowMs) {
+  const st = deriveAlertState(prod, freshness, nowMs);
+  const model = buildHeatmapModel(prod, nowMs);
+  const zone = el('section', `reset-zone reset-heatmap-zone is-${prod.id}`);
+  zone.setAttribute('aria-label', `${prod.name} 重置热力图`);
+
+  const head = el('div', 'heatmap-head');
+  const titleWrap = el('h3', 'heatmap-title');
+  titleWrap.append(
+    el('span', 'heatmap-brand', prod.name),
+    el('span', 'heatmap-sub', '重置热力图')
+  );
+  head.append(titleWrap);
+  const rightMeta = el('div', 'heatmap-meta');
+  rightMeta.append(
+    el('span', 'heatmap-stat', `共 ${model.signalCountInWindow} 条重置信号 · 近 ${HEATMAP_WEEKS} 周`),
+    createAlertBadge(st)
+  );
+  head.append(rightMeta);
+  zone.append(head);
+
+  const boardScroll = el('div', 'heatmap-scroll');
+  const board = el('div', 'heatmap-board');
+
+  // Month header row
+  const monthRow = el('div', 'heatmap-months');
+  for (const m of model.monthMarkers) {
+    const lbl = el('span', 'heatmap-month', m.label);
+    lbl.style.gridColumnStart = String(m.col + 1);
+    monthRow.append(lbl);
+  }
+
+  // Weekday labels + 53x7 cells
+  const bodyRow = el('div', 'heatmap-body');
+  const weekdays = el('div', 'heatmap-weekdays');
+  weekdays.setAttribute('aria-hidden', 'true');
+  for (const label of ['', '一', '', '三', '', '五', '']) {
+    weekdays.append(el('span', '', label));
+  }
+
+  const grid = el('div', 'heatmap-grid');
+  const strip = el('div', 'heatmap-inspect');
+
+  const defaultDayCell = [...model.cells].reverse().find(c => c.events.length > 0) || null;
+  let activeLockedNode = null;
+
+  const showDefaultOrLocked = () => {
+    const lockedKey = resetState.lockedDayByProduct[prod.id];
+    const lockedCell = lockedKey ? model.cells.find(c => c.key === lockedKey && c.events.length) : null;
+    if (lockedCell) {
+      renderInspectStrip(strip, prod, lockedCell.key, lockedCell.events, false, nowMs);
+    } else if (defaultDayCell) {
+      renderInspectStrip(strip, prod, defaultDayCell.key, defaultDayCell.events, true, nowMs);
+    } else {
+      renderInspectStrip(strip, prod, '', [], true, nowMs);
     }
-    badges.append(el('span', `crayon-pill tone-${stateTone}`, `${formatResetType(ev.resetType)} · ${stateText}`));
+  };
 
-    if (ev.product === 'agy') {
-      const msText = formatModelScope(ev.scope);
-      if (msText) {
-        badges.append(el('span', 'crayon-pill tone-mist', msText));
+  for (const cell of model.cells) {
+    const hasEvents = cell.events.length > 0;
+    const node = el(
+      hasEvents ? 'button' : 'span',
+      `hm-cell is-${cell.cellKind}${cell.intensity === 2 ? ' is-strong' : ''}`
+    );
+    if (hasEvents) {
+      node.type = 'button';
+      const kindText = formatResetType(cell.events[0].resetType);
+      node.title = `${cell.key} · ${kindText}`;
+      node.setAttribute('aria-label', `${cell.key} ${kindText}`);
+      if (resetState.lockedDayByProduct[prod.id] === cell.key) {
+        node.classList.add('is-selected');
+        activeLockedNode = node;
       }
+      node.addEventListener('pointerenter', () => {
+        if (!resetState.lockedDayByProduct[prod.id]) {
+          renderInspectStrip(strip, prod, cell.key, cell.events, false, nowMs);
+        }
+      });
+      node.addEventListener('pointerleave', () => {
+        if (!resetState.lockedDayByProduct[prod.id]) {
+          showDefaultOrLocked();
+        }
+      });
+      node.addEventListener('focus', () => {
+        renderInspectStrip(strip, prod, cell.key, cell.events, false, nowMs);
+      });
+      node.addEventListener('blur', () => {
+        showDefaultOrLocked();
+      });
+      node.addEventListener('click', () => {
+        if (resetState.lockedDayByProduct[prod.id] === cell.key) {
+          resetState.lockedDayByProduct[prod.id] = null;
+          node.classList.remove('is-selected');
+          activeLockedNode = null;
+        } else {
+          if (activeLockedNode) activeLockedNode.classList.remove('is-selected');
+          resetState.lockedDayByProduct[prod.id] = cell.key;
+          node.classList.add('is-selected');
+          activeLockedNode = node;
+        }
+        showDefaultOrLocked();
+      });
     }
-
-    const timeNode = el('time', 'reset-event-time', formatFullTime(ev.sortTime));
-    if (ev.sortTime) timeNode.dateTime = ev.sortTime;
-    top.append(badges, timeNode);
-
-    const summary = el('p', 'reset-event-summary', buildEventSummary(ev));
-
-    const meta = el('div', 'reset-event-meta');
-    const winText = formatWindows(ev.scope?.windows);
-    const scopeLine = `适用范围：${formatPlans(ev.scope?.plans)} · ${winText}`;
-    meta.append(el('div', '', scopeLine));
-    const procText = buildProcessText(ev, nowMs);
-    if (procText) meta.append(el('div', '', procText));
-
-    const prov = el('div', 'reset-inline-links reset-event-links');
-    prov.append(el('span', 'provenance-prefix', '来源追溯：'));
-    const hasSchedPosts = (ev.schedules || []).filter(s => s.postUrl);
-    let added = false;
-    const appendSep = () => {
-      if (added) prov.append(el('span', 'link-sep', '·'));
-      added = true;
-    };
-
-    if (ev.completion?.postUrl) {
-      appendSep();
-      const label = hasSchedPosts.length
-        ? `完成原帖 @${ev.completion.handle || 'x'} (𝕏)`
-        : `原帖 @${ev.completion.handle || 'x'} (𝕏)`;
-      prov.append(extLink(label, ev.completion.postUrl));
-    } else if (ev.completion?.origin === 'operator') {
-      appendSep();
-      prov.append(el('span', 'provenance-tag', '汇总站人工确认（无确认原帖）'));
-    }
-
-    const seenUrls = new Set(ev.completion?.postUrl ? [ev.completion.postUrl] : []);
-    for (const s of hasSchedPosts.slice(0, 2)) {
-      if (seenUrls.has(s.postUrl)) continue;
-      seenUrls.add(s.postUrl);
-      appendSep();
-      prov.append(extLink(`排期原帖 @${s.handle || 'x'} (𝕏)`, s.postUrl));
-    }
-
-    const detailHref = ev.completion?.detailUrl || ev.schedules?.[0]?.detailUrl;
-    if (detailHref) {
-      appendSep();
-      prov.append(extLink(`${ev.sourceName} 记录`, detailHref));
-    }
-
-    item.append(top, summary, meta, prov);
-    ol.append(item);
+    grid.append(node);
   }
 
-  listWrap.append(ol);
+  showDefaultOrLocked();
+  bodyRow.append(weekdays, grid);
+  board.append(monthRow, bodyRow);
+  boardScroll.append(board);
+  zone.append(boardScroll, strip);
 
-  if (filtered.length > resetState.visibleCount) {
-    const remain = filtered.length - resetState.visibleCount;
-    const moreWrap = el('div', 'reset-more-wrap');
-    const moreBtn = el('button', 'reset-more-btn', `展开更早记录（剩余 ${remain} 条）`);
-    moreBtn.type = 'button';
-    moreBtn.addEventListener('click', () => {
-      resetState.visibleCount += 8;
-      renderTimelineInto(listWrap, data, Date.now());
-    });
-    moreWrap.append(moreBtn);
-    listWrap.append(moreWrap);
-  }
+  requestAnimationFrame(() => {
+    if (boardScroll.scrollWidth > boardScroll.clientWidth) {
+      boardScroll.scrollLeft = boardScroll.scrollWidth;
+    }
+  });
+
+  return zone;
 }
 
 function renderResetDetail(container) {
@@ -569,24 +583,13 @@ function renderResetDetail(container) {
   const wrap = el('div', 'reset-detail');
 
   if (resetState.status === 'loading') {
-    wrap.append(el('p', 'reset-placeholder', '正在读取重置详情…'));
+    wrap.append(el('p', 'reset-empty-msg', '正在读取热力图数据…'));
     container.append(wrap);
     return;
   }
 
   if (resetState.status === 'error' || !resetState.data) {
-    const notice = el('div', 'reset-notice is-expired');
-    notice.append(
-      el('strong', '', '数据暂不可用：'),
-      document.createTextNode('当前未能读取同源重置快照，不会以空白冒充“暂无新信号”。可直接访问原汇总站核实：')
-    );
-    const links = el('div', 'reset-inline-links');
-    links.append(
-      extLink('Did Codex Reset', 'https://didcodexreset.com/zh.html'),
-      el('span', 'link-sep', '·'),
-      extLink('Agy Reset', 'https://agyreset.com/zh')
-    );
-    wrap.append(notice, links);
+    wrap.append(el('p', 'reset-empty-msg', '当前未能读取热力图快照，请稍后重试或访问原汇总站。'));
     container.append(wrap);
     return;
   }
@@ -595,159 +598,34 @@ function renderResetDetail(container) {
   const { data } = resetState;
   const freshness = evaluateFreshness(data, nowMs);
 
-  const notice = el('div', freshness.isExpired ? 'reset-notice is-expired' : 'reset-notice');
-  if (freshness.isExpired) {
-    const snapFull = freshness.snapshotIso ? formatFullTime(freshness.snapshotIso) : '未知时间';
-    notice.append(
-      el('p', 'reset-notice-main', `数据已过期：最近一次快照为 ${snapFull} (UTC+8)，距今约 ${Math.floor(freshness.ageHours)} 小时（尚未启用自动刷新）。下方展示当时记录仅供参考。`),
-      el('p', 'reset-notice-sub', '公开公告信号不代表个人账户额度；5 小时 / 每周常规滚动窗口请以客户端为准。')
-    );
-  } else {
-    const snapFull = freshness.snapshotIso ? formatFullTime(freshness.snapshotIso) : '未知';
-    notice.append(
-      el('p', 'reset-notice-main', '公开公告信号汇总，不代表你的个人账号已重置；常规 5 小时 / 每周用量窗口请以客户端显示为准。'),
-      el('p', 'reset-notice-sub', `显示时区：北京时间 (UTC+8) · 来源快照时间：${snapFull}`)
-    );
-  }
-  wrap.append(notice);
-
-  const grid = el('div', 'reset-current-grid');
-  for (const key of ['codex', 'agy']) {
-    const prod = data.products[key];
-    const st = deriveProductState(prod, freshness, nowMs);
-    const card = el('section', 'reset-status-card');
-    card.setAttribute('aria-label', `${prod.name} 当前情况`);
-
-    const head = el('div', 'reset-status-head');
-    head.append(
-      el('h3', 'reset-status-title', `${prod.name} 当前情况`),
-      el('span', `crayon-pill tone-${st.tone}`, st.label)
-    );
-    card.append(head);
-
-    const dl = el('dl', 'reset-kv');
-
-    const verdictRow = el('div', 'reset-kv-row');
-    verdictRow.append(el('dt', '', '当前结论'), el('dd', '', describeCurrentVerdict(st, nowMs)));
-    dl.append(verdictRow);
-
-    const schedRow = el('div', 'reset-kv-row');
-    schedRow.append(el('dt', '', '待执行排期'));
-    const schedDd = el('dd', '');
-    if (st.activePending) {
-      schedDd.append(
-        el('div', 'reset-kv-main', `${formatScheduleWindow(st.activePending, nowMs)}（无精确秒数，不设倒计时）`),
-        el('div', 'reset-kv-sub', `${formatResetType(st.activePending.resetType)} · ${formatPlans(st.activePending.scope?.plans)}`)
-      );
-    } else if (st.activeElapsed) {
-      schedDd.append(
-        el('div', 'reset-kv-main', `原窗口（${formatScheduleWindow(st.activeElapsed, nowMs)}）已过，等待公开确认`),
-        el('div', 'reset-kv-sub', '排期过窗不代表已完成重置')
-      );
-    } else {
-      schedDd.textContent = '暂无明确公开排期';
-    }
-    schedRow.append(schedDd);
-    dl.append(schedRow);
-
-    if (key === 'codex') {
-      dl.append(createRecordRow(
-        '最近重置卡',
-        prod.latestBanked,
-        nowMs,
-        prod.latestBanked ? `${formatPlans(prod.latestBanked.scope?.plans)} · 存入可用次数，当前窗口不自动清零` : '',
-        prod.sourceName
-      ));
-      dl.append(createRecordRow(
-        '最近全局重置',
-        prod.latestGlobal,
-        nowMs,
-        prod.latestGlobal ? `${formatPlans(prod.latestGlobal.scope?.plans)} · 直接刷新适用窗口` : '',
-        prod.sourceName
-      ));
-    } else {
-      const latestModel = prod.latestGlobal ? formatModelScope(prod.latestGlobal.scope) : '';
-      dl.append(createRecordRow(
-        '最近全局重置',
-        prod.latestGlobal,
-        nowMs,
-        prod.latestGlobal
-          ? `${latestModel ? `${latestModel} · ` : ''}${formatPlans(prod.latestGlobal.scope?.plans)}`
-          : '',
-        prod.sourceName
-      ));
-      if (prod.latestAllModelsGlobal && prod.latestAllModelsGlobal.id !== prod.latestGlobal?.id) {
-        dl.append(createRecordRow(
-          '上次全模型重置',
-          prod.latestAllModelsGlobal,
-          nowMs,
-          `全部模型 · ${formatPlans(prod.latestAllModelsGlobal.scope?.plans)}`,
-          prod.sourceName
-        ));
-      } else if (prod.latestBanked) {
-        dl.append(createRecordRow(
-          '最近重置卡',
-          prod.latestBanked,
-          nowMs,
-          `${formatPlans(prod.latestBanked.scope?.plans)} · 存入可用次数`,
-          prod.sourceName
-        ));
-      }
-    }
-
-    card.append(dl);
-    grid.append(card);
-  }
-  wrap.append(grid);
-
-  const timelineSec = el('section', 'reset-timeline-section');
-  timelineSec.setAttribute('aria-label', '重置事件时间线与历史记录');
-
-  const bar = el('div', 'reset-timeline-bar');
-  bar.append(el('h3', 'reset-timeline-title', '近期事件与历史记录'));
-
-  const filters = el('div', 'reset-filters');
-  filters.setAttribute('role', 'group');
-  filters.setAttribute('aria-label', '按产品筛选事件');
-
-  const listWrap = el('div', 'reset-timeline-wrap');
-  const filterOptions = [
-    ['all', '全部'],
-    ['codex', 'Codex'],
-    ['agy', 'Antigravity']
-  ];
-  const filterBtns = [];
-
-  for (const [val, label] of filterOptions) {
-    const btn = el('button', 'reset-filter-btn', label);
-    btn.type = 'button';
-    btn.setAttribute('aria-pressed', String(resetState.filter === val));
-    btn.addEventListener('click', () => {
-      if (resetState.filter === val) return;
-      resetState.filter = val;
-      resetState.visibleCount = 8;
-      filterBtns.forEach(([bVal, bNode]) => bNode.setAttribute('aria-pressed', String(bVal === val)));
-      renderTimelineInto(listWrap, data, Date.now());
-    });
-    filterBtns.push([val, btn]);
-    filters.append(btn);
-  }
-
-  bar.append(filters);
-  renderTimelineInto(listWrap, data, nowMs);
-  timelineSec.append(bar, listWrap);
-  wrap.append(timelineSec);
-
-  const foot = el('div', 'reset-footnote');
-  foot.append(
-    document.createTextNode('数据来源：'),
-    extLink('Did Codex Reset', data.products.codex.sourceUrl),
-    el('span', 'link-sep', '·'),
-    extLink('Agy Reset', data.products.agy.sourceUrl),
-    document.createTextNode(' 公开接口（第三方整理，与 OpenAI / Google 无关；仅展示结构化事实与来源追溯，不引用任何原文）')
+  const zones = el('div', 'reset-heatmap-stack');
+  zones.append(
+    renderProductHeatmapZone(data.products.codex, freshness, nowMs),
+    renderProductHeatmapZone(data.products.agy, freshness, nowMs)
   );
-  wrap.append(foot);
 
+  const bottom = el('div', 'heatmap-footer');
+  const legend = el('div', 'heatmap-legend');
+  const legendItems = [
+    ['is-global', '全局重置'],
+    ['is-banked', '重置卡'],
+    ['is-split', '全局 + 重置卡'],
+    ['is-scheduled', '计划']
+  ];
+  for (const [cls, text] of legendItems) {
+    const item = el('span', 'legend-item');
+    item.append(el('span', `hm-swatch ${cls}`), document.createTextNode(text));
+    legend.append(item);
+  }
+
+  const snapStr = freshness.snapshotIso ? formatShortClock(freshness.snapshotIso, nowMs) : '未知';
+  const note = el('span', freshness.isExpired ? 'heatmap-foot-note is-expired' : 'heatmap-foot-note');
+  note.textContent = freshness.isExpired
+    ? `旧快照 ${snapStr}（已超 ${Math.floor(freshness.ageHours)}h） · 公开信号非个人额度`
+    : `快照 ${snapStr} (UTC+8) · 公开信号非个人额度`;
+
+  bottom.append(legend, note);
+  wrap.append(zones, bottom);
   container.append(wrap);
 }
 
@@ -759,11 +637,12 @@ function mountResetSlots() {
 }
 
 async function loadResetSnapshot() {
+  if (resetState.status === 'ready' && resetState.data) return;
   try {
     const res = await fetch('/data/reset.json', { headers: { Accept: 'application/json' } });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const json = await res.json();
-    if (!json?.products?.codex || !json?.products?.agy || !Array.isArray(json.events)) {
+    if (!json?.products?.codex || !json?.products?.agy) {
       throw new Error('Invalid reset snapshot');
     }
     resetState.data = json;
@@ -782,10 +661,10 @@ function readInitialView() {
 }
 function navigate(module) {
   currentModule = Object.hasOwn(modules, module) ? module : 'news';
-  render();
+  render(true);
   window.scrollTo(0, 0);
 }
-function render() {
+function render(animateSwitch = false) {
   document.querySelector('.hub').dataset.module = currentModule;
   tabs.forEach(tab => {
     const selected = tab.dataset.module === currentModule;
@@ -799,7 +678,7 @@ function render() {
   function updateExpansion() {
     const active = expandedColumns.get(module);
     columns.style.setProperty('--column-tracks', modules[module].items.map(([id]) =>
-      active ? (id === active ? 'minmax(0, 2.8fr)' : 'minmax(150px, 1fr)') : 'minmax(0, 1fr)'
+      active ? (id === active ? 'minmax(0, 3.1fr)' : 'minmax(155px, 1fr)') : 'minmax(0, 1fr)'
     ).join(' '));
     columns.querySelectorAll('.module-column').forEach(column => {
       const open = column.dataset.column === active;
@@ -851,8 +730,10 @@ function render() {
   updateExpansion();
   panel.replaceChildren(columns);
   mountResetSlots();
-  panel.classList.remove('enter');
-  requestAnimationFrame(() => panel.classList.add('enter'));
+  if (animateSwitch) {
+    panel.classList.remove('enter');
+    requestAnimationFrame(() => panel.classList.add('enter'));
+  }
 }
 tabs.forEach((tab, index) => {
   tab.addEventListener('click', () => navigate(tab.dataset.module));
@@ -868,7 +749,7 @@ tabs.forEach((tab, index) => {
     navigate(tabs[next].dataset.module);
   });
 });
-render();
+render(false);
 loadResetSnapshot();
 
 // Hover is optional: keyboard focus and touch/click expose the same information.
