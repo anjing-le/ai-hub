@@ -35,3 +35,5 @@ npm run dev
 视觉规范见 `docs/design.md`。包含 AI 时报、AI 经验库及分类空卡片，点击查看空白详情；广告、微信和二维码位已预留。无页头、页脚或虚构数据。
 
 交互代码在 `public/app.js`，样式在 `public/app.css`。`data-summary-slot` 与 `data-content-slot` 为后续内容接入点；`data-slot` 标识广告和联系位置。路由示例：`#news/reset`、`#library/prompts`。不支持 JS 时目前没有交互内容。
+
+构建时为 CSS、JS 生成内容哈希文件名，更新后自动换 URL，避免旧资源缓存影响新版本交互。
