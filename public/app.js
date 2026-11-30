@@ -150,12 +150,12 @@ function formatUpcomingEta(sched, nowMs) {
   if (!Number.isFinite(endMs)) return '已发布排期预告';
   const remainHrs = Math.max(1, Math.ceil((endMs - nowMs) / 3600000));
   if (sched.schedulePrecision === 'datetime' && sched.scheduleConstraint === 'deadline') {
-    return `${formatShortClock(win.endAt, nowMs)} 前（约 ${remainHrs} 小时内）`;
+    return `${formatShortClock(win.endAt, nowMs)} 前（UTC+8 · 约 ${remainHrs} 小时内）`;
   }
   if (dateKeyInTz(win.startAt) === dateKeyInTz(nowMs) || remainHrs <= 24) {
-    return `预计今日内（${formatShortClock(win.endAt, nowMs)} 前）`;
+    return `预计今日内（${formatShortClock(win.endAt, nowMs)} 前 · UTC+8）`;
   }
-  return `预计 ${formatShortClock(win.startAt, nowMs)} ～ ${formatShortClock(win.endAt, nowMs)}`;
+  return `预计 ${formatShortClock(win.startAt, nowMs)} ～ ${formatShortClock(win.endAt, nowMs)}（UTC+8）`;
 }
 
 function evaluateFreshness(data, nowMs) {
@@ -281,7 +281,7 @@ function renderResetSummary(container) {
       const timeLine = el('div', 'latest-time-line');
       timeLine.append(el('span', 'latest-time', formatSlashDateTime(st.latest.time)));
       const rel = formatRelativeDays(st.latest.time, nowMs);
-      if (rel) timeLine.append(el('span', 'rel-time', `（${rel}）`));
+      timeLine.append(el('span', 'rel-time', rel ? `（${rel} · UTC+8）` : '（UTC+8）'));
       timeLine.append(
         el('span', `type-tag is-${resetTypeTone(st.latest.resetType)}`, formatResetType(st.latest.resetType))
       );
@@ -309,13 +309,7 @@ function renderResetSummary(container) {
     zonesWrap.append(zone);
   }
 
-  const foot = el('p', freshness.isExpired ? 'reset-foot is-expired' : 'reset-foot');
-  const snapStr = freshness.snapshotIso ? formatShortClock(freshness.snapshotIso, nowMs) : '未知';
-  foot.textContent = freshness.isExpired
-    ? `旧快照 ${snapStr}（已超 ${Math.floor(freshness.ageHours)} 小时） · 公开信号非个人额度`
-    : `快照 ${snapStr} (UTC+8) · 公开信号，非个人额度`;
-
-  wrap.append(zonesWrap, foot);
+  wrap.append(zonesWrap);
   container.append(wrap);
 }
 
@@ -428,9 +422,7 @@ function renderInspectStrip(stripNode, prod, dayKey, events, isDefaultLatest, no
   stripNode.append(el('span', 'inspect-time', formatSlashDateTime(primary.time)));
 
   const rel = formatRelativeDays(primary.time, nowMs);
-  if (rel && isDefaultLatest) {
-    stripNode.append(el('span', 'rel-time', `（${rel}）`));
-  }
+  stripNode.append(el('span', 'rel-time', rel && isDefaultLatest ? `（${rel} · UTC+8）` : '（UTC+8）'));
 
   stripNode.append(
     el('span', `type-tag is-${primary.state !== 'completed' ? 'purple' : resetTypeTone(primary.resetType)}`, formatResetType(primary.resetType))
@@ -614,13 +606,7 @@ function renderResetDetail(container) {
     legend.append(item);
   }
 
-  const snapStr = freshness.snapshotIso ? formatShortClock(freshness.snapshotIso, nowMs) : '未知';
-  const note = el('span', freshness.isExpired ? 'heatmap-foot-note is-expired' : 'heatmap-foot-note');
-  note.textContent = freshness.isExpired
-    ? `旧快照 ${snapStr}（已超 ${Math.floor(freshness.ageHours)}h） · 公开信号非个人额度`
-    : `快照 ${snapStr} (UTC+8) · 公开信号非个人额度`;
-
-  bottom.append(legend, note);
+  bottom.append(legend);
   wrap.append(zones, bottom);
   container.append(wrap);
 }

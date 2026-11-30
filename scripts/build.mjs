@@ -118,14 +118,6 @@ function buildPrerenderedNewsHtml(resetData, buildMs) {
 
   let resetSummaryInner = '';
   if (resetData?.products?.codex && resetData?.products?.agy) {
-    const candidates = [
-      resetData.products.codex.sourceGeneratedAt,
-      resetData.products.agy.sourceGeneratedAt,
-      resetData.syncedAt
-    ].map(v => Date.parse(v || '')).filter(Number.isFinite);
-    const snapMs = candidates.length ? Math.min(...candidates) : Date.parse(resetData.syncedAt || '');
-    const snapStr = Number.isFinite(snapMs) ? formatShortClock(new Date(snapMs).toISOString(), buildMs) : '未知';
-
     const zonesHtml = ['codex', 'agy'].map(key => {
       const prod = resetData.products[key];
       const latest = prod.latestCompleted || prod.latestGlobal || prod.latestBanked;
@@ -139,11 +131,12 @@ function buildPrerenderedNewsHtml(resetData, buildMs) {
       let latestRowsHtml = `<div class="reset-row"><span class="reset-row-label">最近完成</span><div class="reset-row-val">暂无公开记录</div></div>`;
       if (latest) {
         const rel = formatRelativeDays(latest.time, buildMs);
+        const parenText = rel ? `（${rel} · UTC+8）` : '（UTC+8）';
         const modelLabel = key === 'agy' ? formatModelScope(latest.modelScope, latest.modelIds) : '';
         const planLabel = formatPlans(latest.plans);
         const scopeStr = [modelLabel, planLabel].filter(Boolean).join(' · ') || '未指明';
         latestRowsHtml =
-          `<div class="reset-row"><span class="reset-row-label">最近完成</span><div class="reset-row-val"><div class="latest-time-line"><span class="latest-time">${escapeHtml(formatSlashDateTime(latest.time))}</span>${rel ? `<span class="rel-time">（${escapeHtml(rel)}）</span>` : ''}<span class="type-tag is-${resetTypeTone(latest.resetType)}">${escapeHtml(formatResetType(latest.resetType))}</span></div></div></div>` +
+          `<div class="reset-row"><span class="reset-row-label">最近完成</span><div class="reset-row-val"><div class="latest-time-line"><span class="latest-time">${escapeHtml(formatSlashDateTime(latest.time))}</span><span class="rel-time">${escapeHtml(parenText)}</span><span class="type-tag is-${resetTypeTone(latest.resetType)}">${escapeHtml(formatResetType(latest.resetType))}</span></div></div></div>` +
           `<div class="reset-row"><span class="reset-row-label">重置范围</span><div class="reset-row-val scope-val">${escapeHtml(scopeStr)}</div></div>`;
       }
 
@@ -152,7 +145,7 @@ function buildPrerenderedNewsHtml(resetData, buildMs) {
         `<div class="reset-zone-rows">${upcomingRowHtml}${latestRowsHtml}</div></section>`;
     }).join('');
 
-    resetSummaryInner = `<div class="reset-summary"><div class="reset-zones">${zonesHtml}</div><p class="reset-foot">快照 ${escapeHtml(snapStr)} (UTC+8) · 公开信号，非个人额度</p></div>`;
+    resetSummaryInner = `<div class="reset-summary"><div class="reset-zones">${zonesHtml}</div></div>`;
   }
 
   const columnsHtml = cols.map(([id, name, accent]) => {
