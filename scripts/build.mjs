@@ -124,30 +124,27 @@ function buildPrerenderedNewsHtml(resetData, buildMs) {
       const prod = resetData.products[key];
       const latest = prod.latestCompleted || prod.latestGlobal || prod.latestBanked;
       const pending = prod.nextScheduled;
-      const pillTone = pending ? 'active' : 'idle';
-      const pillLabel = pending ? '有排期预警' : '暂无排期预警';
+      const heroTone = pending ? 'active' : 'idle';
+      const heroText = pending ? '有排期预警' : '暂无排期预警';
 
-      let heroHtml = `<div class="reset-hero"><div class="reset-hero-sub">暂无公开记录</div></div>`;
-      let metaHtml = '';
+      let factsHtml = `<div class="zone-facts"><div class="zone-fact-line zone-line-muted">上次：暂无公开记录</div></div>`;
       if (latest) {
-        const relHero = formatRelativeDays(latest.time, buildMs, true) || '已记录';
+        const rel = formatRelativeDays(latest.time, buildMs) || '已记录';
         const modelLabel = key === 'agy' ? formatModelScope(latest.modelScope, latest.modelIds) : '';
         const planLabel = formatPlans(latest.plans);
-        const scopeStr = [modelLabel, planLabel].filter(Boolean).join(' · ') || '未指明';
-        heroHtml =
-          `<div class="reset-hero">` +
-          `<div class="reset-eyebrow"><span class="reset-eyebrow-label">最近完成</span><span class="type-tag is-${resetTypeTone(latest.resetType)}">${escapeHtml(formatResetType(latest.resetType))}</span></div>` +
-          `<div class="reset-hero-primary">${escapeHtml(relHero)}</div>` +
-          `<div class="reset-hero-sub">${escapeHtml(formatSlashDateTime(latest.time))}（UTC+8）</div>` +
+        const scopeStr = [formatResetType(latest.resetType), modelLabel, planLabel].filter(Boolean).join(' · ');
+        factsHtml =
+          `<div class="zone-facts">` +
+          `<div class="zone-fact-line"><span class="zone-line-muted">上次：</span><strong class="zone-line-strong">${escapeHtml(rel)}</strong><span class="zone-line-muted"> · ${escapeHtml(formatSlashDateTime(latest.time))} (UTC+8)</span></div>` +
+          `<div class="zone-fact-line"><span class="zone-line-muted">范围：</span><span class="zone-line-body">${escapeHtml(scopeStr)}</span></div>` +
           `</div>`;
-        metaHtml =
-          `<div class="reset-zone-meta"><div class="reset-meta-item"><span class="reset-meta-label">重置范围</span><span class="reset-meta-val">${escapeHtml(scopeStr)}</span></div></div>`;
       }
 
       return `<section class="reset-zone is-${key}" aria-label="${escapeHtml(prod.name)} 重置监控">` +
         `<div class="zone-main">` +
-        `<div class="reset-zone-head"><span class="product-brand"><img class="product-brand-icon" src="/assets/brands/${key === 'agy' ? 'antigravity' : 'codex'}-crayon-v2.png" width="44" height="44" alt="" decoding="async"><span class="reset-product-name">${escapeHtml(prod.name)}</span></span><span class="alert-pill is-${pillTone}"><span class="alert-dot"></span>${escapeHtml(pillLabel)}</span></div>` +
-        `${heroHtml}${metaHtml}</div></section>`;
+        `<div class="reset-zone-head"><span class="product-brand"><img class="product-brand-icon" src="/assets/brands/${key === 'agy' ? 'antigravity' : 'codex'}-crayon-v2.png" width="44" height="44" alt="" decoding="async"><span class="reset-product-name">${escapeHtml(prod.name)}</span></span></div>` +
+        `<div class="status-hero is-${heroTone}"><div class="status-hero-line"><span class="status-dot"></span><span class="status-hero-text">${escapeHtml(heroText)}</span></div></div>` +
+        `${factsHtml}</div></section>`;
     }).join('');
 
     resetSummaryInner = `<div class="reset-summary"><div class="reset-zones">${zonesHtml}</div></div>`;

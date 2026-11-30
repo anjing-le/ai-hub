@@ -180,25 +180,25 @@ function deriveAlertState(prod, freshness, nowMs) {
   const completedToday = latest?.time && dateKeyInTz(latest.time) === todayKey;
 
   if (freshness.isExpired) {
-    return { tone: 'expired', pillText: '快照已过期', activePending, activeElapsed, latest };
+    return { tone: 'expired', heroText: '数据快照已过期', heroNote: '', activePending, activeElapsed, latest };
   }
   if (activePending) {
-    return { tone: 'active', pillText: '有排期预警', activePending, activeElapsed, latest };
+    const winEnd = activePending.scheduleWindow?.endAt;
+    const remainHrs = winEnd ? Math.max(1, Math.ceil((Date.parse(winEnd) - nowMs) / 3600000)) : null;
+    const heroText = activePending.schedulePrecision === 'datetime' && remainHrs
+      ? `预计 ${remainHrs} 小时内重置`
+      : '有排期预警';
+    const heroNote = `${formatUpcomingEta(activePending, nowMs)} · ${formatResetType(activePending.resetType)}`;
+    return { tone: 'active', heroText, heroNote, activePending, activeElapsed, latest };
   }
   if (completedToday) {
-    const label = latest.resetType === 'banked' ? '今日已发卡' : '今日已重置';
-    return { tone: 'active', pillText: label, activePending, activeElapsed, latest };
+    const heroText = latest.resetType === 'banked' ? '今日已发放重置卡' : '今日已完成重置';
+    return { tone: 'active', heroText, heroNote: '', activePending, activeElapsed, latest };
   }
   if (activeElapsed) {
-    return { tone: 'warn', pillText: '过点待确认', activePending, activeElapsed, latest };
+    return { tone: 'warn', heroText: '排期已过点 · 待确认', heroNote: '', activePending, activeElapsed, latest };
   }
-  return { tone: 'idle', pillText: '暂无排期预警', activePending, activeElapsed, latest };
-}
-
-function createAlertBadge(alertState) {
-  const pill = el('span', `alert-pill is-${alertState.tone}`);
-  pill.append(el('span', 'alert-dot'), document.createTextNode(alertState.pillText));
-  return pill;
+  return { tone: 'idle', heroText: '暂无排期预警', heroNote: '', activePending, activeElapsed, latest };
 }
 
 function createProductBrand(prod) {
@@ -302,113 +302,80 @@ function buildHeatmapModel(prod, nowMs) {
 function renderExtraInspect(stripNode, prod, events, isComplementary, complementaryLabel, nowMs) {
   stripNode.replaceChildren();
   if (!events || !events.length) {
-    stripNode.append(el('span', 'inspect-muted', '悬停或点选色块可查看当日记录'));
+    stripNode.append(el('span', 'zone-line-muted', '悬停或点选色块查看当日记录'));
     return;
   }
   const primary = events[0];
   if (isComplementary) {
-    stripNode.append(
-      el('span', 'reset-meta-label', complementaryLabel),
-      el('span', 'reset-meta-val', `${formatSlashDateTime(primary.time)}（${formatRelativeDays(primary.time, nowMs)} · UTC+8）`)
+    const rel = formatRelativeDays(primary.time, nowMs);
+    const line = el('div', 'zone-fact-line');
+    line.append(
+      el('span', 'zone-line-muted', `${complementaryLabel}：`),
+      el('strong', 'zone-line-strong', rel || ''),
+      el('span', 'zone-line-muted', `${rel ? ' · ' : ''}${formatSlashDateTime(primary.time)} (UTC+8)`)
     );
+    stripNode.append(line);
     return;
-  }
-
-  const left = el('div', 'inspect-selected-left');
-  left.append(
-    el('span', 'inspect-time', `${formatSlashDateTime(primary.time)}（UTC+8）`),
-    el('span', `type-tag is-${primary.state !== 'completed' ? 'purple' : resetTypeTone(primary.resetType)}`, formatResetType(primary.resetType))
-  );
-  if (events.length > 1) {
-    left.append(el('span', 'inspect-extra', `当日 ${events.length} 次`));
   }
 
   const modelLabel = prod.id === 'agy' ? formatModelScope(primary.modelScope, primary.modelIds) : '';
   const planLabel = formatPlans(primary.plans);
-  const scopeStr = [modelLabel, planLabel].filter(Boolean).join(' · ') || '未指明';
-  const right = el('span', 'inspect-scope', `重置范围：${scopeStr}`);
+  const scopeParts = [formatResetType(primary.resetType), modelLabel, planLabel].filter(Boolean);
+  const extraCount = events.length > 1 ? `（当日 ${events.length} 次）` : '';
 
-  stripNode.append(left, right);
+  const line = el('div', 'zone-fact-line');
+  line.append(
+    el('span', 'zone-line-muted', '选中：'),
+    el('strong', 'zone-line-strong', `${formatSlashDateTime(primary.time)} (UTC+8)`),
+    el('span', 'zone-line-muted', ` · ${scopeParts.join(' · ')}${extraCount}`)
+  );
+  stripNode.append(line);
 }
 
 function buildZoneMain(key, prod, st, nowMs) {
   const main = el('div', 'zone-main');
 
   const head = el('div', 'reset-zone-head');
-  head.append(createProductBrand(prod), createAlertBadge(st));
+  head.append(createProductBrand(prod));
   main.append(head);
 
-  const hero = el('div', 'reset-hero');
-  const footMeta = el('div', 'reset-zone-meta');
+  const hero = el('div', `status-hero is-${st.tone}`);
+  const heroLine = el('div', 'status-hero-line');
+  heroLine.append(
+    el('span', 'status-dot'),
+    el('span', 'status-hero-text', st.heroText)
+  );
+  hero.append(heroLine);
+  if (st.heroNote) {
+    hero.append(el('div', 'status-hero-note', st.heroNote));
+  }
+  main.append(hero);
 
-  if (st.activePending) {
-    const eyebrow = el('div', 'reset-eyebrow is-upcoming');
-    eyebrow.append(
-      el('span', '', '预计下次'),
-      el('span', `type-tag is-${resetTypeTone(st.activePending.resetType)}`, formatResetType(st.activePending.resetType))
+  const facts = el('div', 'zone-facts');
+  if (st.latest) {
+    const rel = formatRelativeDays(st.latest.time, nowMs);
+    const timeLine = el('div', 'zone-fact-line');
+    timeLine.append(
+      el('span', 'zone-line-muted', '上次：'),
+      el('strong', 'zone-line-strong', rel || '已记录'),
+      el('span', 'zone-line-muted', ` · ${formatSlashDateTime(st.latest.time)} (UTC+8)`)
     );
-    const winEnd = st.activePending.scheduleWindow?.endAt;
-    const remainHrs = winEnd ? Math.max(1, Math.ceil((Date.parse(winEnd) - nowMs) / 3600000)) : null;
-    const heroMainText = st.activePending.schedulePrecision === 'datetime' && remainHrs
-      ? `约 ${remainHrs} 小时内`
-      : '排期进行中';
-    hero.append(
-      eyebrow,
-      el('div', 'reset-hero-primary is-upcoming', heroMainText),
-      el('div', 'reset-hero-sub', formatUpcomingEta(st.activePending, nowMs))
-    );
-    if (st.latest) {
-      const lastMetaRow = el('div', 'reset-meta-item');
-      lastMetaRow.append(
-        el('span', 'reset-meta-label', '上次完成'),
-        el('span', 'reset-meta-val', `${formatSlashDateTime(st.latest.time)}（${formatRelativeDays(st.latest.time, nowMs)}）`)
-      );
-      footMeta.append(lastMetaRow);
-    }
-    const modelLabel = key === 'agy' ? formatModelScope(st.activePending.modelScope, st.activePending.modelIds) : '';
-    const planLabel = formatPlans(st.activePending.plans);
-    const scopeParts = [modelLabel, planLabel].filter(Boolean);
-    const scopeRow = el('div', 'reset-meta-item');
-    scopeRow.append(
-      el('span', 'reset-meta-label', '重置范围'),
-      el('span', 'reset-meta-val', scopeParts.length ? scopeParts.join(' · ') : '未指明')
-    );
-    footMeta.append(scopeRow);
-  } else if (st.latest) {
-    const eyebrow = el('div', 'reset-eyebrow');
-    eyebrow.append(
-      el('span', 'reset-eyebrow-label', '最近完成'),
-      el('span', `type-tag is-${resetTypeTone(st.latest.resetType)}`, formatResetType(st.latest.resetType))
-    );
-    const relHero = formatRelativeDays(st.latest.time, nowMs, true) || '已记录';
-    hero.append(
-      eyebrow,
-      el('div', 'reset-hero-primary', relHero),
-      el('div', 'reset-hero-sub', `${formatSlashDateTime(st.latest.time)}（UTC+8）`)
-    );
-    if (st.activeElapsed) {
-      const elapsedItem = el('div', 'reset-meta-item is-warn');
-      elapsedItem.append(
-        el('span', 'reset-meta-label', '排期状态'),
-        el('span', 'reset-meta-val', '原排期已过点，待公开确认')
-      );
-      footMeta.append(elapsedItem);
-    }
+
     const modelLabel = key === 'agy' ? formatModelScope(st.latest.modelScope, st.latest.modelIds) : '';
     const planLabel = formatPlans(st.latest.plans);
-    const scopeParts = [modelLabel, planLabel].filter(Boolean);
-    const scopeItem = el('div', 'reset-meta-item');
-    scopeItem.append(
-      el('span', 'reset-meta-label', '重置范围'),
-      el('span', 'reset-meta-val', scopeParts.length ? scopeParts.join(' · ') : '未指明')
+    const scopeParts = [formatResetType(st.latest.resetType), modelLabel, planLabel].filter(Boolean);
+    const scopeLine = el('div', 'zone-fact-line');
+    scopeLine.append(
+      el('span', 'zone-line-muted', '范围：'),
+      el('span', 'zone-line-body', scopeParts.join(' · '))
     );
-    footMeta.append(scopeItem);
+
+    facts.append(timeLine, scopeLine);
   } else {
-    hero.append(el('div', 'reset-hero-sub', '暂无公开记录'));
+    facts.append(el('div', 'zone-fact-line zone-line-muted', '上次：暂无公开记录'));
   }
 
-  main.append(hero);
-  if (footMeta.childNodes.length) main.append(footMeta);
+  main.append(facts);
   return main;
 }
 
