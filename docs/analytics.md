@@ -6,7 +6,7 @@
 
 - 独立统计站点主机名：`ai-hub.anjing.cc`。
 - Site ID：`a090866f0d144347b8bb36fd78c74aa4`。
-- 使用手动安装，未改动父域名 `anjing.cc` 的现有统计配置；不要再开启 Pages 自动注入或重复插入 beacon。
+- 使用手动安装，未改动父域名 `anjing.cc` 的现有统计配置。父域名已开启自动注入，本页面 HTML 设置 `Cache-Control: no-transform` 阻止继承注入，确保只有独立 beacon；不要再开启 Pages 自动注入或重复插入。依据 Cloudflare Web Analytics FAQ 的 automatic setup 说明。
 - `public/analytics.js` 仅在 `location.hostname === 'ai-hub.anjing.cc'` 时加载官方脚本。本地、Pages 默认域名与预览地址不加载。
 - 官方 beacon 中的 token 是公开站点标识，不是可管理账户的 API 凭据。项目不保存 Cloudflare 管理凭据。
 - `spa: false`：采用整页浏览口径，不把 Tab/详情切换重复计作页面浏览。当前不提供按分类的访问报表或广告曝光、点击统计。
