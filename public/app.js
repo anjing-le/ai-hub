@@ -103,3 +103,15 @@ tabs.forEach((tab, index) => {
 window.addEventListener('popstate', () => render());
 window.addEventListener('hashchange', () => render());
 render();
+
+// Native disclosure stays keyboard accessible without a modal or page overlay.
+const contactMenu = document.querySelector('.contact-menu');
+document.addEventListener('pointerdown', event => {
+  if (contactMenu.open && !contactMenu.contains(event.target)) contactMenu.open = false;
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && contactMenu.open) {
+    contactMenu.open = false;
+    contactMenu.querySelector('summary').focus();
+  }
+});

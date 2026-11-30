@@ -20,19 +20,22 @@
         <button id="tab-news" class="tab" role="tab" aria-selected="true" aria-controls="module-panel" data-module="news">实时信息</button>
         <button id="tab-library" class="tab" role="tab" aria-selected="false" aria-controls="module-panel" tabindex="-1" data-module="library">经验库</button>
       </div>
+      <details class="contact-menu" data-slot="contact">
+        <summary>联系与合作</summary>
+        <section class="contact-popover" aria-label="联系方式">
+          <div class="contact-row"><span>微信</span><div class="wechat-value" data-slot="wechat-id"></div></div>
+          <div class="qr-space" data-slot="wechat-qr" aria-label="微信二维码位置留空"></div>
+        </section>
+      </details>
     </nav>
     <div class="layout">
       <section id="module-panel" class="module-panel" role="tabpanel" aria-labelledby="tab-news" tabindex="-1"></section>
-      <aside class="cooperation" aria-label="合作与联系">
+      <aside class="cooperation" aria-label="广告">
         <section class="reserve ad-reserve" aria-labelledby="ad-title" data-slot="sidebar-ad">
           <h2 id="ad-title">广告位</h2>
           <div class="reserved-space" aria-label="广告内容留空"></div>
         </section>
-        <section class="reserve contact-reserve" aria-labelledby="contact-title" data-slot="contact">
-          <h2 id="contact-title">联系与合作</h2>
-          <div class="contact-row"><span>微信</span><div class="wechat-value" data-slot="wechat-id"></div></div>
-          <div class="qr-space" data-slot="wechat-qr" aria-label="微信二维码位置留空"></div>
-        </section>
+
       </aside>
     </div>
   </main>
