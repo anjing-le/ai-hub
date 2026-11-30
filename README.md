@@ -32,7 +32,7 @@ npm run dev
 
 代码发布和监控数据刷新是两件事。当前已准备代码发布链路，数据采集、定时任务和监控 UI 均未启用。候选来源、限制和后续验收点见 `docs/reference-sources.md`。
 
-视觉规范见 `docs/design.md`。包含 AI 时报、AI 经验库及分类空卡片，点击查看空白详情；广告、微信和二维码位已预留。无页头、页脚或虚构数据。
+视觉规范见 `docs/design.md`。包含 实时信息、经验库及分类空卡片，点击查看空白详情；广告、微信和二维码位已预留。无页头、页脚或虚构数据。
 
 交互代码在 `public/app.js`，样式在 `public/app.css`。`data-summary-slot` 与 `data-content-slot` 为后续内容接入点；`data-slot` 标识广告和联系位置。路由示例：`#news/reset`、`#library/prompts`。不支持 JS 时目前没有交互内容。
 

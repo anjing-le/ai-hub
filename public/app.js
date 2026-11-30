@@ -1,6 +1,6 @@
 const modules = {
-  news: { name: 'AI 时报', items: [['reset', '重置监控', 'var(--yolk)'], ['updates', 'AI 资讯', 'var(--mist)'], ['rankings', 'LLM 排行榜', 'var(--lavender)']] },
-  library: { name: 'AI 经验库', items: [['prompts', '提示词', 'var(--sage)'], ['skills', 'Skill', 'var(--peach)'], ['tools', '工具', 'var(--mist)'], ['opensource', '开源项目', 'var(--lavender)']] }
+  news: { name: '实时信息', items: [['reset', '重置监控', 'var(--yolk)'], ['updates', 'AI 资讯', 'var(--mist)'], ['rankings', 'LLM 排行榜', 'var(--lavender)']] },
+  library: { name: '经验库', items: [['prompts', '提示词', 'var(--sage)'], ['skills', 'Skill', 'var(--peach)'], ['tools', '工具', 'var(--mist)'], ['opensource', '开源项目', 'var(--lavender)']] }
 };
 const panel = document.querySelector('#module-panel');
 const tabs = [...document.querySelectorAll('[role="tab"]')];
@@ -25,6 +25,7 @@ function render(focus = null) {
   currentModule = route.module;
   currentItem = route.item;
   const module = modules[currentModule];
+  document.querySelector('.hub').dataset.module = currentModule;
   tabs.forEach(tab => {
     const selected = tab.dataset.module === currentModule;
     tab.setAttribute('aria-selected', String(selected));
@@ -35,13 +36,13 @@ function render(focus = null) {
   const heading = document.createElement('div');
   heading.className = 'section-heading';
   const title = document.createElement('h1');
-  title.textContent = currentItem ? currentItem[1] : '简况';
+  title.textContent = currentItem ? currentItem[1] : '';
   title.tabIndex = -1;
   heading.append(title);
   if (currentItem) {
     const back = document.createElement('button');
     back.className = 'back';
-    back.textContent = '返回简况';
+    back.textContent = '返回';
     back.addEventListener('click', () => navigate(currentModule, null, currentItem[0]));
     heading.append(back);
     panel.append(heading);
@@ -54,11 +55,6 @@ function render(focus = null) {
     detail.append(body);
     panel.append(detail);
   } else {
-    const label = document.createElement('span');
-    label.className = 'module-name';
-    label.textContent = module.name;
-    heading.append(label);
-    panel.append(heading);
     const cards = document.createElement('div');
     cards.className = `cards ${currentModule}`;
     module.items.forEach(([id, name, accent]) => {
