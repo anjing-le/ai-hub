@@ -43,3 +43,7 @@ npm run dev
 广告预留位位于主内容之后，标识为 `data-slot="bottom-ad"`；主内容不再为广告保留侧栏。
 
 实时信息桌面默认三等宽栏目，经验库宽屏四栏、较窄屏两列。点击卡片内标题分割线，选中栏横向扩宽、相邻栏收窄，原位置切换为详情；再点恢复。手机单列显示。
+
+## 数据源
+
+第一批来源与栏目映射见 [数据源清单](docs/data-sources.md)，机器清单为 [public/data/sources.json](public/data/sources.json)。当前只登记来源，未启用自动采集。运行 `npm run check:sources` 校验；构建时也会执行。

@@ -1,0 +1,368 @@
+{
+  "note": "Single HTTP checks, not browser acceptance or permission to republish. CORS headers are observations only.",
+  "checks": [
+    {
+      "id": "did-status",
+      "url": "https://didcodexreset.com/openapi/v1/status",
+      "finalUrl": "https://didcodexreset.com/openapi/v1/status",
+      "status": 200,
+      "contentType": "application/json",
+      "cors": "*",
+      "checkedAt": "2026-11-30T07:03:36.873Z",
+      "json": {
+        "ok": true,
+        "keys": [
+          "ok",
+          "data"
+        ],
+        "dataKeys": [
+          "currentTime",
+          "timeZone",
+          "latestGlobal",
+          "latestBanked",
+          "nextScheduled"
+        ],
+        "hasMeta": false,
+        "generatedAt": null
+      }
+    },
+    {
+      "id": "did-reset",
+      "url": "https://didcodexreset.com/zh/api.html",
+      "finalUrl": "https://didcodexreset.com/zh/api.html",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "cors": null,
+      "checkedAt": "2026-11-30T07:03:36.874Z",
+      "title": "开放 API · Did Codex Reset",
+      "challenge": false
+    },
+    {
+      "id": "did-records",
+      "url": "https://didcodexreset.com/openapi/v1/records/latest?lang=zh-CN",
+      "finalUrl": "https://didcodexreset.com/openapi/v1/records/latest?lang=zh-CN",
+      "status": 200,
+      "contentType": "application/json",
+      "cors": "*",
+      "checkedAt": "2026-11-30T07:03:37.395Z",
+      "json": {
+        "ok": true,
+        "keys": [
+          "ok",
+          "data",
+          "meta"
+        ],
+        "dataKeys": [
+          "signalId",
+          "author",
+          "id",
+          "kind",
+          "resetType",
+          "announcedAt",
+          "effectiveAt",
+          "text",
+          "translatedText",
+          "confidence",
+          "scope",
+          "source",
+          "schedulePrecision",
+          "scheduleBasis",
+          "scheduleConstraint",
+          "scheduleTimezone",
+          "scheduleTimingSource",
+          "scheduleWindow",
+          "rolloutAnnouncedAt",
+          "rolloutSourcePostId",
+          "scheduleState",
+          "completedAt",
+          "completionRecordId",
+          "fulfillmentOrigin",
+          "relatedRecordIds"
+        ],
+        "hasMeta": true,
+        "generatedAt": "2026-11-30T07:02:04.438Z"
+      }
+    },
+    {
+      "id": "agy-status",
+      "url": "https://agyreset.com/openapi/v1/status",
+      "finalUrl": "https://agyreset.com/openapi/v1/status",
+      "status": 200,
+      "contentType": "application/json",
+      "cors": "*",
+      "checkedAt": "2026-11-30T07:03:37.816Z",
+      "json": {
+        "ok": true,
+        "keys": [
+          "ok",
+          "data"
+        ],
+        "dataKeys": [
+          "currentTime",
+          "timeZone",
+          "latestGlobal",
+          "latestBanked",
+          "nextScheduled"
+        ],
+        "hasMeta": false,
+        "generatedAt": null
+      }
+    },
+    {
+      "id": "agy-reset",
+      "url": "https://agyreset.com/api",
+      "finalUrl": "https://agyreset.com/api",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "cors": null,
+      "checkedAt": "2026-11-30T07:03:37.977Z",
+      "title": "Open API · Agy Reset",
+      "challenge": false
+    },
+    {
+      "id": "agy-records",
+      "url": "https://agyreset.com/openapi/v1/records/latest?lang=zh-CN",
+      "finalUrl": "https://agyreset.com/openapi/v1/records/latest?lang=zh-CN",
+      "status": 200,
+      "contentType": "application/json",
+      "cors": "*",
+      "checkedAt": "2026-11-30T07:03:38.566Z",
+      "json": {
+        "ok": true,
+        "keys": [
+          "ok",
+          "data",
+          "meta"
+        ],
+        "dataKeys": [
+          "signalId",
+          "author",
+          "id",
+          "kind",
+          "resetType",
+          "announcedAt",
+          "effectiveAt",
+          "text",
+          "translatedText",
+          "confidence",
+          "scope",
+          "source",
+          "schedulePrecision",
+          "scheduleBasis",
+          "scheduleConstraint",
+          "scheduleTimezone",
+          "scheduleTimingSource",
+          "scheduleWindow",
+          "rolloutAnnouncedAt",
+          "rolloutSourcePostId",
+          "scheduleState",
+          "completedAt",
+          "completionRecordId",
+          "fulfillmentOrigin",
+          "relatedRecordIds"
+        ],
+        "hasMeta": true,
+        "generatedAt": "2026-11-30T07:02:58.333Z"
+      }
+    },
+    {
+      "id": "openai-news",
+      "url": "https://openai.com/news/",
+      "finalUrl": "https://openai.com/news/",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "cors": null,
+      "checkedAt": "2026-11-30T07:03:39.303Z",
+      "title": "OpenAI News | OpenAI",
+      "challenge": false
+    },
+    {
+      "id": "openai-feed",
+      "url": "https://openai.com/news/rss.xml",
+      "finalUrl": "https://openai.com/news/rss.xml",
+      "status": 200,
+      "contentType": "text/xml; charset=utf-8",
+      "cors": null,
+      "checkedAt": "2026-11-30T07:03:39.309Z",
+      "feed": true,
+      "feedEntries": 1430
+    },
+    {
+      "id": "anthropic-news",
+      "url": "https://www.anthropic.com/news",
+      "finalUrl": "https://www.anthropic.com/news",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "cors": null,
+      "checkedAt": "2026-11-30T07:03:39.342Z",
+      "title": "Newsroom \\ Anthropic",
+      "challenge": false
+    },
+    {
+      "id": "hf-feed",
+      "url": "https://huggingface.co/blog/feed.xml",
+      "error": "TypeError",
+      "checkedAt": "2026-11-30T07:03:39.687Z"
+    },
+    {
+      "id": "deepmind-feed",
+      "url": "https://deepmind.google/blog/rss.xml",
+      "finalUrl": "https://deepmind.google/blog/rss.xml",
+      "status": 200,
+      "contentType": "application/xml",
+      "cors": null,
+      "checkedAt": "2026-11-30T07:03:40.101Z",
+      "feed": true,
+      "feedEntries": 100
+    },
+    {
+      "id": "hf-blog",
+      "url": "https://huggingface.co/blog",
+      "error": "TypeError",
+      "checkedAt": "2026-11-30T07:03:40.150Z"
+    },
+    {
+      "id": "qwen-news",
+      "url": "https://qwen.ai/blog",
+      "finalUrl": "https://qwen.ai/blog",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "cors": null,
+      "checkedAt": "2026-11-30T07:03:40.719Z",
+      "title": "Qwen",
+      "challenge": false
+    },
+    {
+      "id": "arena",
+      "url": "https://lmarena.ai/leaderboard",
+      "error": "TypeError",
+      "checkedAt": "2026-11-30T07:03:40.869Z"
+    },
+    {
+      "id": "artificial-analysis",
+      "url": "https://artificialanalysis.ai/leaderboards/models",
+      "finalUrl": "https://artificialanalysis.ai/leaderboards/models",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "cors": null,
+      "checkedAt": "2026-11-30T07:03:40.946Z",
+      "title": "LLM Leaderboard - Comparison of AI models from OpenAI, Anthropic, Google, Meta &amp; others | Artificial Analysis",
+      "challenge": false
+    },
+    {
+      "id": "prompts-chat",
+      "url": "https://prompts.chat/",
+      "error": "TypeError",
+      "checkedAt": "2026-11-30T07:03:41.382Z"
+    },
+    {
+      "id": "livebench",
+      "url": "https://livebench.ai/",
+      "finalUrl": "https://livebench.ai/",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "cors": "*",
+      "checkedAt": "2026-11-30T07:03:41.386Z",
+      "title": "LiveBench 2.0 - A challenging, contamination-free long-horizon AI benchmark",
+      "challenge": false
+    },
+    {
+      "id": "agentskills",
+      "url": "https://agentskills.io/home",
+      "finalUrl": "https://agentskills.io/home",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "cors": null,
+      "checkedAt": "2026-11-30T07:03:42.278Z",
+      "title": "Agent Skills Overview - Agent Skills",
+      "challenge": false
+    },
+    {
+      "id": "skills-sh",
+      "url": "https://skills.sh/",
+      "finalUrl": "https://www.skills.sh/",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "cors": null,
+      "checkedAt": "2026-11-30T07:03:43.929Z",
+      "title": "The Agent Skills Directory",
+      "challenge": false
+    },
+    {
+      "id": "mcp-api",
+      "url": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=1",
+      "finalUrl": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=1",
+      "status": 200,
+      "contentType": "application/json",
+      "cors": "*",
+      "checkedAt": "2026-11-30T07:03:46.300Z",
+      "json": {
+        "ok": null,
+        "keys": [
+          "servers",
+          "metadata"
+        ],
+        "dataKeys": [],
+        "hasMeta": false,
+        "generatedAt": null
+      }
+    },
+    {
+      "id": "hf-spaces",
+      "url": "https://huggingface.co/spaces",
+      "error": "TypeError",
+      "checkedAt": "2026-11-30T07:03:46.922Z"
+    },
+    {
+      "id": "swebench",
+      "url": "https://www.swebench.com/",
+      "finalUrl": "https://www.swebench.com/",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "cors": "*",
+      "checkedAt": "2026-11-30T07:03:47.017Z",
+      "title": "SWE-bench Leaderboards",
+      "challenge": false
+    },
+    {
+      "id": "mcp-registry",
+      "url": "https://registry.modelcontextprotocol.io/",
+      "finalUrl": "https://registry.modelcontextprotocol.io/",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "cors": "*",
+      "checkedAt": "2026-11-30T07:03:48.413Z",
+      "title": "Official MCP Registry",
+      "challenge": false
+    },
+    {
+      "id": "deepmind-news",
+      "url": "https://deepmind.google/blog/",
+      "error": "TypeError",
+      "checkedAt": "2026-11-30T07:03:48.716Z"
+    },
+    {
+      "id": "hf-models",
+      "url": "https://huggingface.co/models",
+      "error": "TypeError",
+      "checkedAt": "2026-11-30T07:03:48.931Z"
+    },
+    {
+      "id": "futuretools",
+      "url": "https://www.futuretools.io/",
+      "finalUrl": "https://futuretools.io/",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "cors": null,
+      "checkedAt": "2026-11-30T07:03:50.497Z",
+      "title": "Future Tools - The Pulse of AI",
+      "challenge": false
+    },
+    {
+      "id": "github-trending",
+      "url": "https://github.com/trending",
+      "error": "TimeoutError",
+      "checkedAt": "2026-11-30T07:04:05.020Z"
+    }
+  ]
+}
