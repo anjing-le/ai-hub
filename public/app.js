@@ -104,14 +104,44 @@ window.addEventListener('popstate', () => render());
 window.addEventListener('hashchange', () => render());
 render();
 
-// Native disclosure stays keyboard accessible without a modal or page overlay.
-const contactMenu = document.querySelector('.contact-menu');
+// Hover is optional: keyboard focus and touch/click expose the same information.
+const contactItems = [...document.querySelectorAll('.contact-item')];
+function showContact(item, visible) {
+  item.querySelector('.contact-trigger').setAttribute('aria-expanded', String(visible));
+  item.querySelector('.contact-card').hidden = !visible;
+}
+function openContact(item) {
+  contactItems.forEach(other => showContact(other, other === item));
+}
+contactItems.forEach(item => {
+  const trigger = item.querySelector('.contact-trigger');
+  item.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse') openContact(item);
+  });
+  item.addEventListener('pointerleave', event => {
+    if (event.pointerType === 'mouse' && !item.querySelector(':focus-visible')) showContact(item, false);
+  });
+  item.addEventListener('focusin', event => {
+    if (event.target.matches(':focus-visible')) openContact(item);
+  });
+  item.addEventListener('focusout', event => {
+    if (!item.contains(event.relatedTarget)) showContact(item, false);
+  });
+  trigger.addEventListener('click', event => {
+    const open = trigger.getAttribute('aria-expanded') === 'true';
+    if (event.detail > 0 && matchMedia('(hover: hover)').matches) openContact(item);
+    else if (open) showContact(item, false);
+    else openContact(item);
+  });
+});
 document.addEventListener('pointerdown', event => {
-  if (contactMenu.open && !contactMenu.contains(event.target)) contactMenu.open = false;
+  if (!event.target.closest('.contact-rail')) contactItems.forEach(item => showContact(item, false));
 });
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && contactMenu.open) {
-    contactMenu.open = false;
-    contactMenu.querySelector('summary').focus();
+  if (event.key !== 'Escape') return;
+  const active = contactItems.find(item => item.querySelector('.contact-trigger').getAttribute('aria-expanded') === 'true');
+  if (active) {
+    active.querySelector('.contact-trigger').focus();
+    showContact(active, false);
   }
 });

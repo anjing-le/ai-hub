@@ -20,13 +20,7 @@
         <button id="tab-news" class="tab" role="tab" aria-selected="true" aria-controls="module-panel" data-module="news">实时信息</button>
         <button id="tab-library" class="tab" role="tab" aria-selected="false" aria-controls="module-panel" tabindex="-1" data-module="library">经验库</button>
       </div>
-      <details class="contact-menu" data-slot="contact">
-        <summary>联系与合作</summary>
-        <section class="contact-popover" aria-label="联系方式">
-          <div class="contact-row"><span>微信</span><div class="wechat-value" data-slot="wechat-id"></div></div>
-          <div class="qr-space" data-slot="wechat-qr" aria-label="微信二维码位置留空"></div>
-        </section>
-      </details>
+
     </nav>
     <div class="layout">
       <section id="module-panel" class="module-panel" role="tabpanel" aria-labelledby="tab-news" tabindex="-1"></section>
@@ -39,5 +33,31 @@
       </aside>
     </div>
   </main>
+  <aside class="contact-rail" aria-label="微信与群聊">
+    <div class="contact-item" data-contact="personal">
+      <button class="contact-trigger" type="button" aria-expanded="false" aria-controls="contact-personal"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M26 14c0 6-5 10-11 10l-6 3 1-5c-4-2-6-5-6-8C4 8 9 4 15 4s11 4 11 10Z"/><circle cx="11" cy="13" r="1" fill="currentColor" stroke="none"/><circle cx="19" cy="13" r="1" fill="currentColor" stroke="none"/></svg><span>个人微信</span></button>
+      <section id="contact-personal" class="contact-card" aria-label="个人微信" hidden>
+        <h2>个人微信</h2>
+        <div class="contact-value" data-slot="wechat-id"></div>
+        <div class="contact-qr" data-slot="wechat-qr" aria-label="个人微信二维码位置留空"></div>
+      </section>
+    </div>
+    <div class="contact-item" data-contact="wechat-group">
+      <button class="contact-trigger" type="button" aria-expanded="false" aria-controls="contact-wechat-group"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12c0 5-4 8-9 8l-5 3 1-4c-3-2-5-4-5-7 0-5 4-8 9-8s9 3 9 8Z"/><path d="M23 12c4 1 6 4 6 7s-2 6-5 7l1 3-5-2c-4 0-7-2-8-5"/></svg><span>微信群</span></button>
+      <section id="contact-wechat-group" class="contact-card" aria-label="微信群" hidden>
+        <h2>微信群</h2>
+        <div class="contact-value" data-slot="wechat-group-link"></div>
+        <div class="contact-qr" data-slot="wechat-group-qr" aria-label="微信群二维码位置留空"></div>
+      </section>
+    </div>
+    <div class="contact-item" data-contact="qq-group">
+      <button class="contact-trigger" type="button" aria-expanded="false" aria-controls="contact-qq-group"><span class="qq-symbol" aria-hidden="true">QQ</span><span>QQ群</span></button>
+      <section id="contact-qq-group" class="contact-card" aria-label="QQ群" hidden>
+        <h2>QQ群</h2>
+        <div class="contact-value" data-slot="qq-group-id"></div>
+        <div class="contact-qr" data-slot="qq-group-qr" aria-label="QQ群二维码位置留空"></div>
+      </section>
+    </div>
+  </aside>
 </body>
 </html>
