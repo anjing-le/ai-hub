@@ -252,7 +252,7 @@ function renderResetSummary(container) {
     zone.setAttribute('aria-label', `${prod.name} 最新监控状态`);
 
     const head = el('div', 'reset-zone-head');
-    head.append(el('span', 'reset-product-name', prod.name), createAlertBadge(st));
+    head.append(createProductBrand(prod, 'reset-product-name'), createAlertBadge(st));
     zone.append(head);
 
     const hero = el('div', 'reset-hero');
@@ -471,6 +471,18 @@ function renderInspectStrip(stripNode, prod, dayKey, events, isDefaultLatest, no
   if (links.childNodes.length) stripNode.append(links);
 }
 
+function createProductBrand(prod, nameClass) {
+  const brand = el('span', 'product-brand');
+  const icon = el('img', 'product-brand-icon');
+  icon.src = `/assets/brands/${prod.id === 'agy' ? 'antigravity' : 'codex'}-crayon-v1.png`;
+  icon.alt = '';
+  icon.width = 36;
+  icon.height = 36;
+  icon.decoding = 'async';
+  brand.append(icon, el('span', nameClass, prod.name));
+  return brand;
+}
+
 function renderProductHeatmapZone(prod, freshness, nowMs) {
   const st = deriveAlertState(prod, freshness, nowMs);
   const model = buildHeatmapModel(prod, nowMs);
@@ -480,7 +492,7 @@ function renderProductHeatmapZone(prod, freshness, nowMs) {
   const head = el('div', 'heatmap-head');
   const titleWrap = el('h3', 'heatmap-title');
   titleWrap.append(
-    el('span', 'heatmap-brand', prod.name),
+    createProductBrand(prod, 'heatmap-brand'),
     el('span', 'heatmap-sub', '重置热力图')
   );
   head.append(titleWrap, createAlertBadge(st));

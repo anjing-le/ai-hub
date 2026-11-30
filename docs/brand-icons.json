@@ -1,0 +1,14 @@
+{
+  "mode": "built-in image_gen",
+  "assets": {
+    "codex": {
+      "file": "public/assets/brands/codex-crayon-v1.png",
+      "prompt": "Use case: style-transfer. Edit target: the attached OpenAI sixfold interwoven knot app icon. The user finds this too polished and wants a noticeably more cartoonish handmade icon matching a warm, childlike crayon-doodle website with happy hand-lettered headings and pale cream / mist blue cards. Preserve the instantly recognizable original OpenAI sixfold interwoven knot silhouette and identity. Redraw it as an adorable simple flat paper sticker: confident thick but slightly wobbly charcoal crayon / marker contours, visible wax crayon grain, imperfect childlike line joins, subtle warm handmade paper texture. Keep the sixfold woven knot in soft charcoal, with the over-under interlacing very clear; rounded friendly strokes rather than a precision vector. Place on a small warm ivory rounded-square sticker with gently imperfect corners, no heavy drop shadow. Square front view, centered, generous consistent padding, very legible at 32 pixels. Truly transparent outside sticker. No text, no wordmark, no face, no mascot, no extra objects, no 3D, no gloss, no realistic lighting, no neon, no polished corporate vector finish."
+    },
+    "antigravity": {
+      "file": "public/assets/brands/antigravity-crayon-v1.png",
+      "prompt": "Use case: style-transfer. Edit target: the attached Antigravity multicolor arch / A ribbon app icon. The user finds this too polished and wants a noticeably more cartoonish handmade icon matching a warm, childlike crayon-doodle website with happy hand-lettered headings and pale cream / mist blue cards. Preserve the instantly recognizable original Antigravity multicolor arch / A ribbon silhouette and identity. Redraw it as an adorable simple flat paper sticker: confident thick but slightly wobbly charcoal crayon / marker contours, visible wax crayon grain, imperfect childlike line joins, subtle warm handmade paper texture. Keep the recognizable arch with flared legs, use hand-colored pastel yolk yellow / peach coral at top and lavender / sky blue / mint along the legs, visibly colored-pencil/crayon fills and a subtle rough charcoal outline. Place on a small warm ivory rounded-square sticker with gently imperfect corners, no heavy drop shadow. Square front view, centered, generous consistent padding, very legible at 32 pixels. Truly transparent outside sticker. No text, no wordmark, no face, no mascot, no extra objects, no 3D, no gloss, no realistic lighting, no neon, no polished corporate vector finish."
+    }
+  },
+  "note": "AI重绘的品牌辨识图标，非官方原始商标文件；按用户反馈采用蜡笔卡通风格。原始图保留在本机generated_images，网页使用128px透明PNG。"
+}
