@@ -11,4 +11,6 @@
 
 首次 API 发起部署成功，默认地址 HTTP 200，`build-info.json` 与提交 `eed7658dc6f999a9ee2a5f133bedae695a2463a9` 一致。GitHub Actions 构建成功。
 
-正式域名 DNS CNAME 已保存并读回确认，2026-11-30 正式域名 HTTPS 返回 200，页面标题及 build-info.json 已核对。Cloudflare GitHub App 已新增 ai-hub 仓库授权；本记录提交用于验收真实 GitHub push 自动部署，须确认 trigger=github:push、commit 与线上 build-info.json 一致。
+正式域名 DNS CNAME 已保存并读回确认，2026-11-30 正式域名 HTTPS 返回 200，页面标题及 build-info.json 已核对。Cloudflare GitHub App 已新增 ai-hub 仓库授权。真实 push 提交 `aae64ad129ac7b41de26c5dce43b7e1bffa1aa59` 已于 2026-11-30 13:10（Asia/Shanghai）自动部署成功，trigger=`github:push`；正式域名 build-info.json 的 commit 与该提交一致。域名、DNS 校验及证书状态均为 active。
+
+已在浏览器打开正式域名，核对空页面内容；已检查桌面截图。移动端有响应式样式，尚未做真实手机截图验收。
