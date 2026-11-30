@@ -256,24 +256,24 @@ function renderResetSummary(container) {
 
     const rows = el('div', 'reset-zone-rows');
 
-    // Row 1: Upcoming warning / ETA
-    const nextRow = el('div', st.activePending ? 'reset-row is-upcoming-active' : 'reset-row is-upcoming-idle');
-    nextRow.append(el('span', 'reset-row-label', '预计下次'));
-    const nextVal = el('div', 'reset-row-val');
-    if (st.activePending) {
-      nextVal.append(
-        el('span', 'upcoming-eta', formatUpcomingEta(st.activePending, nowMs)),
-        el('span', `type-tag is-${resetTypeTone(st.activePending.resetType)}`, formatResetType(st.activePending.resetType))
-      );
-    } else if (st.activeElapsed) {
-      nextVal.textContent = '原排期窗口已过，等待公开确认';
-    } else {
-      nextVal.textContent = '暂无公开排期';
+    // Only show upcoming row when there is an actual pending or elapsed schedule (avoid repeating "暂无排期预警").
+    if (st.activePending || st.activeElapsed) {
+      const nextRow = el('div', st.activePending ? 'reset-row is-upcoming-active' : 'reset-row is-upcoming-idle');
+      nextRow.append(el('span', 'reset-row-label', '预计下次'));
+      const nextVal = el('div', 'reset-row-val');
+      if (st.activePending) {
+        nextVal.append(
+          el('span', 'upcoming-eta', formatUpcomingEta(st.activePending, nowMs)),
+          el('span', `type-tag is-${resetTypeTone(st.activePending.resetType)}`, formatResetType(st.activePending.resetType))
+        );
+      } else {
+        nextVal.textContent = '原排期窗口已过，等待公开确认';
+      }
+      nextRow.append(nextVal);
+      rows.append(nextRow);
     }
-    nextRow.append(nextVal);
-    rows.append(nextRow);
 
-    // Row 2: Latest completed reset + relative days + type
+    // Latest completed reset + relative days + type tag
     const lastRow = el('div', 'reset-row');
     lastRow.append(el('span', 'reset-row-label', '最近完成'));
     const lastVal = el('div', 'reset-row-val');
@@ -282,24 +282,28 @@ function renderResetSummary(container) {
       timeLine.append(el('span', 'latest-time', formatSlashDateTime(st.latest.time)));
       const rel = formatRelativeDays(st.latest.time, nowMs);
       if (rel) timeLine.append(el('span', 'rel-time', `（${rel}）`));
-      lastVal.append(timeLine);
-
-      const metaLine = el('div', 'latest-meta-line');
-      metaLine.append(
+      timeLine.append(
         el('span', `type-tag is-${resetTypeTone(st.latest.resetType)}`, formatResetType(st.latest.resetType))
       );
+      lastVal.append(timeLine);
+      lastRow.append(lastVal);
+      rows.append(lastRow);
+
+      // Explicit "重置范围" row covering model scope (if Agy) + subscription plans
       const modelLabel = key === 'agy' ? formatModelScope(st.latest.modelScope, st.latest.modelIds) : '';
       const planLabel = formatPlans(st.latest.plans);
       const scopeParts = [modelLabel, planLabel].filter(Boolean);
-      if (scopeParts.length) {
-        metaLine.append(el('span', 'scope-note', scopeParts.join(' · ')));
-      }
-      lastVal.append(metaLine);
+      const scopeRow = el('div', 'reset-row');
+      scopeRow.append(
+        el('span', 'reset-row-label', '重置范围'),
+        el('div', 'reset-row-val scope-val', scopeParts.length ? scopeParts.join(' · ') : '未指明')
+      );
+      rows.append(scopeRow);
     } else {
       lastVal.textContent = '暂无公开记录';
+      lastRow.append(lastVal);
+      rows.append(lastRow);
     }
-    lastRow.append(lastVal);
-    rows.append(lastRow);
 
     zone.append(rows);
     zonesWrap.append(zone);
@@ -439,9 +443,7 @@ function renderInspectStrip(stripNode, prod, dayKey, events, isDefaultLatest, no
   const modelLabel = prod.id === 'agy' ? formatModelScope(primary.modelScope, primary.modelIds) : '';
   const planLabel = formatPlans(primary.plans);
   const scopeStr = [modelLabel, planLabel].filter(Boolean).join(' · ');
-  if (scopeStr) {
-    stripNode.append(el('span', 'scope-note', scopeStr));
-  }
+  stripNode.append(el('span', 'scope-note', `重置范围：${scopeStr || '未指明'}`));
 
   const links = el('span', 'inspect-links');
   const postHref = primary.postUrl || primary.schedulePostUrl;
@@ -469,13 +471,7 @@ function renderProductHeatmapZone(prod, freshness, nowMs) {
     el('span', 'heatmap-brand', prod.name),
     el('span', 'heatmap-sub', '重置热力图')
   );
-  head.append(titleWrap);
-  const rightMeta = el('div', 'heatmap-meta');
-  rightMeta.append(
-    el('span', 'heatmap-stat', `共 ${model.signalCountInWindow} 条重置信号 · 近 ${HEATMAP_WEEKS} 周`),
-    createAlertBadge(st)
-  );
-  head.append(rightMeta);
+  head.append(titleWrap, createAlertBadge(st));
   zone.append(head);
 
   const boardScroll = el('div', 'heatmap-scroll');

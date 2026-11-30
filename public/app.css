@@ -111,9 +111,9 @@ button{font:inherit;color:inherit}button:focus-visible,a:focus-visible,[tabindex
 .reset-row.is-upcoming-idle .reset-row-val{color:#8b857c}
 .reset-row.is-upcoming-active .reset-row-val{color:#236b33;font-weight:550;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 
-.latest-time-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px;color:var(--ink);font-weight:500}
+.latest-time-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px;color:var(--ink);font-weight:500}
 .rel-time{color:var(--muted);font-size:12.5px;font-weight:400;white-space:nowrap}
-.latest-meta-line{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:5px}
+.scope-val{color:#575149}
 
 .type-tag{display:inline-flex;align-items:center;padding:1px 8px;border-radius:6px;font-size:12px;font-weight:550;line-height:1.45;white-space:nowrap}
 .type-tag.is-green{background:rgba(76,175,96,.17);color:#256d35}

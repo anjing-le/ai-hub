@@ -132,26 +132,24 @@ function buildPrerenderedNewsHtml(resetData, buildMs) {
       const pending = prod.nextScheduled;
       const pillTone = pending ? 'active' : 'idle';
       const pillLabel = pending ? '有排期预警' : '暂无排期预警';
-      const upcomingVal = pending ? '已发布排期预告' : '暂无公开排期';
-      const upcomingCls = pending ? 'reset-row is-upcoming-active' : 'reset-row is-upcoming-idle';
+      const upcomingRowHtml = pending
+        ? `<div class="reset-row is-upcoming-active"><span class="reset-row-label">预计下次</span><div class="reset-row-val">已发布排期预告</div></div>`
+        : '';
 
-      let latestValHtml = '暂无公开记录';
+      let latestRowsHtml = `<div class="reset-row"><span class="reset-row-label">最近完成</span><div class="reset-row-val">暂无公开记录</div></div>`;
       if (latest) {
         const rel = formatRelativeDays(latest.time, buildMs);
         const modelLabel = key === 'agy' ? formatModelScope(latest.modelScope, latest.modelIds) : '';
         const planLabel = formatPlans(latest.plans);
-        const scopeStr = [modelLabel, planLabel].filter(Boolean).join(' · ');
-        latestValHtml =
-          `<div class="latest-time-line"><span class="latest-time">${escapeHtml(formatSlashDateTime(latest.time))}</span>${rel ? `<span class="rel-time">（${escapeHtml(rel)}）</span>` : ''}</div>` +
-          `<div class="latest-meta-line"><span class="type-tag is-${resetTypeTone(latest.resetType)}">${escapeHtml(formatResetType(latest.resetType))}</span>${scopeStr ? `<span class="scope-note">${escapeHtml(scopeStr)}</span>` : ''}</div>`;
+        const scopeStr = [modelLabel, planLabel].filter(Boolean).join(' · ') || '未指明';
+        latestRowsHtml =
+          `<div class="reset-row"><span class="reset-row-label">最近完成</span><div class="reset-row-val"><div class="latest-time-line"><span class="latest-time">${escapeHtml(formatSlashDateTime(latest.time))}</span>${rel ? `<span class="rel-time">（${escapeHtml(rel)}）</span>` : ''}<span class="type-tag is-${resetTypeTone(latest.resetType)}">${escapeHtml(formatResetType(latest.resetType))}</span></div></div></div>` +
+          `<div class="reset-row"><span class="reset-row-label">重置范围</span><div class="reset-row-val scope-val">${escapeHtml(scopeStr)}</div></div>`;
       }
 
       return `<section class="reset-zone is-${key}" aria-label="${escapeHtml(prod.name)} 最新监控状态">` +
         `<div class="reset-zone-head"><span class="reset-product-name">${escapeHtml(prod.name)}</span><span class="alert-pill is-${pillTone}"><span class="alert-dot"></span>${escapeHtml(pillLabel)}</span></div>` +
-        `<div class="reset-zone-rows">` +
-        `<div class="${upcomingCls}"><span class="reset-row-label">预计下次</span><div class="reset-row-val">${escapeHtml(upcomingVal)}</div></div>` +
-        `<div class="reset-row"><span class="reset-row-label">最近完成</span><div class="reset-row-val">${latestValHtml}</div></div>` +
-        `</div></section>`;
+        `<div class="reset-zone-rows">${upcomingRowHtml}${latestRowsHtml}</div></section>`;
     }).join('');
 
     resetSummaryInner = `<div class="reset-summary"><div class="reset-zones">${zonesHtml}</div><p class="reset-foot">快照 ${escapeHtml(snapStr)} (UTC+8) · 公开信号，非个人额度</p></div>`;
