@@ -97,3 +97,14 @@ button{font:inherit;color:inherit}button:focus-visible,a:focus-visible,[tabindex
 @media(max-width:800px){.cards.news{grid-template-columns:minmax(0,1fr)}.column-summary,.column-detail{min-height:180px}.module-column h2{margin-bottom:16px}}
 @media(max-width:480px){.cards.library{grid-template-columns:minmax(0,1fr)}.column-summary,.column-detail{min-height:148px}.module-column .overview-card{padding:20px}}
 @media(prefers-reduced-motion:reduce){.cards,.module-column .overview-card{transition:none}.column-detail{animation:none}}
+
+/* One compact bottom row: social icons on the left, advertising on the right. */
+.hub{padding-bottom:max(28px,env(safe-area-inset-bottom))}
+.bottom-bar{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;margin-top:28px}
+.bottom-bar .contact-rail{position:relative;inset:auto;flex:none;width:auto}
+.bottom-bar .ad-placement{width:auto;min-width:0;margin:0}
+.bottom-bar .ad-reserve{display:flex;align-items:center;gap:14px;min-height:48px;padding:10px 14px}
+.bottom-bar .ad-reserve h2{flex:none;white-space:nowrap}
+.bottom-bar .reserved-space{flex:1;min-width:0;min-height:20px}
+@media(max-width:560px){.bottom-bar{gap:12px;margin-top:24px}.bottom-bar .contact-rail{gap:4px}.bottom-bar .contact-trigger{width:34px;height:44px}.bottom-bar .ad-reserve{gap:4px;padding:10px 8px}.bottom-bar .contact-card{width:min(224px,calc(100vw - 32px))}}
+@media(max-width:360px){.bottom-bar .contact-trigger{width:32px}.bottom-bar .contact-rail{gap:2px}}
