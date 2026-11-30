@@ -5,10 +5,13 @@ const modules = {
 const panel = document.querySelector('#module-panel');
 const tabs = [...document.querySelectorAll('[role="tab"]')];
 const scrollPositions = new Map();
-let currentModule = 'news';
-let currentItem = null;
+const initialView = readInitialView();
+let currentModule = initialView.module;
+let currentItem = initialView.item;
+// Migrate old shared links once, then keep all navigation in page memory.
+if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
 
-function readRoute() {
+function readInitialView() {
   const [module, item, ...rest] = location.hash.slice(1).split('/');
   const selected = Object.hasOwn(modules, module) ? module : 'news';
   const match = !rest.length && modules[selected].items.find(([id]) => id === item);
@@ -16,14 +19,12 @@ function readRoute() {
 }
 function navigate(module, item = null, focus = null) {
   if (!currentItem) scrollPositions.set(currentModule, window.scrollY);
-  history.pushState(null, '', `#${module}${item ? '/' + item : ''}`);
+  currentModule = Object.hasOwn(modules, module) ? module : 'news';
+  currentItem = modules[currentModule].items.find(([id]) => id === item) || null;
   render(focus);
   if (!item && !focus) window.scrollTo(0, 0);
 }
 function render(focus = null) {
-  const route = readRoute();
-  currentModule = route.module;
-  currentItem = route.item;
   const module = modules[currentModule];
   document.querySelector('.hub').dataset.module = currentModule;
   tabs.forEach(tab => {
@@ -100,8 +101,6 @@ tabs.forEach((tab, index) => {
     navigate(tabs[next].dataset.module);
   });
 });
-window.addEventListener('popstate', () => render());
-window.addEventListener('hashchange', () => render());
 render();
 
 // Hover is optional: keyboard focus and touch/click expose the same information.
