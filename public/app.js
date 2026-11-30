@@ -474,10 +474,10 @@ function renderInspectStrip(stripNode, prod, dayKey, events, isDefaultLatest, no
 function createProductBrand(prod, nameClass) {
   const brand = el('span', 'product-brand');
   const icon = el('img', 'product-brand-icon');
-  icon.src = `/assets/brands/${prod.id === 'agy' ? 'antigravity' : 'codex'}-crayon-v1.png`;
+  icon.src = `/assets/brands/${prod.id === 'agy' ? 'antigravity' : 'codex'}-crayon-v2.png`;
   icon.alt = '';
-  icon.width = 36;
-  icon.height = 36;
+  icon.width = 44;
+  icon.height = 44;
   icon.decoding = 'async';
   brand.append(icon, el('span', nameClass, prod.name));
   return brand;

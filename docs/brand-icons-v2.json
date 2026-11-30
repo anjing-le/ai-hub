@@ -1,0 +1,14 @@
+{
+  "mode": "built-in image_gen",
+  "assets": {
+    "codex": {
+      "file": "public/assets/brands/codex-crayon-v2.png",
+      "prompt": "Edit the attached hand-drawn OpenAI sixfold woven charcoal knot icon. REMOVE THE ENTIRE CREAM ROUNDED SQUARE / PAPER STICKER BACKING. Output ONLY the standalone OpenAI sixfold woven charcoal knot artwork floating on genuine alpha transparency. All space outside the colored/charcoal logo strokes, all holes, and all negative space inside the mark must be fully transparent. Absolutely no square, tile, ivory patch, paper surface, white fill, colored background, halo, shadow, frame, or extra scribbles. Preserve the existing friendly cartoon crayon style, rough charcoal outlines, recognizability and sixfold over-under knot geometry. Keep crayon grain INSIDE the actual logo strokes only. Centered, front-on, square canvas, logo occupies 84% of image width and height with a little transparent padding. This will be placed on both pale cream and pale blue cards; their existing page background must show through everywhere around and inside the logo. No text."
+    },
+    "antigravity": {
+      "file": "public/assets/brands/antigravity-crayon-v2.png",
+      "prompt": "Edit the attached hand-drawn Antigravity rainbow arch / A icon. REMOVE THE ENTIRE CREAM ROUNDED SQUARE / PAPER STICKER BACKING. Output ONLY the standalone Antigravity rainbow arch / A artwork floating on genuine alpha transparency. All space outside the colored/charcoal logo strokes, all holes, and all negative space inside the mark must be fully transparent. Absolutely no square, tile, ivory patch, paper surface, white fill, colored background, halo, shadow, frame, or extra scribbles. Preserve the existing friendly cartoon crayon style, rough charcoal outlines, recognizability and pastel yellow coral lavender blue mint gradient arch with flared feet. Keep crayon grain INSIDE the actual logo strokes only. Centered, front-on, square canvas, logo occupies 84% of image width and height with a little transparent padding. This will be placed on both pale cream and pale blue cards; their existing page background must show through everywhere around and inside the logo. No text."
+    }
+  },
+  "note": "移除纸质方形底板，外缘与内部负空间透明。概览44px，原热力图标题36px。网页PNG128px。v1保留但不再引用。"
+}

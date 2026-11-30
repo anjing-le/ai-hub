@@ -145,7 +145,7 @@ function buildPrerenderedNewsHtml(resetData, buildMs) {
       }
 
       return `<section class="reset-zone is-${key}" aria-label="${escapeHtml(prod.name)} 最新监控状态">` +
-        `<div class="reset-zone-head"><span class="product-brand"><img class="product-brand-icon" src="/assets/brands/${key === 'agy' ? 'antigravity' : 'codex'}-crayon-v1.png" width="36" height="36" alt="" decoding="async"><span class="reset-product-name">${escapeHtml(prod.name)}</span></span><span class="alert-pill is-${pillTone}"><span class="alert-dot"></span>${escapeHtml(pillLabel)}</span></div>` +
+        `<div class="reset-zone-head"><span class="product-brand"><img class="product-brand-icon" src="/assets/brands/${key === 'agy' ? 'antigravity' : 'codex'}-crayon-v2.png" width="44" height="44" alt="" decoding="async"><span class="reset-product-name">${escapeHtml(prod.name)}</span></span><span class="alert-pill is-${pillTone}"><span class="alert-dot"></span>${escapeHtml(pillLabel)}</span></div>` +
         `${heroHtml}${metaHtml}</section>`;
     }).join('');
 
