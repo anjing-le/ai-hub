@@ -6,7 +6,8 @@
   "scripts": {
     "build": "npm run check:sources && node scripts/build.mjs",
     "dev": "python3 -m http.server 4173 --directory dist",
-    "check:sources": "node scripts/check-sources.mjs"
+    "check:sources": "node scripts/check-sources.mjs",
+    "sync:reset": "NODE_USE_ENV_PROXY=1 node --no-warnings scripts/sync-reset.mjs"
   },
   "engines": {
     "node": ">=22"

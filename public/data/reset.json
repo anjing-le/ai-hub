@@ -1,0 +1,1891 @@
+{
+  "version": 1,
+  "syncedAt": "2026-11-30T07:32:16.460Z",
+  "displayTimeZone": "Asia/Shanghai",
+  "staleWarnHours": 2,
+  "staleExpireHours": 6,
+  "products": {
+    "codex": {
+      "id": "codex",
+      "name": "Codex",
+      "sourceId": "didcodexreset",
+      "sourceName": "Did Codex Reset",
+      "sourceUrl": "https://didcodexreset.com/zh.html",
+      "historyUrl": "https://didcodexreset.com/zh/history.html",
+      "sourceGeneratedAt": "2026-11-30T07:26:26.276Z",
+      "latestGlobal": {
+        "id": "2115330127886463244",
+        "signalId": "rs_9158b269a427fffd78a7f655557bde1b72319d9e",
+        "kind": "reset_completed",
+        "resetType": "global",
+        "announcedAt": "2026-10-28T06:29:38.000Z",
+        "completedAt": null,
+        "scope": {
+          "plans": [
+            "all"
+          ],
+          "windows": [
+            "unknown"
+          ],
+          "modelScope": null,
+          "modelIds": []
+        },
+        "origin": "x",
+        "handle": "thsottiaux",
+        "postUrl": "https://x.com/thsottiaux/status/2115330127886463244",
+        "detailUrl": "https://didcodexreset.com/zh/history/1793168978000.html",
+        "schedulePrecision": null,
+        "scheduleConstraint": null,
+        "scheduleWindow": null,
+        "scheduleState": null,
+        "completionRecordId": null,
+        "fulfillmentOrigin": null,
+        "relatedRecordIds": [
+          "2115273064481218829"
+        ]
+      },
+      "latestBanked": {
+        "id": "2125853628250599730",
+        "signalId": "rs_9282982d416d6ab97e1f62b71e0885f3290c29c5",
+        "kind": "reset_completed",
+        "resetType": "banked",
+        "announcedAt": "2026-11-26T07:26:16.000Z",
+        "completedAt": null,
+        "scope": {
+          "plans": [
+            "all"
+          ],
+          "windows": [
+            "unknown"
+          ],
+          "modelScope": null,
+          "modelIds": []
+        },
+        "origin": "x",
+        "handle": "thsottiaux",
+        "postUrl": "https://x.com/thsottiaux/status/2125853628250599730",
+        "detailUrl": "https://didcodexreset.com/zh/history/1795677976000.html",
+        "schedulePrecision": null,
+        "scheduleConstraint": null,
+        "scheduleWindow": null,
+        "scheduleState": null,
+        "completionRecordId": null,
+        "fulfillmentOrigin": null,
+        "relatedRecordIds": [
+          "2125784147889393806"
+        ]
+      },
+      "latestAllModelsGlobal": null,
+      "nextScheduled": null,
+      "latestElapsedSchedule": null
+    },
+    "agy": {
+      "id": "agy",
+      "name": "Antigravity",
+      "sourceId": "agyreset",
+      "sourceName": "Agy Reset",
+      "sourceUrl": "https://agyreset.com/zh",
+      "historyUrl": "https://agyreset.com/zh/history",
+      "sourceGeneratedAt": "2026-11-30T07:30:25.984Z",
+      "latestGlobal": {
+        "id": "2125851902009311306",
+        "signalId": "rs_529444138b9903585e6470d7230edae964da5148",
+        "kind": "reset_completed",
+        "resetType": "global",
+        "announcedAt": "2026-11-26T07:19:24.000Z",
+        "completedAt": null,
+        "scope": {
+          "plans": [
+            "all"
+          ],
+          "windows": [
+            "unknown"
+          ],
+          "modelScope": "gemini",
+          "modelIds": []
+        },
+        "origin": "x",
+        "handle": "_mohansolo",
+        "postUrl": "https://x.com/_mohansolo/status/2125851902009311306",
+        "detailUrl": "https://agyreset.com/zh/history/1795677564000",
+        "schedulePrecision": null,
+        "scheduleConstraint": null,
+        "scheduleWindow": null,
+        "scheduleState": null,
+        "completionRecordId": null,
+        "fulfillmentOrigin": null,
+        "relatedRecordIds": []
+      },
+      "latestBanked": null,
+      "latestAllModelsGlobal": {
+        "id": "2122836883877347836",
+        "signalId": "rs_24d7f0f84a32ad37224c479381e90ddd70b36f33",
+        "kind": "reset_completed",
+        "resetType": "global",
+        "announcedAt": "2026-11-17T23:38:48.000Z",
+        "completedAt": null,
+        "scope": {
+          "plans": [
+            "all"
+          ],
+          "windows": [
+            "unknown"
+          ],
+          "modelScope": "all_models",
+          "modelIds": []
+        },
+        "origin": "x",
+        "handle": "_mohansolo",
+        "postUrl": "https://x.com/_mohansolo/status/2122836883877347836",
+        "detailUrl": "https://agyreset.com/zh/history/1794958728000",
+        "schedulePrecision": null,
+        "scheduleConstraint": null,
+        "scheduleWindow": null,
+        "scheduleState": null,
+        "completionRecordId": null,
+        "fulfillmentOrigin": null,
+        "relatedRecordIds": []
+      },
+      "nextScheduled": null,
+      "latestElapsedSchedule": null
+    }
+  },
+  "events": [
+    {
+      "eventId": "codex:2125853628250599730",
+      "product": "codex",
+      "productName": "Codex",
+      "sourceName": "Did Codex Reset",
+      "state": "completed",
+      "resetType": "banked",
+      "sortTime": "2026-11-26T07:26:16.000Z",
+      "scope": {
+        "plans": [
+          "all"
+        ],
+        "windows": [
+          "unknown"
+        ],
+        "modelScope": null,
+        "modelIds": []
+      },
+      "completion": {
+        "id": "2125853628250599730",
+        "signalId": "rs_9282982d416d6ab97e1f62b71e0885f3290c29c5",
+        "origin": "x",
+        "fulfillmentOrigin": null,
+        "handle": "thsottiaux",
+        "postUrl": "https://x.com/thsottiaux/status/2125853628250599730",
+        "detailUrl": "https://didcodexreset.com/zh/history/1795677976000.html",
+        "announcedAt": "2026-11-26T07:26:16.000Z",
+        "completedAt": null
+      },
+      "schedules": [
+        {
+          "id": "2125784147889393806",
+          "signalId": "rs_2a1d0038fbadebb444be8e235af41ac29ce49cdf",
+          "origin": "x",
+          "handle": "thsottiaux",
+          "postUrl": "https://x.com/thsottiaux/status/2125784147889393806",
+          "detailUrl": "https://didcodexreset.com/zh/history/1795661410000.html",
+          "announcedAt": "2026-11-26T02:50:10.000Z",
+          "schedulePrecision": "date",
+          "scheduleConstraint": null,
+          "scheduleWindow": {
+            "startAt": "2026-11-25T08:00:00.000Z",
+            "endAt": "2026-11-26T08:00:00.000Z"
+          },
+          "scheduleState": "fulfilled"
+        }
+      ]
+    },
+    {
+      "eventId": "agy:2125851902009311306",
+      "product": "agy",
+      "productName": "Antigravity",
+      "sourceName": "Agy Reset",
+      "state": "completed",
+      "resetType": "global",
+      "sortTime": "2026-11-26T07:19:24.000Z",
+      "scope": {
+        "plans": [
+          "all"
+        ],
+        "windows": [
+          "unknown"
+        ],
+        "modelScope": "gemini",
+        "modelIds": []
+      },
+      "completion": {
+        "id": "2125851902009311306",
+        "signalId": "rs_529444138b9903585e6470d7230edae964da5148",
+        "origin": "x",
+        "fulfillmentOrigin": null,
+        "handle": "_mohansolo",
+        "postUrl": "https://x.com/_mohansolo/status/2125851902009311306",
+        "detailUrl": "https://agyreset.com/zh/history/1795677564000",
+        "announcedAt": "2026-11-26T07:19:24.000Z",
+        "completedAt": null
+      },
+      "schedules": []
+    },
+    {
+      "eventId": "codex:manual:2125299248782778588",
+      "product": "codex",
+      "productName": "Codex",
+      "sourceName": "Did Codex Reset",
+      "state": "completed",
+      "resetType": "banked",
+      "sortTime": "2026-11-24T18:43:21.000Z",
+      "scope": {
+        "plans": [
+          "business"
+        ],
+        "windows": [
+          "unknown"
+        ],
+        "modelScope": null,
+        "modelIds": []
+      },
+      "completion": {
+        "id": "manual:2125299248782778588",
+        "signalId": "manual:2125299248782778588",
+        "origin": "operator",
+        "fulfillmentOrigin": "manual",
+        "handle": "didcodexreset",
+        "postUrl": null,
+        "detailUrl": "https://didcodexreset.com/zh/history/1795545801000.html",
+        "announcedAt": null,
+        "completedAt": "2026-11-24T18:43:21.000Z"
+      },
+      "schedules": [
+        {
+          "id": "2125299248782778588",
+          "signalId": "rs_a0e4e5af6201e94a4235c573e11ec9150141633d",
+          "origin": "x",
+          "handle": "thsottiaux",
+          "postUrl": "https://x.com/thsottiaux/status/2125299248782778588",
+          "detailUrl": "https://didcodexreset.com/zh/history/1795545801000.html",
+          "announcedAt": "2026-11-24T18:43:21.000Z",
+          "schedulePrecision": "date",
+          "scheduleConstraint": null,
+          "scheduleWindow": {
+            "startAt": "2026-11-24T08:00:00.000Z",
+            "endAt": "2026-11-25T08:00:00.000Z"
+          },
+          "scheduleState": "fulfilled"
+        }
+      ]
+    },
+    {
+      "eventId": "agy:manual:2124968695445553600",
+      "product": "agy",
+      "productName": "Antigravity",
+      "sourceName": "Agy Reset",
+      "state": "completed",
+      "resetType": "global",
+      "sortTime": "2026-11-23T20:49:00.000Z",
+      "scope": {
+        "plans": [
+          "unknown"
+        ],
+        "windows": [
+          "unknown"
+        ],
+        "modelScope": "unknown",
+        "modelIds": []
+      },
+      "completion": {
+        "id": "manual:2124968695445553600",
+        "signalId": "manual:2124968695445553600",
+        "origin": "operator",
+        "fulfillmentOrigin": "manual",
+        "handle": "agyreset",
+        "postUrl": null,
+        "detailUrl": "https://agyreset.com/zh/history/1795466940000",
+        "announcedAt": null,
+        "completedAt": "2026-11-23T20:49:00.000Z"
+      },
+      "schedules": [
+        {
+          "id": "2124968695445553600",
+          "signalId": "rs_782ee3c29d853c35f4ba744fb566b99277bca6ad",
+          "origin": "x",
+          "handle": "_mohansolo",
+          "postUrl": "https://x.com/_mohansolo/status/2124968695445553600",
+          "detailUrl": "https://agyreset.com/zh/history/1795466991000",
+          "announcedAt": "2026-11-23T20:49:51.000Z",
+          "schedulePrecision": "date",
+          "scheduleConstraint": null,
+          "scheduleWindow": {
+            "startAt": "2026-11-23T08:00:00.000Z",
+            "endAt": "2026-11-24T08:00:00.000Z"
+          },
+          "scheduleState": "fulfilled"
+        }
+      ]
+    },
+    {
+      "eventId": "agy:2124960419429458207",
+      "product": "agy",
+      "productName": "Antigravity",
+      "sourceName": "Agy Reset",
+      "state": "completed",
+      "resetType": "global",
+      "sortTime": "2026-11-23T20:16:58.000Z",
+      "scope": {
+        "plans": [
+          "all"
+        ],
+        "windows": [
+          "unknown"
+        ],
+        "modelScope": "gemini",
+        "modelIds": []
+      },
+      "completion": {
+        "id": "2124960419429458207",
+        "signalId": "rs_b3b738ea505677c9bb3e77aa0c9191157aa06110",
+        "origin": "x",
+        "fulfillmentOrigin": null,
+        "handle": "_mohansolo",
+        "postUrl": "https://x.com/_mohansolo/status/2124960419429458207",
+        "detailUrl": "https://agyreset.com/zh/history/1795465018000",
+        "announcedAt": "2026-11-23T20:16:58.000Z",
+        "completedAt": null
+      },
+      "schedules": []
+    },
+    {
+      "eventId": "agy:2124070033534161407",
+      "product": "agy",
+      "productName": "Antigravity",
+      "sourceName": "Agy Reset",
+      "state": "completed",
+      "resetType": "global",
+      "sortTime": "2026-11-21T09:18:53.000Z",
+      "scope": {
+        "plans": [
+          "all"
+        ],
+        "windows": [
+          "unknown"
+        ],
+        "modelScope": "gemini",
+        "modelIds": []
+      },
+      "completion": {
+        "id": "2124070033534161407",
+        "signalId": "rs_16be1a74b392664e76e1a9c54b90ca1adf0171ee",
+        "origin": "x",
+        "fulfillmentOrigin": null,
+        "handle": "_mohansolo",
+        "postUrl": "https://x.com/_mohansolo/status/2124070033534161407",
+        "detailUrl": "https://agyreset.com/zh/history/1795252733000",
+        "announcedAt": "2026-11-21T09:18:53.000Z",
+        "completedAt": null
+      },
+      "schedules": [
+        {
+          "id": "2123848516581892181",
+          "signalId": "rs_bdefca9ac1fdd355c01b7b46c93e38fb78262b17",
+          "origin": "x",
+          "handle": "_mohansolo",
+          "postUrl": "https://x.com/_mohansolo/status/2123848516581892181",
+          "detailUrl": "https://agyreset.com/zh/history/1795199920000",
+          "announcedAt": "2026-11-20T18:38:40.000Z",
+          "schedulePrecision": "date",
+          "scheduleConstraint": null,
+          "scheduleWindow": {
+            "startAt": "2026-11-20T08:00:00.000Z",
+            "endAt": "2026-11-21T08:00:00.000Z"
+          },
+          "scheduleState": "fulfilled"
+        }
+      ]
+    },
+    {
+      "eventId": "agy:2122836883877347836",
+      "product": "agy",
+      "productName": "Antigravity",
+      "sourceName": "Agy Reset",
+      "state": "completed",
+      "resetType": "global",
+      "sortTime": "2026-11-17T23:38:48.000Z",
+      "scope": {
+        "plans": [
+          "all"
+        ],
+        "windows": [
+          "unknown"
+        ],
+        "modelScope": "all_models",
+        "modelIds": []
+      },
+      "completion": {
+        "id": "2122836883877347836",
+        "signalId": "rs_24d7f0f84a32ad37224c479381e90ddd70b36f33",
+        "origin": "x",
+        "fulfillmentOrigin": null,
+        "handle": "_mohansolo",
+        "postUrl": "https://x.com/_mohansolo/status/2122836883877347836",
+        "detailUrl": "https://agyreset.com/zh/history/1794958728000",
+        "announcedAt": "2026-11-17T23:38:48.000Z",
+        "completedAt": null
+      },
+      "schedules": []
+    },
+    {
+      "eventId": "agy:2121380918355234957",
+      "product": "agy",
+      "productName": "Antigravity",
+      "sourceName": "Agy Reset",
+      "state": "completed",
+      "resetType": "global",
+      "sortTime": "2026-11-13T23:13:18.000Z",
+      "scope": {
+        "plans": [
+          "all"
+        ],
+        "windows": [
+          "unknown"
+        ],
+        "modelScope": "gemini",
+        "modelIds": []
+      },
+      "completion": {
+        "id": "2121380918355234957",
+        "signalId": "rs_5a8dc02761471d00f149e68fa6fb4b777a54c722",
+        "origin": "x",
+        "fulfillmentOrigin": null,
+        "handle": "_mohansolo",
+        "postUrl": "https://x.com/_mohansolo/status/2121380918355234957",
+        "detailUrl": "https://agyreset.com/zh/history/1794611598000",
+        "announcedAt": "2026-11-13T23:13:18.000Z",
+        "completedAt": null
+      },
+      "schedules": []
+    },
+    {
+      "eventId": "codex:manual:cl_ce50bb38f13a406aa958f3baf5dca624",
+      "product": "codex",
+      "productName": "Codex",
+      "sourceName": "Did Codex Reset",
+      "state": "completed",
+      "resetType": "banked",
+      "sortTime": "2026-11-12T22:30:00.000Z",
+      "scope": {
+        "plans": [
+          "all"
+        ],
+        "windows": [
+          "unknown"
+        ],
+        "modelScope": null,
+        "modelIds": []
+      },
+      "completion": {
+        "id": "manual:cl_ce50bb38f13a406aa958f3baf5dca624",
+        "signalId": "manual:cl_ce50bb38f13a406aa958f3baf5dca624",
+        "origin": "operator",
+        "fulfillmentOrigin": "manual",
+        "handle": "didcodexreset",
+        "postUrl": null,
+        "detailUrl": "https://didcodexreset.com/zh/history/1794522600000.html",
+        "announcedAt": null,
+        "completedAt": "2026-11-12T22:30:00.000Z"
+      },
+      "schedules": [
+        {
+          "id": "2120410480204525936",
+          "signalId": "rs_2794e1b85fed8a6e15cfb76a8eac4bc50a18850a",
+          "origin": "x",
+          "handle": "thsottiaux",
+          "postUrl": "https://x.com/thsottiaux/status/2120410480204525936",
+          "detailUrl": "https://didcodexreset.com/zh/history/1794380228000.html",
+          "announcedAt": "2026-11-11T06:57:08.000Z",
+          "schedulePrecision": "date",
+          "scheduleConstraint": null,
+          "scheduleWindow": {
+            "startAt": "2026-11-12T08:00:00.000Z",
+            "endAt": "2026-11-13T08:00:00.000Z"
+          },
+          "scheduleState": "fulfilled"
+        },
+        {
+          "id": "2120999993079451919",
+          "signalId": "rs_00be77b3589b2a2be005e4174f71a54cf4fbcafd",
+          "origin": "x",
+          "handle": "thsottiaux",
+          "postUrl": "https://x.com/thsottiaux/status/2120999993079451919",
+          "detailUrl": "https://didcodexreset.com/zh/history/1794520779000.html",
+          "announcedAt": "2026-11-12T21:59:39.000Z",
+          "schedulePrecision": "date",
+          "scheduleConstraint": null,
+          "scheduleWindow": {
+            "startAt": "2026-11-12T08:00:00.000Z",
+            "endAt": "2026-11-13T08:00:00.000Z"
+          },
+          "scheduleState": "fulfilled"
+        }
+      ]
+    },
+    {
+      "eventId": "agy:2118855362518675720",
+      "product": "agy",
+      "productName": "Antigravity",
+      "sourceName": "Agy Reset",
+      "state": "completed",
+      "resetType": "global",
+      "sortTime": "2026-11-06T23:57:39.000Z",
+      "scope": {
+        "plans": [
+          "all"
+        ],
+        "windows": [
+          "unknown"
+        ],
+        "modelScope": "named",
+        "modelIds": [
+          "gemini",
+          "argon"
+        ]
+      },
+      "completion": {
+        "id": "2118855362518675720",
+        "signalId": "rs_7e0bfb089cf855641a1894891605e0d96c2a76c5",
+        "origin": "x",
+        "fulfillmentOrigin": null,
+        "handle": "_mohansolo",
+        "postUrl": "https://x.com/_mohansolo/status/2118855362518675720",
+        "detailUrl": "https://agyreset.com/zh/history/1794009459000",
+        "announcedAt": "2026-11-06T23:57:39.000Z",
+        "completedAt": null
+      },
+      "schedules": []
+    },
+    {
+      "eventId": "codex:2117035794678546764",
+      "product": "codex",
+      "productName": "Codex",
+      "sourceName": "Did Codex Reset",
+      "state": "completed",
+      "resetType": "banked",
+      "sortTime": "2026-11-01T23:27:20.000Z",
+      "scope": {
+        "plans": [
+          "all"
+        ],
+        "windows": [
+          "unknown"
+        ],
+        "modelScope": null,
+        "modelIds": []
+      },
+      "completion": {
+        "id": "2117035794678546764",
+        "signalId": "rs_730972ec640ed7afd384d7579be73657a60b13e9",
+        "origin": "x",
+        "fulfillmentOrigin": null,
+        "handle": "thsottiaux",
+        "postUrl": "https://x.com/thsottiaux/status/2117035794678546764",
+        "detailUrl": "https://didcodexreset.com/zh/history/1793575640000.html",
+        "announcedAt": "2026-11-01T23:27:20.000Z",
+        "completedAt": null
+      },
+      "schedules": [
+        {
+          "id": "op_f6088dc5ed3a9e67f21b489c",
+          "signalId": "rs_b60bc8cdcccfe0b32c0dd4a1bbe0fbd7a2735a14",
+          "origin": "operator",
+          "handle": "didcodexreset",
+          "postUrl": null,
+          "detailUrl": "https://didcodexreset.com/zh/history/1793534748443.html",
+          "announcedAt": "2026-11-01T12:05:48.443Z",
+          "schedulePrecision": "date",
+          "scheduleConstraint": null,
+          "scheduleWindow": {
+            "startAt": "2026-11-01T07:00:00.000Z",
+            "endAt": "2026-11-02T08:00:00.000Z"
+          },
+          "scheduleState": "fulfilled"
+        }
+      ]
+    },
+    {
+      "eventId": "codex:2116692529970311254",
+      "product": "codex",
+      "productName": "Codex",
+      "sourceName": "Did Codex Reset",
+      "state": "completed",
+      "resetType": "banked",
+      "sortTime": "2026-11-01T00:43:20.000Z",
+      "scope": {
+        "plans": [
+          "unknown"
+        ],
+        "windows": [
+          "unknown"
+        ],
+        "modelScope": null,
+        "modelIds": []
+      },
+      "completion": {
+        "id": "2116692529970311254",
+        "signalId": "rs_539c6ac5bf76ac2d9b12c9c8335729cf75833e6f",
+        "origin": "x",
+        "fulfillmentOrigin": null,
+        "handle": "thsottiaux",
+        "postUrl": "https://x.com/thsottiaux/status/2116692529970311254",
+        "detailUrl": "https://didcodexreset.com/zh/history/1793493800000.html",
+        "announcedAt": "2026-11-01T00:43:20.000Z",
+        "completedAt": null
+      },
+      "schedules": [
+        {
+          "id": "2116405414921384099",
+          "signalId": "rs_0e4e7ce40c90167f3fad02bd1eb9ac830ee7c633",
+          "origin": "x",
+          "handle": "thsottiaux",
+          "postUrl": "https://x.com/thsottiaux/status/2116405414921384099",
+          "detailUrl": "https://didcodexreset.com/zh/history/1793425346000.html",
+          "announcedAt": "2026-10-31T05:42:26.000Z",
+          "schedulePrecision": "date",
+          "scheduleConstraint": null,
+          "scheduleWindow": {
+            "startAt": "2026-10-31T07:00:00.000Z",
+            "endAt": "2026-11-02T08:00:00.000Z"
+          },
+          "scheduleState": "fulfilled"
+        }
+      ]
+    },
+    {
+      "eventId": "codex:2115330127886463244",
+      "product": "codex",
+      "productName": "Codex",
+      "sourceName": "Did Codex Reset",
+      "state": "completed",
+      "resetType": "global",
+      "sortTime": "2026-10-28T06:29:38.000Z",
+      "scope": {
+        "plans": [
+          "all"
+        ],
+        "windows": [
+          "unknown"
+        ],
+        "modelScope": null,
+        "modelIds": []
+      },
+      "completion": {
+        "id": "2115330127886463244",
+        "signalId": "rs_9158b269a427fffd78a7f655557bde1b72319d9e",
+        "origin": "x",
+        "fulfillmentOrigin": null,
+        "handle": "thsottiaux",
+        "postUrl": "https://x.com/thsottiaux/status/2115330127886463244",
+        "detailUrl": "https://didcodexreset.com/zh/history/1793168978000.html",
+        "announcedAt": "2026-10-28T06:29:38.000Z",
+        "completedAt": null
+      },
+      "schedules": [
+        {
+          "id": "2115273064481218829",
+          "signalId": "rs_4a2611df4e5261336e89e837df35badad0dc2486",
+          "origin": "x",
+          "handle": "thsottiaux",
+          "postUrl": "https://x.com/thsottiaux/status/2115273064481218829",
+          "detailUrl": "https://didcodexreset.com/zh/history/1793155373000.html",
+          "announcedAt": "2026-10-28T02:42:53.000Z",
+          "schedulePrecision": "datetime",
+          "scheduleConstraint": "deadline",
+          "scheduleWindow": {
+            "startAt": "2026-10-28T08:00:00.000Z",
+            "endAt": "2026-10-28T08:00:00.000Z"
+          },
+          "scheduleState": "fulfilled"
+        }
+      ]
+    },
+    {
+      "eventId": "codex:manual:2114588174249071102",
+      "product": "codex",
+      "productName": "Codex",
+      "sourceName": "Did Codex Reset",
+      "state": "completed",
+      "resetType": "global",
+      "sortTime": "2026-10-26T06:10:00.000Z",
+      "scope": {
+        "plans": [
+          "all"
+        ],
+        "windows": [
+          "unknown"
+        ],
+        "modelScope": null,
+        "modelIds": []
+      },
+      "completion": {
+        "id": "manual:2114588174249071102",
+        "signalId": "manual:2114588174249071102",
+        "origin": "operator",
+        "fulfillmentOrigin": "manual",
+        "handle": "didcodexreset",
+        "postUrl": null,
+        "detailUrl": "https://didcodexreset.com/zh/history/1792995000000.html",
+        "announcedAt": null,
+        "completedAt": "2026-10-26T06:10:00.000Z"
+      },
+      "schedules": [
+        {
+          "id": "2114588174249071102",
+          "signalId": "rs_01a78c0e5fe016e7b58953b6b4130407d77d6082",
+          "origin": "x",
+          "handle": "thsottiaux",
+          "postUrl": "https://x.com/thsottiaux/status/2114588174249071102",
+          "detailUrl": "https://didcodexreset.com/zh/history/1792992082000.html",
+          "announcedAt": "2026-10-26T05:21:22.000Z",
+          "schedulePrecision": "date",
+          "scheduleConstraint": null,
+          "scheduleWindow": {
+            "startAt": "2026-10-25T07:00:00.000Z",
+            "endAt": "2026-10-26T07:00:00.000Z"
+          },
+          "scheduleState": "fulfilled"
+        }
+      ]
+    },
+    {
+      "eventId": "codex:2114237083652882932",
+      "product": "codex",
+      "productName": "Codex",
+      "sourceName": "Did Codex Reset",
+      "state": "completed",
+      "resetType": "global",
+      "sortTime": "2026-10-25T06:06:16.000Z",
+      "scope": {
+        "plans": [
+          "all"
+        ],
+        "windows": [
+          "unknown"
+        ],
+        "modelScope": null,
+        "modelIds": []
+      },
+      "completion": {
+        "id": "2114237083652882932",
+        "signalId": "rs_009bfb66b5ec2803b9895269f093314160327325",
+        "origin": "x",
+        "fulfillmentOrigin": null,
+        "handle": "thsottiaux",
+        "postUrl": "https://x.com/thsottiaux/status/2114237083652882932",
+        "detailUrl": "https://didcodexreset.com/zh/history/1792908376000.html",
+        "announcedAt": "2026-10-25T06:06:16.000Z",
+        "completedAt": null
+      },
+      "schedules": [
+        {
+          "id": "2114200152701575656",
+          "signalId": "rs_ceb269710664024b3e5c539e46d149c397f5d46b",
+          "origin": "x",
+          "handle": "thsottiaux",
+          "postUrl": "https://x.com/thsottiaux/status/2114200152701575656",
+          "detailUrl": "https://didcodexreset.com/zh/history/1792899571000.html",
+          "announcedAt": "2026-10-25T03:39:31.000Z",
+          "schedulePrecision": "datetime",
+          "scheduleConstraint": "deadline",
+          "scheduleWindow": {
+            "startAt": "2026-10-25T08:00:00.000Z",
+            "endAt": "2026-10-25T08:00:00.000Z"
+          },
+          "scheduleState": "fulfilled"
+        }
+      ]
+    },
+    {
+      "eventId": "codex:manual:2113492187770175603",
+      "product": "codex",
+      "productName": "Codex",
+      "sourceName": "Did Codex Reset",
+      "state": "completed",
+      "resetType": "global",
+      "sortTime": "2026-10-23T17:41:26.000Z",
+      "scope": {
+        "plans": [
+          "unknown"
+        ],
+        "windows": [
+          "unknown"
+        ],
+        "modelScope": null,
+        "modelIds": []
+      },
+      "completion": {
+        "id": "manual:2113492187770175603",
+        "signalId": "manual:2113492187770175603",
+        "origin": "operator",
+        "fulfillmentOrigin": "manual",
+        "handle": "didcodexreset",
+        "postUrl": null,
+        "detailUrl": "https://didcodexreset.com/zh/history/1792777286000.html",
+        "announcedAt": null,
+        "completedAt": "2026-10-23T17:41:26.000Z"
+      },
+      "schedules": [
+        {
+          "id": "2113492187770175603",
+          "signalId": "rs_13c969a3ddacbcbef052a6e09531774ac981758b",
+          "origin": "x",
+          "handle": "thsottiaux",
+          "postUrl": "https://x.com/thsottiaux/status/2113492187770175603",
+          "detailUrl": "https://didcodexreset.com/zh/history/1792730779000.html",
+          "announcedAt": "2026-10-23T04:46:19.000Z",
+          "schedulePrecision": "datetime",
+          "scheduleConstraint": "deadline",
+          "scheduleWindow": {
+            "startAt": "2026-10-23T18:00:00.000Z",
+            "endAt": "2026-10-23T18:00:00.000Z"
+          },
+          "scheduleState": "fulfilled"
+        }
+      ]
+    },
+    {
+      "eventId": "codex:manual:2113162277688070445",
+      "product": "codex",
+      "productName": "Codex",
+      "sourceName": "Did Codex Reset",
+      "state": "completed",
+      "resetType": "global",
+      "sortTime": "2026-10-22T17:09:00.000Z",
+      "scope": {
+        "plans": [
+          "all"
+        ],
+        "windows": [
+          "unknown"
+        ],
+        "modelScope": null,
+        "modelIds": []
+      },
+      "completion": {
+        "id": "manual:2113162277688070445",
+        "signalId": "manual:2113162277688070445",
+        "origin": "operator",
+        "fulfillmentOrigin": "manual",
+        "handle": "didcodexreset",
+        "postUrl": null,
+        "detailUrl": "https://didcodexreset.com/zh/history/1792688940000.html",
+        "announcedAt": null,
+        "completedAt": "2026-10-22T17:09:00.000Z"
+      },
+      "schedules": [
+        {
+          "id": "2113162277688070445",
+          "signalId": "rs_1396855b300687711be238650b1079e0b3ec1683",
+          "origin": "x",
+          "handle": "thsottiaux",
+          "postUrl": "https://x.com/thsottiaux/status/2113162277688070445",
+          "detailUrl": "https://didcodexreset.com/zh/history/1792652122000.html",
+          "announcedAt": "2026-10-22T06:55:22.000Z",
+          "schedulePrecision": "datetime",
+          "scheduleConstraint": "deadline",
+          "scheduleWindow": {
+            "startAt": "2026-10-22T18:00:00.000Z",
+            "endAt": "2026-10-22T18:00:00.000Z"
+          },
+          "scheduleState": "fulfilled"
+        }
+      ]
+    },
+    {
+      "eventId": "codex:2112432076767289678",
+      "product": "codex",
+      "productName": "Codex",
+      "sourceName": "Did Codex Reset",
+      "state": "completed",
+      "resetType": "global",
+      "sortTime": "2026-10-20T06:33:48.000Z",
+      "scope": {
+        "plans": [
+          "unknown"
+        ],
+        "windows": [
+          "unknown"
+        ],
+        "modelScope": null,
+        "modelIds": []
+      },
+      "completion": {
+        "id": "2112432076767289678",
+        "signalId": "rs_ec06ac2b81b692d8355d939ead3123675a2c4366",
+        "origin": "x",
+        "fulfillmentOrigin": null,
+        "handle": "thsottiaux",
+        "postUrl": "https://x.com/thsottiaux/status/2112432076767289678",
+        "detailUrl": "https://didcodexreset.com/zh/history/1792478028000.html",
+        "announcedAt": "2026-10-20T06:33:48.000Z",
+        "completedAt": null
+      },
+      "schedules": []
+    },
+    {
+      "eventId": "codex:2111566005684289735",
+      "product": "codex",
+      "productName": "Codex",
+      "sourceName": "Did Codex Reset",
+      "state": "completed",
+      "resetType": "global",
+      "sortTime": "2026-10-17T21:12:21.000Z",
+      "scope": {
+        "plans": [
+          "all"
+        ],
+        "windows": [
+          "unknown"
+        ],
+        "modelScope": null,
+        "modelIds": []
+      },
+      "completion": {
+        "id": "2111566005684289735",
+        "signalId": "rs_ff5c5afb9a996d7937980516a83311626bba2e92",
+        "origin": "x",
+        "fulfillmentOrigin": null,
+        "handle": "thsottiaux",
+        "postUrl": "https://x.com/thsottiaux/status/2111566005684289735",
+        "detailUrl": "https://didcodexreset.com/zh/history/1792271541000.html",
+        "announcedAt": "2026-10-17T21:12:21.000Z",
+        "completedAt": null
+      },
+      "schedules": [
+        {
+          "id": "2111492673890824348",
+          "signalId": "rs_f9a919344949946cd71d242ca5ef73e5d8637b8d",
+          "origin": "x",
+          "handle": "thsottiaux",
+          "postUrl": "https://x.com/thsottiaux/status/2111492673890824348",
+          "detailUrl": "https://didcodexreset.com/zh/history/1792254057000.html",
+          "announcedAt": "2026-10-17T16:20:57.000Z",
+          "schedulePrecision": "date",
+          "scheduleConstraint": "deadline",
+          "scheduleWindow": {
+            "startAt": "2026-10-17T08:00:00.000Z",
+            "endAt": "2026-10-18T08:00:00.000Z"
+          },
+          "scheduleState": "fulfilled"
+        }
+      ]
+    },
+    {
+      "eventId": "agy:2111220356178751860",
+      "product": "agy",
+      "productName": "Antigravity",
+      "sourceName": "Agy Reset",
+      "state": "completed",
+      "resetType": "global",
+      "sortTime": "2026-10-16T22:18:52.000Z",
+      "scope": {
+        "plans": [
+          "all"
+        ],
+        "windows": [
+          "unknown"
+        ],
+        "modelScope": "named",
+        "modelIds": [
+          "argon",
+          "gemini"
+        ]
+      },
+      "completion": {
+        "id": "2111220356178751860",
+        "signalId": "rs_5b3fdfc25502f5d0a85875080b46c4087d25520d",
+        "origin": "x",
+        "fulfillmentOrigin": null,
+        "handle": "_mohansolo",
+        "postUrl": "https://x.com/_mohansolo/status/2111220356178751860",
+        "detailUrl": "https://agyreset.com/zh/history/1792189132000",
+        "announcedAt": "2026-10-16T22:18:52.000Z",
+        "completedAt": null
+      },
+      "schedules": []
+    },
+    {
+      "eventId": "codex:2110618732666257557",
+      "product": "codex",
+      "productName": "Codex",
+      "sourceName": "Did Codex Reset",
+      "state": "completed",
+      "resetType": "global",
+      "sortTime": "2026-10-15T06:28:13.000Z",
+      "scope": {
+        "plans": [
+          "all"
+        ],
+        "windows": [
+          "unknown"
+        ],
+        "modelScope": null,
+        "modelIds": []
+      },
+      "completion": {
+        "id": "2110618732666257557",
+        "signalId": "rs_49c797ad5b6ee48234ddd6a2474020f9446aeb52",
+        "origin": "x",
+        "fulfillmentOrigin": null,
+        "handle": "thsottiaux",
+        "postUrl": "https://x.com/thsottiaux/status/2110618732666257557",
+        "detailUrl": "https://didcodexreset.com/zh/history/1792045693000.html",
+        "announcedAt": "2026-10-15T06:28:13.000Z",
+        "completedAt": null
+      },
+      "schedules": [
+        {
+          "id": "2110595484180214059",
+          "signalId": "rs_9286ed38708f7f2e52567ecfef070d5d43bffb80",
+          "origin": "x",
+          "handle": "thsottiaux",
+          "postUrl": "https://x.com/thsottiaux/status/2110595484180214059",
+          "detailUrl": "https://didcodexreset.com/zh/history/1792040151000.html",
+          "announcedAt": "2026-10-15T04:55:51.000Z",
+          "schedulePrecision": "datetime",
+          "scheduleConstraint": null,
+          "scheduleWindow": {
+            "startAt": "2026-10-15T06:55:51.000Z",
+            "endAt": "2026-10-15T06:55:51.000Z"
+          },
+          "scheduleState": "fulfilled"
+        }
+      ]
+    },
+    {
+      "eventId": "codex:2109873287853707513",
+      "product": "codex",
+      "productName": "Codex",
+      "sourceName": "Did Codex Reset",
+      "state": "completed",
+      "resetType": "global",
+      "sortTime": "2026-10-13T05:06:06.000Z",
+      "scope": {
+        "plans": [
+          "all"
+        ],
+        "windows": [
+          "unknown"
+        ],
+        "modelScope": null,
+        "modelIds": []
+      },
+      "completion": {
+        "id": "2109873287853707513",
+        "signalId": "rs_d2ab5a8d537afdb896b42172e35d84a9665fe0ce",
+        "origin": "x",
+        "fulfillmentOrigin": null,
+        "handle": "thsottiaux",
+        "postUrl": "https://x.com/thsottiaux/status/2109873287853707513",
+        "detailUrl": "https://didcodexreset.com/zh/history/1791867966000.html",
+        "announcedAt": "2026-10-13T05:06:06.000Z",
+        "completedAt": null
+      },
+      "schedules": [
+        {
+          "id": "2109812216212099456",
+          "signalId": "rs_307e66d873ea6129a81c33cb910a8c45adf7e2e5",
+          "origin": "x",
+          "handle": "thsottiaux",
+          "postUrl": "https://x.com/thsottiaux/status/2109812216212099456",
+          "detailUrl": "https://didcodexreset.com/zh/history/1791853405000.html",
+          "announcedAt": "2026-10-13T01:03:25.000Z",
+          "schedulePrecision": "date",
+          "scheduleConstraint": "deadline",
+          "scheduleWindow": {
+            "startAt": "2026-10-12T08:00:00.000Z",
+            "endAt": "2026-10-13T08:00:00.000Z"
+          },
+          "scheduleState": "fulfilled"
+        }
+      ]
+    },
+    {
+      "eventId": "codex:2109132167112782291",
+      "product": "codex",
+      "productName": "Codex",
+      "sourceName": "Did Codex Reset",
+      "state": "completed",
+      "resetType": "global",
+      "sortTime": "2026-10-11T04:01:09.000Z",
+      "scope": {
+        "plans": [
+          "all"
+        ],
+        "windows": [
+          "unknown"
+        ],
+        "modelScope": null,
+        "modelIds": []
+      },
+      "completion": {
+        "id": "2109132167112782291",
+        "signalId": "rs_fec14b22abeb665bb3a50483763f92d0f3f4f897",
+        "origin": "x",
+        "fulfillmentOrigin": null,
+        "handle": "thsottiaux",
+        "postUrl": "https://x.com/thsottiaux/status/2109132167112782291",
+        "detailUrl": "https://didcodexreset.com/zh/history/1791691269000.html",
+        "announcedAt": "2026-10-11T04:01:09.000Z",
+        "completedAt": null
+      },
+      "schedules": [
+        {
+          "id": "2109045220411351517",
+          "signalId": "rs_7f7e8c0de80d10cb6ad768bf6ae058df0a252e78",
+          "origin": "x",
+          "handle": "thsottiaux",
+          "postUrl": "https://x.com/thsottiaux/status/2109045220411351517",
+          "detailUrl": "https://didcodexreset.com/zh/history/1791670539000.html",
+          "announcedAt": "2026-10-10T22:15:39.000Z",
+          "schedulePrecision": "date",
+          "scheduleConstraint": "deadline",
+          "scheduleWindow": {
+            "startAt": "2026-10-10T07:00:00.000Z",
+            "endAt": "2026-10-11T07:00:00.000Z"
+          },
+          "scheduleState": "fulfilled"
+        }
+      ]
+    },
+    {
+      "eventId": "codex:2108040921044639779",
+      "product": "codex",
+      "productName": "Codex",
+      "sourceName": "Did Codex Reset",
+      "state": "completed",
+      "resetType": "banked",
+      "sortTime": "2026-10-08T03:44:55.000Z",
+      "scope": {
+        "plans": [
+          "all"
+        ],
+        "windows": [
+          "unknown"
+        ],
+        "modelScope": null,
+        "modelIds": []
+      },
+      "completion": {
+        "id": "2108040921044639779",
+        "signalId": "rs_05ae16c55e80bdf1916514b1930b052724786780",
+        "origin": "x",
+        "fulfillmentOrigin": null,
+        "handle": "thsottiaux",
+        "postUrl": "https://x.com/thsottiaux/status/2108040921044639779",
+        "detailUrl": "https://didcodexreset.com/zh/history/1791431095000.html",
+        "announcedAt": "2026-10-08T03:44:55.000Z",
+        "completedAt": null
+      },
+      "schedules": [
+        {
+          "id": "2107913674593644711",
+          "signalId": "rs_5f287aff98e7167594b5b7c712cdabf5888990a2",
+          "origin": "x",
+          "handle": "thsottiaux",
+          "postUrl": "https://x.com/thsottiaux/status/2107913674593644711",
+          "detailUrl": "https://didcodexreset.com/zh/history/1791400757000.html",
+          "announcedAt": "2026-10-07T19:19:17.000Z",
+          "schedulePrecision": "date",
+          "scheduleConstraint": null,
+          "scheduleWindow": {
+            "startAt": "2026-10-07T07:00:00.000Z",
+            "endAt": "2026-10-08T07:00:00.000Z"
+          },
+          "scheduleState": "fulfilled"
+        },
+        {
+          "id": "2107913738791596286",
+          "signalId": "rs_1c6232879a1c29962324744e7435eed47960e98d",
+          "origin": "x",
+          "handle": "thsottiaux",
+          "postUrl": "https://x.com/thsottiaux/status/2107913738791596286",
+          "detailUrl": "https://didcodexreset.com/zh/history/1791400773000.html",
+          "announcedAt": "2026-10-07T19:19:33.000Z",
+          "schedulePrecision": "date",
+          "scheduleConstraint": null,
+          "scheduleWindow": {
+            "startAt": "2026-10-07T07:00:00.000Z",
+            "endAt": "2026-10-08T07:00:00.000Z"
+          },
+          "scheduleState": "fulfilled"
+        }
+      ]
+    },
+    {
+      "eventId": "codex:2107676072871600470",
+      "product": "codex",
+      "productName": "Codex",
+      "sourceName": "Did Codex Reset",
+      "state": "completed",
+      "resetType": "global",
+      "sortTime": "2026-10-07T03:35:09.000Z",
+      "scope": {
+        "plans": [
+          "unknown"
+        ],
+        "windows": [
+          "unknown"
+        ],
+        "modelScope": null,
+        "modelIds": []
+      },
+      "completion": {
+        "id": "2107676072871600470",
+        "signalId": "rs_68e0ea43e2fa85992b71df593348c5f1a5384703",
+        "origin": "x",
+        "fulfillmentOrigin": null,
+        "handle": "thsottiaux",
+        "postUrl": "https://x.com/thsottiaux/status/2107676072871600470",
+        "detailUrl": "https://didcodexreset.com/zh/history/1791344109000.html",
+        "announcedAt": "2026-10-07T03:35:09.000Z",
+        "completedAt": null
+      },
+      "schedules": []
+    },
+    {
+      "eventId": "codex:2106239435461579088",
+      "product": "codex",
+      "productName": "Codex",
+      "sourceName": "Did Codex Reset",
+      "state": "completed",
+      "resetType": "global",
+      "sortTime": "2026-10-03T04:26:28.000Z",
+      "scope": {
+        "plans": [
+          "pro"
+        ],
+        "windows": [
+          "unknown"
+        ],
+        "modelScope": null,
+        "modelIds": []
+      },
+      "completion": {
+        "id": "2106239435461579088",
+        "signalId": "rs_a9e4b2daa432f0059e2bc93f7ecbbcae61afa25e",
+        "origin": "x",
+        "fulfillmentOrigin": null,
+        "handle": "thsottiaux",
+        "postUrl": "https://x.com/thsottiaux/status/2106239435461579088",
+        "detailUrl": "https://didcodexreset.com/zh/history/1791001588000.html",
+        "announcedAt": "2026-10-03T04:26:28.000Z",
+        "completedAt": null
+      },
+      "schedules": [
+        {
+          "id": "2106233145163141249",
+          "signalId": "rs_47190e657c3c5c8e425abd4e1f8effcba7c528e0",
+          "origin": "x",
+          "handle": "thsottiaux",
+          "postUrl": "https://x.com/thsottiaux/status/2106233145163141249",
+          "detailUrl": "https://didcodexreset.com/zh/history/1791000088000.html",
+          "announcedAt": "2026-10-03T04:01:28.000Z",
+          "schedulePrecision": "date",
+          "scheduleConstraint": null,
+          "scheduleWindow": {
+            "startAt": "2026-10-02T07:00:00.000Z",
+            "endAt": "2026-10-03T07:00:00.000Z"
+          },
+          "scheduleState": "fulfilled"
+        }
+      ]
+    },
+    {
+      "eventId": "codex:2106131810921136451",
+      "product": "codex",
+      "productName": "Codex",
+      "sourceName": "Did Codex Reset",
+      "state": "completed",
+      "resetType": "global",
+      "sortTime": "2026-10-02T21:18:48.000Z",
+      "scope": {
+        "plans": [
+          "all"
+        ],
+        "windows": [
+          "unknown"
+        ],
+        "modelScope": null,
+        "modelIds": []
+      },
+      "completion": {
+        "id": "2106131810921136451",
+        "signalId": "rs_eeb85c98b5678969c18c0ef29950db8a7b965b54",
+        "origin": "x",
+        "fulfillmentOrigin": null,
+        "handle": "thsottiaux",
+        "postUrl": "https://x.com/thsottiaux/status/2106131810921136451",
+        "detailUrl": "https://didcodexreset.com/zh/history/1790975928000.html",
+        "announcedAt": "2026-10-02T21:18:48.000Z",
+        "completedAt": null
+      },
+      "schedules": [
+        {
+          "id": "2105843926221660585",
+          "signalId": "rs_fe7e01f6fb68b2f32effd0c48fdb4c91b9a42f58",
+          "origin": "x",
+          "handle": "thsottiaux",
+          "postUrl": "https://x.com/thsottiaux/status/2105843926221660585",
+          "detailUrl": "https://didcodexreset.com/zh/history/1790907291000.html",
+          "announcedAt": "2026-10-02T02:14:51.000Z",
+          "schedulePrecision": "datetime",
+          "scheduleConstraint": null,
+          "scheduleWindow": {
+            "startAt": "2026-10-02T18:00:00.000Z",
+            "endAt": "2026-10-02T18:00:00.000Z"
+          },
+          "scheduleState": "fulfilled"
+        }
+      ]
+    },
+    {
+      "eventId": "codex:op_2465d7eff41403a2d42a1fb4",
+      "product": "codex",
+      "productName": "Codex",
+      "sourceName": "Did Codex Reset",
+      "state": "completed",
+      "resetType": "banked",
+      "sortTime": "2026-09-29T18:10:55.000Z",
+      "scope": {
+        "plans": [
+          "all"
+        ],
+        "windows": [
+          "unknown"
+        ],
+        "modelScope": null,
+        "modelIds": []
+      },
+      "completion": {
+        "id": "op_2465d7eff41403a2d42a1fb4",
+        "signalId": "rs_3d0a53edfdaa539a1e2690bbb718ff331dd9df83",
+        "origin": "operator",
+        "fulfillmentOrigin": null,
+        "handle": "didcodexreset",
+        "postUrl": null,
+        "detailUrl": "https://didcodexreset.com/zh/history/1790705455000.html",
+        "announcedAt": "2026-09-29T18:10:55.000Z",
+        "completedAt": "2026-09-29T18:10:55.000Z"
+      },
+      "schedules": [
+        {
+          "id": "2103963215885701493",
+          "signalId": "rs_980521ad17f71be4f9cd6e805c00cdc375ddddaf",
+          "origin": "x",
+          "handle": "thsottiaux",
+          "postUrl": "https://x.com/thsottiaux/status/2103963215885701493",
+          "detailUrl": "https://didcodexreset.com/zh/history/1790458895000.html",
+          "announcedAt": "2026-09-26T21:41:35.000Z",
+          "schedulePrecision": "date",
+          "scheduleConstraint": null,
+          "scheduleWindow": {
+            "startAt": "2026-09-28T07:00:00.000Z",
+            "endAt": "2026-10-05T07:00:00.000Z"
+          },
+          "scheduleState": "fulfilled"
+        }
+      ]
+    },
+    {
+      "eventId": "codex:2103911959544610829",
+      "product": "codex",
+      "productName": "Codex",
+      "sourceName": "Did Codex Reset",
+      "state": "completed",
+      "resetType": "global",
+      "sortTime": "2026-09-26T18:17:54.000Z",
+      "scope": {
+        "plans": [
+          "all"
+        ],
+        "windows": [
+          "unknown"
+        ],
+        "modelScope": null,
+        "modelIds": []
+      },
+      "completion": {
+        "id": "2103911959544610829",
+        "signalId": "rs_b8f162fe8b52f806c301e35aabf76e9abdef3109",
+        "origin": "x",
+        "fulfillmentOrigin": null,
+        "handle": "thsottiaux",
+        "postUrl": "https://x.com/thsottiaux/status/2103911959544610829",
+        "detailUrl": "https://didcodexreset.com/zh/history/1790446674000.html",
+        "announcedAt": "2026-09-26T18:17:54.000Z",
+        "completedAt": null
+      },
+      "schedules": [
+        {
+          "id": "2103637477760311522",
+          "signalId": "rs_99d12efb9c3cb33234847dd6f08e74b16d4f35bc",
+          "origin": "x",
+          "handle": "thsottiaux",
+          "postUrl": "https://x.com/thsottiaux/status/2103637477760311522",
+          "detailUrl": "https://didcodexreset.com/zh/history/1790381233000.html",
+          "announcedAt": "2026-09-26T00:07:13.000Z",
+          "schedulePrecision": "date",
+          "scheduleConstraint": null,
+          "scheduleWindow": {
+            "startAt": "2026-09-25T07:00:00.000Z",
+            "endAt": "2026-09-26T07:00:00.000Z"
+          },
+          "scheduleState": "fulfilled"
+        }
+      ]
+    },
+    {
+      "eventId": "codex:manual:cl_6bca557c32ba492c8092e383ab85505d",
+      "product": "codex",
+      "productName": "Codex",
+      "sourceName": "Did Codex Reset",
+      "state": "completed",
+      "resetType": "banked",
+      "sortTime": "2026-09-22T20:37:00.000Z",
+      "scope": {
+        "plans": [
+          "all",
+          "plus",
+          "pro",
+          "business"
+        ],
+        "windows": [
+          "unknown"
+        ],
+        "modelScope": null,
+        "modelIds": []
+      },
+      "completion": {
+        "id": "manual:cl_6bca557c32ba492c8092e383ab85505d",
+        "signalId": "manual:cl_6bca557c32ba492c8092e383ab85505d",
+        "origin": "operator",
+        "fulfillmentOrigin": "manual",
+        "handle": "didcodexreset",
+        "postUrl": null,
+        "detailUrl": "https://didcodexreset.com/zh/history/1790109420000.html",
+        "announcedAt": null,
+        "completedAt": "2026-09-22T20:37:00.000Z"
+      },
+      "schedules": [
+        {
+          "id": "2101352781219258527",
+          "signalId": "rs_79f999928ed9f82d5e7898c844f07c00834b7c9f",
+          "origin": "x",
+          "handle": "thsottiaux",
+          "postUrl": "https://x.com/thsottiaux/status/2101352781219258527",
+          "detailUrl": "https://didcodexreset.com/zh/history/1789836518000.html",
+          "announcedAt": "2026-09-19T16:48:38.000Z",
+          "schedulePrecision": "date",
+          "scheduleConstraint": null,
+          "scheduleWindow": {
+            "startAt": "2026-09-22T07:00:00.000Z",
+            "endAt": "2026-09-23T07:00:00.000Z"
+          },
+          "scheduleState": "fulfilled"
+        },
+        {
+          "id": "2102254445082116335",
+          "signalId": "rs_29d3e4106011b77c672a6b60e60b99d6e3d0c122",
+          "origin": "x",
+          "handle": "thsottiaux",
+          "postUrl": "https://x.com/thsottiaux/status/2102254445082116335",
+          "detailUrl": "https://didcodexreset.com/zh/history/1790051492000.html",
+          "announcedAt": "2026-09-22T04:31:32.000Z",
+          "schedulePrecision": "date",
+          "scheduleConstraint": null,
+          "scheduleWindow": {
+            "startAt": "2026-09-22T07:00:00.000Z",
+            "endAt": "2026-09-23T07:00:00.000Z"
+          },
+          "scheduleState": "fulfilled"
+        },
+        {
+          "id": "2102463847714247142",
+          "signalId": "rs_961bdb9b88939dcf7782245dcd9f471e8c76b3c6",
+          "origin": "x",
+          "handle": "thsottiaux",
+          "postUrl": "https://x.com/thsottiaux/status/2102463847714247142",
+          "detailUrl": "https://didcodexreset.com/zh/history/1790101417000.html",
+          "announcedAt": "2026-09-22T18:23:37.000Z",
+          "schedulePrecision": "date",
+          "scheduleConstraint": null,
+          "scheduleWindow": {
+            "startAt": "2026-09-22T07:00:00.000Z",
+            "endAt": "2026-09-23T07:00:00.000Z"
+          },
+          "scheduleState": "fulfilled"
+        }
+      ]
+    },
+    {
+      "eventId": "codex:2098685367058612394",
+      "product": "codex",
+      "productName": "Codex",
+      "sourceName": "Did Codex Reset",
+      "state": "completed",
+      "resetType": "global",
+      "sortTime": "2026-09-12T08:09:17.000Z",
+      "scope": {
+        "plans": [
+          "all"
+        ],
+        "windows": [
+          "unknown"
+        ],
+        "modelScope": null,
+        "modelIds": []
+      },
+      "completion": {
+        "id": "2098685367058612394",
+        "signalId": "rs_010cb376b91761eacba90be506fa85708bba2c09",
+        "origin": "x",
+        "fulfillmentOrigin": null,
+        "handle": "thsottiaux",
+        "postUrl": "https://x.com/thsottiaux/status/2098685367058612394",
+        "detailUrl": "https://didcodexreset.com/zh/history/1789200557000.html",
+        "announcedAt": "2026-09-12T08:09:17.000Z",
+        "completedAt": null
+      },
+      "schedules": [
+        {
+          "id": "2098612714704891959",
+          "signalId": "rs_fc739da8d5cdf08ca01ada32558d1de556afbab3",
+          "origin": "x",
+          "handle": "thsottiaux",
+          "postUrl": "https://x.com/thsottiaux/status/2098612714704891959",
+          "detailUrl": "https://didcodexreset.com/zh/history/1789183236000.html",
+          "announcedAt": "2026-09-12T03:20:36.000Z",
+          "schedulePrecision": "datetime",
+          "scheduleConstraint": null,
+          "scheduleWindow": {
+            "startAt": "2026-09-12T07:00:00.000Z",
+            "endAt": "2026-09-12T07:00:00.000Z"
+          },
+          "scheduleState": "fulfilled"
+        }
+      ]
+    },
+    {
+      "eventId": "codex:2097183639356489952",
+      "product": "codex",
+      "productName": "Codex",
+      "sourceName": "Did Codex Reset",
+      "state": "completed",
+      "resetType": "global",
+      "sortTime": "2026-09-08T04:41:58.000Z",
+      "scope": {
+        "plans": [
+          "unknown"
+        ],
+        "windows": [
+          "unknown"
+        ],
+        "modelScope": null,
+        "modelIds": []
+      },
+      "completion": {
+        "id": "2097183639356489952",
+        "signalId": "rs_2a35f7b565cd68884582713872c5473cfbae4d71",
+        "origin": "x",
+        "fulfillmentOrigin": null,
+        "handle": "thsottiaux",
+        "postUrl": "https://x.com/thsottiaux/status/2097183639356489952",
+        "detailUrl": "https://didcodexreset.com/zh/history/1788842518000.html",
+        "announcedAt": "2026-09-08T04:41:58.000Z",
+        "completedAt": null
+      },
+      "schedules": []
+    },
+    {
+      "eventId": "codex:2097174560412246215",
+      "product": "codex",
+      "productName": "Codex",
+      "sourceName": "Did Codex Reset",
+      "state": "completed",
+      "resetType": "global",
+      "sortTime": "2026-09-08T04:05:53.000Z",
+      "scope": {
+        "plans": [
+          "plus",
+          "pro",
+          "team",
+          "business",
+          "enterprise"
+        ],
+        "windows": [
+          "unknown"
+        ],
+        "modelScope": null,
+        "modelIds": []
+      },
+      "completion": {
+        "id": "2097174560412246215",
+        "signalId": "rs_b1cd446f0d03d597815eddfc6c7a98446f37c7a4",
+        "origin": "x",
+        "fulfillmentOrigin": null,
+        "handle": "thsottiaux",
+        "postUrl": "https://x.com/thsottiaux/status/2097174560412246215",
+        "detailUrl": "https://didcodexreset.com/zh/history/1788840353000.html",
+        "announcedAt": "2026-09-08T04:05:53.000Z",
+        "completedAt": null
+      },
+      "schedules": [
+        {
+          "id": "2097043464538264003",
+          "signalId": "rs_c8421c4b5c8c9552bd599045e531cb7aade1e9e5",
+          "origin": "x",
+          "handle": "thsottiaux",
+          "postUrl": "https://x.com/thsottiaux/status/2097043464538264003",
+          "detailUrl": "https://didcodexreset.com/zh/history/1788809097000.html",
+          "announcedAt": "2026-09-07T19:24:57.000Z",
+          "schedulePrecision": "datetime",
+          "scheduleConstraint": null,
+          "scheduleWindow": {
+            "startAt": "2026-09-08T02:00:00.000Z",
+            "endAt": "2026-09-08T02:00:00.000Z"
+          },
+          "scheduleState": "fulfilled"
+        }
+      ]
+    },
+    {
+      "eventId": "codex:manual:cl_b88df897afbc4bf08791c4f33b0c9221",
+      "product": "codex",
+      "productName": "Codex",
+      "sourceName": "Did Codex Reset",
+      "state": "completed",
+      "resetType": "banked",
+      "sortTime": "2026-09-05T03:00:00.000Z",
+      "scope": {
+        "plans": [
+          "plus",
+          "business",
+          "pro"
+        ],
+        "windows": [
+          "unknown"
+        ],
+        "modelScope": null,
+        "modelIds": []
+      },
+      "completion": {
+        "id": "manual:cl_b88df897afbc4bf08791c4f33b0c9221",
+        "signalId": "manual:cl_b88df897afbc4bf08791c4f33b0c9221",
+        "origin": "operator",
+        "fulfillmentOrigin": "manual",
+        "handle": "didcodexreset",
+        "postUrl": null,
+        "detailUrl": "https://didcodexreset.com/zh/history/1788577200000.html",
+        "announcedAt": null,
+        "completedAt": "2026-09-05T03:00:00.000Z"
+      },
+      "schedules": [
+        {
+          "id": "2095979536043401428",
+          "signalId": "rs_828251caae5102e0c19fb69d754087c87e69e8ea",
+          "origin": "x",
+          "handle": "thsottiaux",
+          "postUrl": "https://x.com/thsottiaux/status/2095979536043401428",
+          "detailUrl": "https://didcodexreset.com/zh/history/1788555437000.html",
+          "announcedAt": "2026-09-04T20:57:17.000Z",
+          "schedulePrecision": "datetime",
+          "scheduleConstraint": null,
+          "scheduleWindow": {
+            "startAt": "2026-09-05T03:00:00.000Z",
+            "endAt": "2026-09-05T03:00:00.000Z"
+          },
+          "scheduleState": "fulfilled"
+        },
+        {
+          "id": "2096035437299237298",
+          "signalId": "rs_246b7d263705e7c0fa416ce496d3aed87336825a",
+          "origin": "x",
+          "handle": "thsottiaux",
+          "postUrl": "https://x.com/thsottiaux/status/2096035437299237298",
+          "detailUrl": "https://didcodexreset.com/zh/history/1788568765000.html",
+          "announcedAt": "2026-09-05T00:39:25.000Z",
+          "schedulePrecision": "datetime",
+          "scheduleConstraint": null,
+          "scheduleWindow": {
+            "startAt": "2026-09-05T03:00:00.000Z",
+            "endAt": "2026-09-05T03:00:00.000Z"
+          },
+          "scheduleState": "fulfilled"
+        }
+      ]
+    },
+    {
+      "eventId": "codex:manual:2095651088502591861",
+      "product": "codex",
+      "productName": "Codex",
+      "sourceName": "Did Codex Reset",
+      "state": "completed",
+      "resetType": "banked",
+      "sortTime": "2026-09-04T02:30:00.000Z",
+      "scope": {
+        "plans": [
+          "plus",
+          "pro",
+          "team",
+          "business",
+          "enterprise"
+        ],
+        "windows": [
+          "unknown"
+        ],
+        "modelScope": null,
+        "modelIds": []
+      },
+      "completion": {
+        "id": "manual:2095651088502591861",
+        "signalId": "manual:2095651088502591861",
+        "origin": "operator",
+        "fulfillmentOrigin": "manual",
+        "handle": "didcodexreset",
+        "postUrl": null,
+        "detailUrl": "https://didcodexreset.com/zh/history/1788489000000.html",
+        "announcedAt": null,
+        "completedAt": "2026-09-04T02:30:00.000Z"
+      },
+      "schedules": [
+        {
+          "id": "2095651088502591861",
+          "signalId": "rs_e1c48f695bd04d60a925ed19583e8236c40bea30",
+          "origin": "x",
+          "handle": "thsottiaux",
+          "postUrl": "https://x.com/thsottiaux/status/2095651088502591861",
+          "detailUrl": "https://didcodexreset.com/zh/history/1788477129000.html",
+          "announcedAt": "2026-09-03T23:12:09.000Z",
+          "schedulePrecision": "datetime",
+          "scheduleConstraint": null,
+          "scheduleWindow": {
+            "startAt": "2026-09-04T02:12:09.000Z",
+            "endAt": "2026-09-04T02:12:09.000Z"
+          },
+          "scheduleState": "fulfilled"
+        }
+      ]
+    },
+    {
+      "eventId": "codex:2094252447271366730",
+      "product": "codex",
+      "productName": "Codex",
+      "sourceName": "Did Codex Reset",
+      "state": "completed",
+      "resetType": "global",
+      "sortTime": "2026-08-31T02:34:27.000Z",
+      "scope": {
+        "plans": [
+          "unknown"
+        ],
+        "windows": [
+          "unknown"
+        ],
+        "modelScope": null,
+        "modelIds": []
+      },
+      "completion": {
+        "id": "2094252447271366730",
+        "signalId": "rs_eecdaad1f0bb191230875d8759c9e41fe5c421a5",
+        "origin": "x",
+        "fulfillmentOrigin": null,
+        "handle": "thsottiaux",
+        "postUrl": "https://x.com/thsottiaux/status/2094252447271366730",
+        "detailUrl": "https://didcodexreset.com/zh/history/1788143667000.html",
+        "announcedAt": "2026-08-31T02:34:27.000Z",
+        "completedAt": null
+      },
+      "schedules": []
+    },
+    {
+      "eventId": "codex:2094251180121854309",
+      "product": "codex",
+      "productName": "Codex",
+      "sourceName": "Did Codex Reset",
+      "state": "completed",
+      "resetType": "global",
+      "sortTime": "2026-08-31T02:29:25.000Z",
+      "scope": {
+        "plans": [
+          "all"
+        ],
+        "windows": [
+          "unknown"
+        ],
+        "modelScope": null,
+        "modelIds": []
+      },
+      "completion": {
+        "id": "2094251180121854309",
+        "signalId": "rs_183a3e30f539b95afc5358031962eab04926161a",
+        "origin": "x",
+        "fulfillmentOrigin": null,
+        "handle": "thsottiaux",
+        "postUrl": "https://x.com/thsottiaux/status/2094251180121854309",
+        "detailUrl": "https://didcodexreset.com/zh/history/1788143365000.html",
+        "announcedAt": "2026-08-31T02:29:25.000Z",
+        "completedAt": null
+      },
+      "schedules": [
+        {
+          "id": "2094144275957350900",
+          "signalId": "rs_aa9337ebe2d4df60fbf3be539324ee9a81cdc236",
+          "origin": "x",
+          "handle": "thsottiaux",
+          "postUrl": "https://x.com/thsottiaux/status/2094144275957350900",
+          "detailUrl": "https://didcodexreset.com/zh/history/1788117877000.html",
+          "announcedAt": "2026-08-30T19:24:37.000Z",
+          "schedulePrecision": "datetime",
+          "scheduleConstraint": null,
+          "scheduleWindow": {
+            "startAt": "2026-08-31T01:00:00.000Z",
+            "endAt": "2026-08-31T01:00:00.000Z"
+          },
+          "scheduleState": "fulfilled"
+        }
+      ]
+    },
+    {
+      "eventId": "codex:manual:cl_1fba1ab4815c4b76a0b85c657c319d13",
+      "product": "codex",
+      "productName": "Codex",
+      "sourceName": "Did Codex Reset",
+      "state": "completed",
+      "resetType": "global",
+      "sortTime": "2026-08-29T20:30:00.000Z",
+      "scope": {
+        "plans": [
+          "all"
+        ],
+        "windows": [
+          "unknown"
+        ],
+        "modelScope": null,
+        "modelIds": []
+      },
+      "completion": {
+        "id": "manual:cl_1fba1ab4815c4b76a0b85c657c319d13",
+        "signalId": "manual:cl_1fba1ab4815c4b76a0b85c657c319d13",
+        "origin": "operator",
+        "fulfillmentOrigin": "manual",
+        "handle": "didcodexreset",
+        "postUrl": null,
+        "detailUrl": "https://didcodexreset.com/zh/history/1788035400000.html",
+        "announcedAt": null,
+        "completedAt": "2026-08-29T20:30:00.000Z"
+      },
+      "schedules": []
+    }
+  ]
+}

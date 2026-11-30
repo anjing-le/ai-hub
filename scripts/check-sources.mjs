@@ -24,4 +24,15 @@ for (const category of data.categories) {
   assert.deepEqual(category.sourceIds, data.sources.filter(s => s.category === category.id).map(s => s.id), `${category.id}: 来源映射不一致`);
 }
 for (const path of data.evidenceFiles) await access(path);
+try {
+  const resetRaw = await readFile('public/data/reset.json', 'utf8');
+  const resetData = JSON.parse(resetRaw);
+  assert.equal(resetData.version, 1, 'reset.json: 版本须为 1');
+  assert.ok(!resetRaw.includes('"text"') && !resetRaw.includes('"translatedText"'), 'reset.json: 不得包含原文或译文引用字段');
+  for (const key of ['codex', 'agy']) {
+    assert.ok(resetData.products?.[key]?.sourceUrl?.startsWith('https://'), `reset.json: 缺少 ${key} 来源链接`);
+  }
+} catch (err) {
+  if (err?.code !== 'ENOENT') throw err;
+}
 console.log(`Source registry valid: ${ids.size} sources / ${data.categories.length} categories`);
