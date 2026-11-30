@@ -9,6 +9,10 @@
 - Pages 默认地址： https://ai-hub-70l.pages.dev
 - 生产分支：`main`；构建：`npm run build`；输出：`dist`；Node：22。
 
+## 当前设计与交接
+
+[设计与进度总览](docs/handoff.md) · [当前视觉规范](docs/design.md) · [重置监控草案（待确认）](docs/reset-monitoring.md) · [下一位 Agent 提示词](docs/agent-prompt.md)
+
 ## 开发
 
 无第三方运行依赖，无需 npm install。
