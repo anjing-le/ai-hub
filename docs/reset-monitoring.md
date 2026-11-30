@@ -1,16 +1,10 @@
 # 重置监控：内容设计草案
 
-更新：2026-11-30。状态：**已完成来源调查，以下是供下一轮讨论的建议，尚未得到用户逐项确认，也未实现 UI 或采集。** 不得把本文件当成新一轮上线授权。
+更新：2026-11-30。状态：**设计草案保留；来源积累已清空，尚未实现 UI 或采集，未得到用户逐项确认。** 不得把本文件当成新一轮上线授权。
 
-## 调查依据
+## 当前来源状态
 
-- [Did Codex Reset 首页](https://didcodexreset.com/zh.html)、[FAQ](https://didcodexreset.com/zh/faq.html)、[API](https://didcodexreset.com/zh/api.html)。
-- [Agy Reset 首页](https://agyreset.com/zh)、[API](https://agyreset.com/api)。浏览抓取工具本轮无法打开 Agy；Node fetch 成功读取首页、文档、status 和 records JSON。
-- 两站核心均为当前结论、最近记录、待执行排期、历史热力图和公告列表；来源为第三方公开信号汇总，不读取个人账户用量。
-- 本轮两个 status 响应的 nextScheduled 均为 null。这只是读取时快照，不作为以后页面默认值。
-- Codex 区分 global、banked 与 global_and_banked；banked 是可留待之后使用的重置机会，到账不代表当前用量自动刷新。
-- Agy 的 scope 除套餐、额度窗口外还有 modelScope/modelIds，不能把仅涉及 Gemini 的事件说成所有模型均已重置。
-- 部分完成记录实际 effectiveAt/completedAt 为空，只有 announcedAt；部分为运营人工确认，无原帖和正文。未知信息必须保留未知，不填造。
+2026-11-30 用户要求清空已有来源积累。当前来源与核验记录均为 0，下文仅保留可继续讨论的设计建议，不作为已收录来源或已验证接口事实。具体数据字段与语义须在重新收录后逐项复核。
 
 ## 简述建议
 

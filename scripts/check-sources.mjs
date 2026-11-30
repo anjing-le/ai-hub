@@ -21,7 +21,6 @@ for (const source of data.sources) {
   if (data.status === 'registered_not_monitoring') assert.equal(source.monitoringEnabled, false, `${source.id}: 登记阶段不可宣称监控已启用`);
 }
 for (const category of data.categories) {
-  assert.ok(category.sourceIds.length > 0, `${category.id}: 未登记来源`);
   assert.deepEqual(category.sourceIds, data.sources.filter(s => s.category === category.id).map(s => s.id), `${category.id}: 来源映射不一致`);
 }
 for (const path of data.evidenceFiles) await access(path);

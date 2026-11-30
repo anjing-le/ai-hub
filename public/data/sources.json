@@ -1,415 +1,44 @@
 {
   "version": 1,
-  "checkedOn": "2026-11-30",
   "status": "registered_not_monitoring",
   "categories": [
     {
       "id": "news/reset",
       "name": "重置监控",
-      "sourceIds": [
-        "didcodexreset",
-        "agyreset"
-      ]
+      "sourceIds": []
     },
     {
       "id": "news/updates",
       "name": "AI 资讯",
-      "sourceIds": [
-        "openai-news",
-        "anthropic-news",
-        "deepmind-blog",
-        "hf-blog",
-        "qwen-blog"
-      ]
+      "sourceIds": []
     },
     {
       "id": "news/rankings",
       "name": "LLM 排行榜",
-      "sourceIds": [
-        "arena",
-        "artificial-analysis",
-        "livebench",
-        "swebench"
-      ]
+      "sourceIds": []
     },
     {
       "id": "library/prompts",
       "name": "提示词",
-      "sourceIds": [
-        "openai-cookbook",
-        "claude-cookbooks",
-        "prompts-chat"
-      ]
+      "sourceIds": []
     },
     {
       "id": "library/skills",
       "name": "Skill",
-      "sourceIds": [
-        "anthropic-skills",
-        "openai-skills",
-        "agentskills",
-        "skills-sh"
-      ]
+      "sourceIds": []
     },
     {
       "id": "library/tools",
       "name": "工具",
-      "sourceIds": [
-        "mcp-registry",
-        "hf-spaces",
-        "futuretools"
-      ]
+      "sourceIds": []
     },
     {
       "id": "library/opensource",
       "name": "开源项目",
-      "sourceIds": [
-        "github-trending",
-        "awesome-llm-apps",
-        "hf-models"
-      ]
+      "sourceIds": []
     }
   ],
-  "sources": [
-    {
-      "id": "didcodexreset",
-      "name": "Did Codex Reset",
-      "category": "news/reset",
-      "url": "https://didcodexreset.com/zh.html",
-      "publisherType": "第三方信号汇总",
-      "provides": "Codex 重置公告、排期与完成信号",
-      "method": "api",
-      "updateUrl": "https://didcodexreset.com/openapi/v1/records/latest?lang=zh-CN",
-      "verification": "http_json_verified",
-      "limitations": "第三方信号不等于个人账户额度；保留适用范围与原公告。",
-      "monitoringEnabled": false,
-      "reusePolicy": "仅登记元数据和原站链接；全文、图片、榜单或代码再发布前逐项核实许可。"
-    },
-    {
-      "id": "agyreset",
-      "name": "Agy Reset",
-      "category": "news/reset",
-      "url": "https://agyreset.com/zh",
-      "publisherType": "第三方信号汇总",
-      "provides": "Antigravity 重置公告、排期与完成信号",
-      "method": "api",
-      "updateUrl": "https://agyreset.com/openapi/v1/records/latest?lang=zh-CN",
-      "verification": "http_json_verified",
-      "limitations": "第三方信号不等于个人账户额度；排期不能当作已重置。",
-      "monitoringEnabled": false,
-      "reusePolicy": "仅登记元数据和原站链接；全文、图片、榜单或代码再发布前逐项核实许可。"
-    },
-    {
-      "id": "openai-news",
-      "name": "OpenAI News",
-      "category": "news/updates",
-      "url": "https://openai.com/news/",
-      "publisherType": "厂商发布",
-      "provides": "OpenAI 产品、模型与研究公告",
-      "method": "rss",
-      "updateUrl": "https://openai.com/news/rss.xml",
-      "verification": "http_feed_verified",
-      "limitations": "厂商自己的公告；不作为独立测评结论。",
-      "monitoringEnabled": false,
-      "reusePolicy": "仅登记元数据和原站链接；全文、图片、榜单或代码再发布前逐项核实许可。"
-    },
-    {
-      "id": "anthropic-news",
-      "name": "Anthropic News",
-      "category": "news/updates",
-      "url": "https://www.anthropic.com/news",
-      "publisherType": "厂商发布",
-      "provides": "Claude 产品、研究与公司公告",
-      "method": "web",
-      "updateUrl": "https://www.anthropic.com/news",
-      "verification": "http_page_verified",
-      "limitations": "本轮只确认网页；未确认公开 RSS。",
-      "monitoringEnabled": false,
-      "reusePolicy": "仅登记元数据和原站链接；全文、图片、榜单或代码再发布前逐项核实许可。"
-    },
-    {
-      "id": "deepmind-blog",
-      "name": "Google DeepMind Blog",
-      "category": "news/updates",
-      "url": "https://deepmind.google/blog/",
-      "publisherType": "厂商发布",
-      "provides": "模型与研究发布",
-      "method": "rss",
-      "updateUrl": "https://deepmind.google/blog/rss.xml",
-      "verification": "http_feed_verified",
-      "limitations": "RSS 本轮可读取；网页直连曾失败。",
-      "monitoringEnabled": false,
-      "reusePolicy": "仅登记元数据和原站链接；全文、图片、榜单或代码再发布前逐项核实许可。"
-    },
-    {
-      "id": "hf-blog",
-      "name": "Hugging Face Blog",
-      "category": "news/updates",
-      "url": "https://huggingface.co/blog",
-      "publisherType": "平台与社区",
-      "provides": "模型、数据集和工程文章",
-      "method": "web",
-      "updateUrl": "https://huggingface.co/blog",
-      "verification": "web_read_verified",
-      "limitations": "包含社区作者；须保留作者身份。直连及 feed.xml 本轮失败，订阅入口待复核。",
-      "monitoringEnabled": false,
-      "reusePolicy": "仅登记元数据和原站链接；全文、图片、榜单或代码再发布前逐项核实许可。"
-    },
-    {
-      "id": "qwen-blog",
-      "name": "Qwen Blog",
-      "category": "news/updates",
-      "url": "https://qwen.ai/blog",
-      "publisherType": "厂商发布",
-      "provides": "Qwen 模型与产品发布候选",
-      "method": "web",
-      "updateUrl": "https://qwen.ai/blog",
-      "verification": "http_shell_only",
-      "limitations": "动态页面仅确认可访问，正文采集待验证；先作补充来源。",
-      "monitoringEnabled": false,
-      "reusePolicy": "仅登记元数据和原站链接；全文、图片、榜单或代码再发布前逐项核实许可。"
-    },
-    {
-      "id": "arena",
-      "name": "Arena",
-      "category": "news/rankings",
-      "url": "https://arena.ai/leaderboard",
-      "publisherType": "评测平台",
-      "provides": "按赛道查看模型或系统偏好排行",
-      "method": "web",
-      "updateUrl": "https://arena.ai/leaderboard",
-      "verification": "web_read_verified",
-      "limitations": "原 lmarena.ai 已跳转；保留赛道、方法和榜单时间，不合并成万能总榜。",
-      "monitoringEnabled": false,
-      "reusePolicy": "仅登记元数据和原站链接；全文、图片、榜单或代码再发布前逐项核实许可。"
-    },
-    {
-      "id": "artificial-analysis",
-      "name": "Artificial Analysis",
-      "category": "news/rankings",
-      "url": "https://artificialanalysis.ai/leaderboards/models",
-      "publisherType": "评测平台",
-      "provides": "模型能力、价格、速度和延迟比较",
-      "method": "web",
-      "updateUrl": "https://artificialanalysis.ai/leaderboards/models",
-      "verification": "http_page_verified",
-      "limitations": "API 权限与条件待核实；不同指标不能直接混成统一名次。",
-      "monitoringEnabled": false,
-      "reusePolicy": "仅登记元数据和原站链接；全文、图片、榜单或代码再发布前逐项核实许可。"
-    },
-    {
-      "id": "livebench",
-      "name": "LiveBench",
-      "category": "news/rankings",
-      "url": "https://livebench.ai/",
-      "publisherType": "基准维护方",
-      "provides": "模型基准结果与评测方法",
-      "method": "github",
-      "updateUrl": "https://github.com/LiveBench/LiveBench",
-      "verification": "github_metadata_verified",
-      "limitations": "网站为动态应用；仓库更新不代表榜单分数发生变化。",
-      "monitoringEnabled": false,
-      "reusePolicy": "仅登记元数据和原站链接；全文、图片、榜单或代码再发布前逐项核实许可。"
-    },
-    {
-      "id": "swebench",
-      "name": "SWE-bench",
-      "category": "news/rankings",
-      "url": "https://www.swebench.com/",
-      "publisherType": "基准维护方",
-      "provides": "代码任务评测与排行榜",
-      "method": "web",
-      "updateUrl": "https://www.swebench.com/",
-      "verification": "http_page_verified",
-      "limitations": "结果涉及 agent、模型及运行环境；区分 Verified 等子集。",
-      "monitoringEnabled": false,
-      "reusePolicy": "仅登记元数据和原站链接；全文、图片、榜单或代码再发布前逐项核实许可。"
-    },
-    {
-      "id": "openai-cookbook",
-      "name": "OpenAI Cookbook",
-      "category": "library/prompts",
-      "url": "https://github.com/openai/openai-cookbook",
-      "publisherType": "厂商示例库",
-      "provides": "提示词模式与应用实践示例",
-      "method": "github",
-      "updateUrl": "https://github.com/openai/openai-cookbook",
-      "verification": "github_metadata_verified",
-      "limitations": "仓库层面 MIT；具体依赖、数据及示例效果仍需逐项检查。",
-      "monitoringEnabled": false,
-      "reusePolicy": "仅登记元数据和原站链接；全文、图片、榜单或代码再发布前逐项核实许可。"
-    },
-    {
-      "id": "claude-cookbooks",
-      "name": "Claude Cookbooks",
-      "category": "library/prompts",
-      "url": "https://github.com/anthropics/claude-cookbooks",
-      "publisherType": "厂商示例库",
-      "provides": "Claude 提示与应用实践示例",
-      "method": "github",
-      "updateUrl": "https://github.com/anthropics/claude-cookbooks",
-      "verification": "github_metadata_verified",
-      "limitations": "仓库层面 MIT；示例不自动等于经过本站验证的推荐。",
-      "monitoringEnabled": false,
-      "reusePolicy": "仅登记元数据和原站链接；全文、图片、榜单或代码再发布前逐项核实许可。"
-    },
-    {
-      "id": "prompts-chat",
-      "name": "prompts.chat",
-      "category": "library/prompts",
-      "url": "https://github.com/f/prompts.chat",
-      "publisherType": "社区集合",
-      "provides": "提示词发现与分类素材",
-      "method": "github",
-      "updateUrl": "https://github.com/f/prompts.chat",
-      "verification": "github_metadata_verified",
-      "limitations": "原 awesome-chatgpt-prompts 已迁移；许可 API 未能给出明确标识，复制前逐项核对。",
-      "monitoringEnabled": false,
-      "reusePolicy": "仅登记元数据和原站链接；全文、图片、榜单或代码再发布前逐项核实许可。"
-    },
-    {
-      "id": "anthropic-skills",
-      "name": "Anthropic Skills",
-      "category": "library/skills",
-      "url": "https://github.com/anthropics/skills",
-      "publisherType": "厂商技能库",
-      "provides": "Skill 结构、示例与候选技能",
-      "method": "github",
-      "updateUrl": "https://github.com/anthropics/skills",
-      "verification": "github_metadata_verified",
-      "limitations": "仓库 API 未返回统一许可；逐个 Skill 核实许可与脚本，不自动执行。",
-      "monitoringEnabled": false,
-      "reusePolicy": "仅登记元数据和原站链接；全文、图片、榜单或代码再发布前逐项核实许可。"
-    },
-    {
-      "id": "openai-skills",
-      "name": "OpenAI Skills",
-      "category": "library/skills",
-      "url": "https://github.com/openai/skills",
-      "publisherType": "厂商技能库",
-      "provides": "Codex Skill 示例与候选技能",
-      "method": "github",
-      "updateUrl": "https://github.com/openai/skills",
-      "verification": "github_metadata_verified",
-      "limitations": "仓库 API 未返回统一许可；逐个 Skill 核实许可与脚本，不自动执行。",
-      "monitoringEnabled": false,
-      "reusePolicy": "仅登记元数据和原站链接；全文、图片、榜单或代码再发布前逐项核实许可。"
-    },
-    {
-      "id": "agentskills",
-      "name": "Agent Skills",
-      "category": "library/skills",
-      "url": "https://agentskills.io/home",
-      "publisherType": "规范",
-      "provides": "Skill 格式与生态规范",
-      "method": "web",
-      "updateUrl": "https://agentskills.io/home",
-      "verification": "http_page_verified",
-      "limitations": "规范用于理解与兼容，不是技能推荐榜或安全背书。",
-      "monitoringEnabled": false,
-      "reusePolicy": "仅登记元数据和原站链接；全文、图片、榜单或代码再发布前逐项核实许可。"
-    },
-    {
-      "id": "skills-sh",
-      "name": "skills.sh",
-      "category": "library/skills",
-      "url": "https://www.skills.sh/",
-      "publisherType": "社区目录",
-      "provides": "Skill 发现与热度线索",
-      "method": "web",
-      "updateUrl": "https://www.skills.sh/",
-      "verification": "http_page_verified",
-      "limitations": "安装热度不等于质量或安全；回到原仓库检查。",
-      "monitoringEnabled": false,
-      "reusePolicy": "仅登记元数据和原站链接；全文、图片、榜单或代码再发布前逐项核实许可。"
-    },
-    {
-      "id": "mcp-registry",
-      "name": "MCP Registry",
-      "category": "library/tools",
-      "url": "https://registry.modelcontextprotocol.io/",
-      "publisherType": "协议生态目录",
-      "provides": "MCP 服务元数据与原仓库入口",
-      "method": "api",
-      "updateUrl": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=1",
-      "verification": "http_json_verified",
-      "limitations": "已验证单页 JSON；分页、变更判断待接入。登记不等于安全或质量认证。",
-      "monitoringEnabled": false,
-      "reusePolicy": "仅登记元数据和原站链接；全文、图片、榜单或代码再发布前逐项核实许可。"
-    },
-    {
-      "id": "hf-spaces",
-      "name": "Hugging Face Spaces",
-      "category": "library/tools",
-      "url": "https://huggingface.co/spaces",
-      "publisherType": "平台目录",
-      "provides": "可体验的 AI 应用与演示",
-      "method": "web",
-      "updateUrl": "https://huggingface.co/spaces",
-      "verification": "web_read_verified",
-      "limitations": "本轮直连失败；应用可用性、收费和许可各不相同，不是全部开源。",
-      "monitoringEnabled": false,
-      "reusePolicy": "仅登记元数据和原站链接；全文、图片、榜单或代码再发布前逐项核实许可。"
-    },
-    {
-      "id": "futuretools",
-      "name": "Future Tools",
-      "category": "library/tools",
-      "url": "https://futuretools.io/",
-      "publisherType": "第三方目录",
-      "provides": "AI 工具发现与分类线索",
-      "method": "web",
-      "updateUrl": "https://futuretools.io/",
-      "verification": "http_page_verified",
-      "limitations": "目录条目仅作线索；回到产品官网确认功能、价格和状态。",
-      "monitoringEnabled": false,
-      "reusePolicy": "仅登记元数据和原站链接；全文、图片、榜单或代码再发布前逐项核实许可。"
-    },
-    {
-      "id": "github-trending",
-      "name": "GitHub Trending",
-      "category": "library/opensource",
-      "url": "https://github.com/trending",
-      "publisherType": "平台目录",
-      "provides": "热门仓库发现",
-      "method": "web",
-      "updateUrl": "https://github.com/trending",
-      "verification": "web_read_verified",
-      "limitations": "本轮直连超时；含非 AI 项目，需筛选。热度不等于质量或推荐。",
-      "monitoringEnabled": false,
-      "reusePolicy": "仅登记元数据和原站链接；全文、图片、榜单或代码再发布前逐项核实许可。"
-    },
-    {
-      "id": "awesome-llm-apps",
-      "name": "Awesome LLM Apps",
-      "category": "library/opensource",
-      "url": "https://github.com/Shubhamsaboo/awesome-llm-apps",
-      "publisherType": "社区集合",
-      "provides": "Agent、RAG 等应用示例与项目线索",
-      "method": "github",
-      "updateUrl": "https://github.com/Shubhamsaboo/awesome-llm-apps",
-      "verification": "github_metadata_verified",
-      "limitations": "仓库层面 Apache-2.0；子项目依赖、数据与可运行性另行核实。",
-      "monitoringEnabled": false,
-      "reusePolicy": "仅登记元数据和原站链接；全文、图片、榜单或代码再发布前逐项核实许可。"
-    },
-    {
-      "id": "hf-models",
-      "name": "Hugging Face Models",
-      "category": "library/opensource",
-      "url": "https://huggingface.co/models",
-      "publisherType": "平台目录",
-      "provides": "模型仓库与模型卡发现",
-      "method": "web",
-      "updateUrl": "https://huggingface.co/models",
-      "verification": "web_read_verified",
-      "limitations": "本轮直连失败；开放权重不等于开源，必须逐项核实许可证与使用限制。",
-      "monitoringEnabled": false,
-      "reusePolicy": "仅登记元数据和原站链接；全文、图片、榜单或代码再发布前逐项核实许可。"
-    }
-  ],
-  "evidenceFiles": [
-    "docs/sources/http-checks-2026-11-30.json",
-    "docs/sources/github-checks-2026-11-30.json"
-  ]
+  "sources": [],
+  "evidenceFiles": [],
+  "resetOn": "2026-11-30"
 }
