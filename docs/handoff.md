@@ -16,18 +16,21 @@
 - 双模块、7 栏目及横向扩展/收起框架，蜡笔视觉、手写字体、响应式、地址栏不变，详见 [当前规范](design.md)。
 - 底部同一行社交入口与窄广告预留位。所有账号、群号、二维码、链接及广告内容仍空白。
 - 独立正式域名、GitHub 自动部署链路、哈希静态资源、构建版本标记、免费 Cloudflare Web Analytics（见 [统计说明](analytics.md)）。
-- 数据源从 0 重新积累：当前收录用户指定的 2 个重置监控来源（其余 6 栏目为 0），见 [最新积累进度](data-sources.md)。
-- **「重置监控」第一版落地**：同源静态快照 [public/data/reset.json](../public/data/reset.json)（由 `npm run sync:reset` 拉取归并，严格零原文引用）+ 收起态差异化双产品摘要（含窄栏容器查询适配）+ 展开态双产品并排定论卡与归并事件时间线（详见 [重置监控说明](reset-monitoring.md)）。
+- 数据源从 0 重新积累：当前累计收录 **4 个来源**（重置监控 2 个、AI 资讯 1 个、LLM 排行榜 1 个，经验库 4 栏目为 0），见 [最新积累进度](data-sources.md)。
+- **「实时信息」三栏首屏全部落地（锁高一屏 + 淡色无框分区 + 左侧锁定零抖动、右侧渐进展开）**：
+  - **重置监控**：同源静态快照 [public/data/reset.json](../public/data/reset.json)（`npm run sync:reset`，零原文引用），左侧状态主角与最近记录，展开右侧显示近 53 周分布热力图。
+  - **AI 资讯**：同源静态快照 [public/data/updates.json](../public/data/updates.json)（`npm run sync:aihot`，不存摘要/评语正文，保留 `attribution` 与原文链接），收起态展示「热点风向」「模型发布」「产品与实战」三块主角信息与日报判词，展开右侧显示各块 Top 5 直达列表。
+  - **LLM 排行榜**：同源静态快照 [public/data/rankings.json](../public/data/rankings.json)（`npm run sync:aihot`），收起态展示「编程实测」「办公与交付」「高性价比主力」三大实战赛道榜首与单价，展开右侧显示各赛道 Top 5 对比条与价格。
 
 ## 尚未完成
 
-- 其余 6 个栏目（AI 资讯、LLM 排行榜、提示词、Skill、工具、开源项目）来源仍为 0，内容保持留空。
-- 重置监控尚未开启后台定时自动刷新（快照超过 6 小时会自动显式切换为 `数据已过期` 状态，不伪装实时运行）。
-- 全站多数栏目与底部推广/社交位仍为空，当前继续保持 `noindex` / `robots.txt` 不收录策略，待主要栏目充实后复核。
+- 「经验库」4 个栏目（提示词、Skill、工具、开源项目）来源仍为 0，内容保持留空。
+- 尚未启用后台定时自动采集（`monitoringEnabled: false`）。
+- 全站保持 `noindex` / `robots.txt` 不收录策略，底部推广与社交位仍为空；注意 `aihot.news` 来源在正式开启搜索收录、广告、赞助或导流前须取得对方书面授权（详见 [最新积累进度](data-sources.md)）。
 
 ## 代码与验证入口
 
-- `index.html`：页面壳与底部入口；`public/app.js`：栏目、重置监控渲染、内存状态与交互；`public/app.css`：样式。
-- `public/data/sources.json`：栏目来源登记；`public/data/reset.json`：重置监控无原文结构化快照。
-- `npm run sync:reset`：按需同步重置监控快照；`npm run build`：校验来源与快照并生成 `dist`；`npm run dev`：本地静态预览 `4173`。
-- 视觉或交互更改后验证桌面/手机、邻栏挤压、键盘、触屏、展开收起、Tab 保持与无横向溢出。
+- `index.html`：页面壳与底部入口；`public/app.js`：栏目、实时信息三栏渲染与横向渐进展开；`public/app.css`：样式。
+- `public/data/sources.json`：栏目来源登记；`public/data/reset.json`、`public/data/updates.json`、`public/data/rankings.json`：静态快照。
+- `npm run sync:reset`、`npm run sync:aihot`：按需同步快照；`npm run build`：校验来源与快照并预渲染首屏生成 `dist`；`npm run dev`：本地静态预览 `4173`。
+- 视觉或交互更改后验证桌面/手机、邻栏挤压、键盘、触屏、展开收起零抖动、Tab 保持与无横向溢出。

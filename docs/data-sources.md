@@ -1,14 +1,14 @@
 # 数据源积累与最新进度
 
-更新时间：2026-11-30。当前累计 **2 个来源**：用户明确指定的两个重置监控站点，已完成公开 API 核验并接入「重置监控」第一版同源静态快照（不引用任何原文或译文，尚未启用后台定时采集）。其他栏目仍保持清空。
+更新时间：2026-11-30。当前累计 **4 个来源**：涵盖「重置监控」（2 个）、「AI 资讯」（1 个）与「LLM 排行榜」（1 个），均已完成公开入口核验并接入同源最小化静态快照（保留 `attribution` / `canonical` 与原文入口，不搬运原文、摘要正文或整份榜单，尚未启用后台定时采集）。「经验库」下四个栏目仍保持清空。
 
 ## 栏目进度
 
 | 栏目 | 已收录 | 待核验 | 已接入 |
 | --- | ---: | ---: | ---: |
 | 重置监控 | 2 | 0 | 2 |
-| AI 资讯 | 0 | 0 | 0 |
-| LLM 排行榜 | 0 | 0 | 0 |
+| AI 资讯 | 1 | 0 | 1 |
+| LLM 排行榜 | 1 | 0 | 1 |
 | 提示词 | 0 | 0 | 0 |
 | Skill | 0 | 0 | 0 |
 | 工具 | 0 | 0 | 0 |
@@ -25,8 +25,8 @@
 ## 本次变更
 
 - 2026-11-30：清空此前 24 个来源与对应核验记录，保留 7 个栏目、校验机制和页面框架。
-- 2026-11-30：收录用户指定的 Did Codex Reset 与 Agy Reset。
-- 2026-11-30：核验两站 `/openapi/v1` 公开接口，完成「重置监控」第一版前端呈现与同源静态快照（`public/data/reset.json`），零原文引用，未启用定时采集。
+- 2026-11-30：收录用户指定的 Did Codex Reset 与 Agy Reset，完成「重置监控」同源静态快照（`public/data/reset.json`）。
+- 2026-11-30：按用户明确要求收录 AIHOT 资讯与热点（`aihot-updates`）及 AIHOT 大模型排行榜（`aihot-leaderboard`），生成 `public/data/updates.json` 与 `public/data/rankings.json` 最小化静态快照，完成「实时信息」三栏首屏呈现与横向展开交互；同时如实标注限流与后续开启搜索收录、广告、赞助或导流前的书面授权要求。
 
 ## 当前来源
 
@@ -34,5 +34,7 @@
 | --- | --- | --- | --- | --- |
 | 重置监控 | Did Codex Reset | https://didcodexreset.com/zh.html | `https://didcodexreset.com/openapi/v1/status?lang=zh-CN` | `http_json_verified` · 已接入静态快照（未开定时采集） |
 | 重置监控 | Agy Reset | https://agyreset.com/zh | `https://agyreset.com/openapi/v1/status?lang=zh-CN` | `http_json_verified` · 已接入静态快照（未开定时采集） |
+| AI 资讯 | AIHOT 资讯与热点 | https://aihot.news/ | `https://aihot.news/api/v1/items?mode=selected&window=7d&limit=20` | `http_json_verified` · 已接入静态快照（未开定时采集；商用/广告/公开收录前须书面授权） |
+| LLM 排行榜 | AIHOT 大模型排行榜 | https://aihot.news/leaderboard | `https://aihot.news/leaderboard.md` | `web_read_verified` · 已接入静态快照（未开定时采集；商用/广告/公开收录前须书面授权） |
 
-其他六个栏目暂无来源。
+「经验库」四个栏目（提示词、Skill、工具、开源项目）暂无来源。

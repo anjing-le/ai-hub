@@ -35,4 +35,22 @@ try {
 } catch (err) {
   if (err?.code !== 'ENOENT') throw err;
 }
+try {
+  const updatesRaw = await readFile('public/data/updates.json', 'utf8');
+  const updatesData = JSON.parse(updatesRaw);
+  assert.equal(updatesData.version, 1, 'updates.json: 版本无效');
+  assert.ok(!updatesRaw.includes('"summary"') && !updatesRaw.includes('"reason"'), 'updates.json: 不得包含摘要或评语正文');
+  assert.ok(updatesData.attribution?.url?.startsWith('https://'), 'updates.json: 缺少 attribution 链接');
+} catch (err) {
+  if (err?.code !== 'ENOENT') throw err;
+}
+try {
+  const rankingsRaw = await readFile('public/data/rankings.json', 'utf8');
+  const rankingsData = JSON.parse(rankingsRaw);
+  assert.equal(rankingsData.version, 1, 'rankings.json: 版本无效');
+  assert.ok(rankingsData.attribution?.url?.startsWith('https://'), 'rankings.json: 缺少 attribution 链接');
+  assert.equal(rankingsData.tracks?.length, 3, 'rankings.json: 须包含 3 个实战赛道');
+} catch (err) {
+  if (err?.code !== 'ENOENT') throw err;
+}
 console.log(`Source registry valid: ${ids.size} sources / ${data.categories.length} categories`);

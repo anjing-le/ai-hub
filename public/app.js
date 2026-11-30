@@ -10,16 +10,29 @@ const expandedColumns = new Map(Object.keys(modules).map(id => [id, null]));
 if (initialView.item) expandedColumns.set(currentModule, initialView.item[0]);
 if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
 
-const inlineScript = document.querySelector('#reset-snapshot');
-let initialSnapshot = null;
-if (inlineScript?.textContent) {
-  try { initialSnapshot = JSON.parse(inlineScript.textContent); } catch {}
+function readEmbeddedJson(id) {
+  const node = document.querySelector(`#${id}`);
+  if (!node?.textContent) return null;
+  try { return JSON.parse(node.textContent); } catch { return null; }
 }
 
+const embeddedBundle = readEmbeddedJson('hub-snapshots');
+const legacyReset = readEmbeddedJson('reset-snapshot');
+
 const resetState = {
-  status: initialSnapshot ? 'ready' : 'loading',
-  data: initialSnapshot,
+  status: (embeddedBundle?.reset || legacyReset) ? 'ready' : 'loading',
+  data: embeddedBundle?.reset || legacyReset || null,
   lockedDayByProduct: { codex: null, agy: null }
+};
+
+const updatesState = {
+  status: embeddedBundle?.updates ? 'ready' : 'loading',
+  data: embeddedBundle?.updates || null
+};
+
+const rankingsState = {
+  status: embeddedBundle?.rankings ? 'ready' : 'loading',
+  data: embeddedBundle?.rankings || null
 };
 
 const DISPLAY_TZ = 'Asia/Shanghai';
@@ -61,6 +74,14 @@ function el(tag, className, text) {
   return node;
 }
 
+function extLink(href, className, text) {
+  const a = el('a', className, text);
+  a.href = href || 'https://aihot.news/';
+  a.target = '_blank';
+  a.rel = 'noopener noreferrer';
+  return a;
+}
+
 function getZonedParts(input) {
   const ms = typeof input === 'number' ? input : Date.parse(input || '');
   if (!Number.isFinite(ms)) return null;
@@ -82,6 +103,11 @@ function formatSlashDateTime(iso) {
   return p ? `${p.year}/${p.month}/${p.day} ${p.hour}:${p.minute}` : '时间未知';
 }
 
+function formatMonthDayClock(iso) {
+  const p = getZonedParts(iso);
+  return p ? `${p.month}/${p.day} ${p.hour}:${p.minute}` : '时间未知';
+}
+
 function formatShortClock(iso, nowMs = Date.now()) {
   const p = getZonedParts(iso);
   if (!p) return '未知';
@@ -95,7 +121,7 @@ function formatRelativeDays(iso, nowMs, spaced = false) {
   const p = getZonedParts(iso);
   if (!p) return '';
   const diffMs = nowMs - p.ms;
-  if (diffMs < 0) return '';
+  if (diffMs < 0) return '今日';
   if (dateKeyInTz(p.ms) === dateKeyInTz(nowMs)) {
     const hrs = Math.floor(diffMs / 3600000);
     if (hrs < 1) return '刚刚';
@@ -105,16 +131,23 @@ function formatRelativeDays(iso, nowMs, spaced = false) {
   return spaced ? `${days} 天前` : `${days}天前`;
 }
 
+function formatBriefAgo(iso, nowMs) {
+  const p = getZonedParts(iso);
+  if (!p) return '';
+  const diffMs = nowMs - p.ms;
+  if (diffMs < 0) return '今日';
+  if (dateKeyInTz(p.ms) === dateKeyInTz(nowMs)) {
+    const hrs = Math.floor(diffMs / 3600000);
+    return hrs < 1 ? '刚刚' : `${hrs}小时前`;
+  }
+  const days = Math.max(1, Math.floor(diffMs / DAY_MS));
+  return `${days}天前`;
+}
+
 function formatResetType(resetType) {
   if (resetType === 'banked') return '重置卡';
   if (resetType === 'global_and_banked') return '全局 + 重置卡';
   return '全局重置';
-}
-
-function resetTypeTone(resetType) {
-  if (resetType === 'banked') return 'blue';
-  if (resetType === 'global_and_banked') return 'split';
-  return 'green';
 }
 
 function formatPlans(plans) {
@@ -419,7 +452,6 @@ function buildZoneExtra(key, prod, st, nowMs, isOpen) {
   const grid = el('div', 'heatmap-grid');
   const strip = el('div', 'zone-extra-foot');
 
-  // Complementary default fact in newly revealed space (e.g. last global reset when latest was banked, or last all-models reset on Agy).
   let compRecord = null;
   let compLabel = '';
   if (key === 'codex' && st.latest?.resetType === 'banked' && prod.latestGlobal) {
@@ -539,29 +571,330 @@ function renderResetUnified(container, isOpen) {
   container.append(wrap);
 }
 
-function mountResetSlots() {
-  const summarySlot = panel.querySelector('[data-summary-slot="news/reset"]');
-  if (summarySlot) {
-    const isOpen = expandedColumns.get('news') === 'reset';
-    renderResetUnified(summarySlot, isOpen);
+/* ================= AI 资讯 (news/updates) ================= */
+function buildUpdatesZone(trackKey, track, daily, toneClass, nowMs, isOpen) {
+  const zone = el('section', `reset-zone is-${toneClass}`);
+  zone.setAttribute('aria-label', track.name);
+
+  const items = track.items || [];
+  const lead = items[0];
+  const leadTime = lead ? (lead.latestAt || lead.publishedAt) : null;
+  const ageHrs = leadTime ? (nowMs - Date.parse(leadTime)) / 3600000 : Infinity;
+  const isFresh = ageHrs >= 0 && ageHrs <= 24;
+
+  const main = el('div', 'zone-main');
+  const head = el('div', 'reset-zone-head');
+  head.append(el('span', 'reset-product-name', track.name));
+  main.append(head);
+
+  const heroTone = trackKey === 'hot'
+    ? (daily?.hasMajorNews || isFresh ? 'active' : 'idle')
+    : (isFresh ? 'active' : 'idle');
+  const hero = el('div', `status-hero is-${heroTone}`);
+  const heroLine = el('div', 'status-hero-line');
+  heroLine.append(el('span', 'status-dot'));
+  if (lead) {
+    const link = extLink(lead.originalUrl || lead.canonicalUrl, 'status-hero-text status-hero-link is-news', lead.title);
+    heroLine.append(link);
+  } else {
+    heroLine.append(el('span', 'status-hero-text is-news', '暂无近期动态'));
   }
+  hero.append(heroLine);
+  main.append(hero);
+
+  const facts = el('div', 'zone-facts');
+  if (trackKey === 'hot') {
+    const dailyLine = el('div', 'zone-fact-line');
+    dailyLine.append(
+      el('span', 'zone-line-muted', '日报：'),
+      el('span', 'zone-line-body', daily?.headline || '暂无判词')
+    );
+    const sigLine = el('div', 'zone-fact-line');
+    if (lead) {
+      const brief = formatBriefAgo(leadTime, nowMs);
+      sigLine.append(
+        el('span', 'zone-line-muted', '焦点：'),
+        el('strong', 'zone-line-strong', `${lead.signalCount || 1} 条信号`),
+        el('span', 'zone-line-muted', `${brief ? ` · ${brief}` : ''} · ${formatMonthDayClock(leadTime)} (UTC+8)`)
+      );
+    }
+    facts.append(dailyLine, sigLine);
+  } else if (lead) {
+    const brief = formatBriefAgo(leadTime, nowMs) || '近期';
+    const timeLine = el('div', 'zone-fact-line');
+    timeLine.append(
+      el('span', 'zone-line-muted', '最新：'),
+      el('strong', 'zone-line-strong', brief),
+      el('span', 'zone-line-muted', ` · ${formatMonthDayClock(leadTime)} (UTC+8)`)
+    );
+    const srcLine = el('div', 'zone-fact-line');
+    const sourceLabel = lead.sourceName || '公开信源';
+    srcLine.append(
+      el('span', 'zone-line-muted', '来源：'),
+      el('span', 'zone-line-body', `${sourceLabel} · 近7日精选 ${items.length} 条`)
+    );
+    facts.append(timeLine, srcLine);
+  }
+  main.append(facts);
+
+  // Right-side revealed Top 5 list
+  const extra = el('div', 'zone-extra');
+  extra.inert = !isOpen;
+  extra.setAttribute('aria-hidden', String(!isOpen));
+
+  const extraHead = el('div', 'zone-extra-head');
+  extraHead.append(
+    el('span', 'zone-extra-title', track.extraTitle || track.name),
+    el('span', 'zone-extra-hint', '点击直达出处')
+  );
+
+  const list = el('div', 'extra-list');
+  items.slice(0, 5).forEach((item, idx) => {
+    const href = trackKey === 'hot' ? (item.storyUrl || item.originalUrl) : (item.originalUrl || item.canonicalUrl);
+    const row = extLink(href, 'extra-row');
+    const ts = item.latestAt || item.publishedAt;
+    const ago = formatBriefAgo(ts, nowMs);
+    const metaText = trackKey === 'hot'
+      ? `${item.signalCount || 1} 信号${ago ? ` · ${ago}` : ''}`
+      : [item.sourceName, ago].filter(Boolean).join(' · ');
+    row.append(
+      el('span', 'extra-rank', String(idx + 1).padStart(2, '0')),
+      el('span', 'extra-row-title', item.title),
+      el('span', 'extra-row-meta', metaText)
+    );
+    list.append(row);
+  });
+
+  extra.append(extraHead, list);
+  zone.append(main, extra);
+  return zone;
 }
 
-async function loadResetSnapshot() {
-  if (resetState.status === 'ready' && resetState.data) return;
-  try {
-    const res = await fetch('/data/reset.json', { headers: { Accept: 'application/json' } });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const json = await res.json();
-    if (!json?.products?.codex || !json?.products?.agy) {
-      throw new Error('Invalid reset snapshot');
-    }
-    resetState.data = json;
-    resetState.status = 'ready';
-  } catch {
-    resetState.status = 'error';
+function renderUpdatesUnified(container, isOpen) {
+  container.replaceChildren();
+  const wrap = el('div', 'reset-summary');
+
+  if (updatesState.status === 'loading') {
+    wrap.append(el('p', 'reset-empty-msg', '正在读取 AI 资讯…'));
+    container.append(wrap);
+    return;
   }
-  mountResetSlots();
+
+  if (updatesState.status === 'error' || !updatesState.data?.tracks) {
+    const zone = el('div', 'reset-zone is-peach');
+    zone.append(el('div', 'reset-empty-msg', '当前未能读取资讯快照。'));
+    wrap.append(zone);
+    container.append(wrap);
+    return;
+  }
+
+  const nowMs = Date.now();
+  const { tracks, daily } = updatesState.data;
+  const zonesWrap = el('div', 'reset-zones is-compact');
+  const order = [
+    ['hot', 'peach'],
+    ['models', 'mist'],
+    ['products', 'sage']
+  ];
+  for (const [key, tone] of order) {
+    if (tracks[key]) {
+      zonesWrap.append(buildUpdatesZone(key, tracks[key], daily, tone, nowMs, isOpen));
+    }
+  }
+  wrap.append(zonesWrap);
+  container.append(wrap);
+}
+
+/* ================= LLM 排行榜 (news/rankings) ================= */
+function buildRankingsZone(track, isOpen) {
+  const zone = el('section', `reset-zone is-${track.tone || 'lavender'}`);
+  zone.setAttribute('aria-label', `${track.name}排行榜`);
+
+  const items = track.items || [];
+  const top1 = items[0];
+  const top2 = items[1];
+  const top3 = items[2];
+
+  const main = el('div', 'zone-main');
+  const head = el('div', 'reset-zone-head');
+  head.append(el('span', 'reset-product-name', track.name));
+  main.append(head);
+
+  const hero = el('div', 'status-hero is-active is-model-hero');
+  const heroLine = el('div', 'status-hero-line');
+  heroLine.append(el('span', 'status-dot'));
+  if (top1) {
+    heroLine.append(extLink(top1.canonicalUrl || track.sourceUrl, 'status-hero-text status-hero-link is-model', top1.name));
+  } else {
+    heroLine.append(el('span', 'status-hero-text is-model', '暂无上榜模型'));
+  }
+  hero.append(heroLine);
+  main.append(hero);
+
+  const facts = el('div', 'zone-facts');
+  if (top1) {
+    if (track.metricKind === 'value') {
+      const line1 = el('div', 'zone-fact-line');
+      line1.append(
+        el('span', 'zone-line-muted', '折算：'),
+        el('strong', 'zone-line-strong', `¥${top1.blendCny}/百万`),
+        el('span', 'zone-line-muted', ` · 综合 ${top1.score} 分 · ${top1.apiPrice}`)
+      );
+      const runners = [top2?.name, top3?.name].filter(Boolean).join(' · ');
+      const line2 = el('div', 'zone-fact-line');
+      line2.append(
+        el('span', 'zone-line-muted', '同档：'),
+        el('span', 'zone-line-body', runners || top1.vendor)
+      );
+      facts.append(line1, line2);
+    } else {
+      const line1 = el('div', 'zone-fact-line');
+      line1.append(
+        el('span', 'zone-line-muted', '领先：'),
+        el('strong', 'zone-line-strong', `${top1.score} 分`),
+        el('span', 'zone-line-muted', top2 ? ` · 次席 ${top2.name}` : '')
+      );
+      const priceParts = [top1.apiPrice, top1.contextWindow ? `${top1.contextWindow}上下文` : ''].filter(Boolean);
+      const line2 = el('div', 'zone-fact-line');
+      line2.append(
+        el('span', 'zone-line-muted', '单价：'),
+        el('span', 'zone-line-body', priceParts.join(' · '))
+      );
+      facts.append(line1, line2);
+    }
+  }
+  main.append(facts);
+
+  // Right-side revealed Top 5 comparison bars
+  const extra = el('div', 'zone-extra');
+  extra.inert = !isOpen;
+  extra.setAttribute('aria-hidden', String(!isOpen));
+
+  const extraHead = el('div', 'zone-extra-head');
+  extraHead.append(
+    el('span', 'zone-extra-title', track.extraTitle || `${track.name} Top 5`),
+    el('span', 'zone-extra-hint', track.extraHint || '评分 · 输入/输出每百万 Token')
+  );
+
+  const list = el('div', 'extra-list');
+  const topList = items.slice(0, 5);
+  const scores = topList.map(m => m.score || 0);
+  const maxScore = Math.max(...scores, 80);
+  const minBase = Math.min(...scores, 65) - 6;
+
+  topList.forEach((m, idx) => {
+    const row = extLink(m.canonicalUrl || track.sourceUrl, 'extra-row');
+    const barTrack = el('span', 'extra-bar-track');
+    const barFill = el('span', 'extra-bar-fill');
+    let pct = 75;
+    if (track.metricKind === 'value' && m.blendCny) {
+      const maxBlend = Math.max(...topList.map(x => x.blendCny || 1), 12);
+      pct = Math.max(28, Math.min(100, Math.round((1 - (m.blendCny / (maxBlend * 1.35))) * 100)));
+    } else {
+      pct = Math.max(32, Math.min(100, Math.round(((m.score - minBase) / Math.max(1, maxScore - minBase)) * 100)));
+    }
+    barFill.style.width = `${pct}%`;
+    barTrack.append(barFill);
+
+    const metricLabel = track.metricKind === 'value' ? `¥${m.blendCny}` : `${m.score} 分`;
+    const subLabel = track.metricKind === 'value' ? `${m.score}分 · ${m.apiPrice}` : m.apiPrice;
+
+    const priceClass = track.metricKind === 'value' ? 'extra-price is-wide' : 'extra-price';
+    row.append(
+      el('span', 'extra-rank', String(idx + 1).padStart(2, '0')),
+      el('span', 'extra-model-name', m.name),
+      barTrack,
+      el('span', 'extra-score', metricLabel),
+      el('span', priceClass, subLabel)
+    );
+    list.append(row);
+  });
+
+  extra.append(extraHead, list);
+  zone.append(main, extra);
+  return zone;
+}
+
+function renderRankingsUnified(container, isOpen) {
+  container.replaceChildren();
+  const wrap = el('div', 'reset-summary');
+
+  if (rankingsState.status === 'loading') {
+    wrap.append(el('p', 'reset-empty-msg', '正在读取模型排行榜…'));
+    container.append(wrap);
+    return;
+  }
+
+  if (rankingsState.status === 'error' || !Array.isArray(rankingsState.data?.tracks)) {
+    const zone = el('div', 'reset-zone is-lavender');
+    zone.append(el('div', 'reset-empty-msg', '当前未能读取排行榜快照。'));
+    wrap.append(zone);
+    container.append(wrap);
+    return;
+  }
+
+  const zonesWrap = el('div', 'reset-zones is-compact');
+  for (const track of rankingsState.data.tracks) {
+    zonesWrap.append(buildRankingsZone(track, isOpen));
+  }
+  wrap.append(zonesWrap);
+  container.append(wrap);
+}
+
+function mountNewsSlots() {
+  const activeNewsCol = expandedColumns.get('news');
+  const resetSlot = panel.querySelector('[data-summary-slot="news/reset"]');
+  if (resetSlot) renderResetUnified(resetSlot, activeNewsCol === 'reset');
+
+  const updatesSlot = panel.querySelector('[data-summary-slot="news/updates"]');
+  if (updatesSlot) renderUpdatesUnified(updatesSlot, activeNewsCol === 'updates');
+
+  const rankingsSlot = panel.querySelector('[data-summary-slot="news/rankings"]');
+  if (rankingsSlot) renderRankingsUnified(rankingsSlot, activeNewsCol === 'rankings');
+}
+
+async function loadAllSnapshots() {
+  const tasks = [];
+  if (!(resetState.status === 'ready' && resetState.data)) {
+    tasks.push(
+      fetch('/data/reset.json', { headers: { Accept: 'application/json' } })
+        .then(r => { if (!r.ok) throw new Error(); return r.json(); })
+        .then(json => {
+          if (!json?.products?.codex || !json?.products?.agy) throw new Error();
+          resetState.data = json;
+          resetState.status = 'ready';
+        })
+        .catch(() => { resetState.status = 'error'; })
+    );
+  }
+  if (!(updatesState.status === 'ready' && updatesState.data)) {
+    tasks.push(
+      fetch('/data/updates.json', { headers: { Accept: 'application/json' } })
+        .then(r => { if (!r.ok) throw new Error(); return r.json(); })
+        .then(json => {
+          if (!json?.tracks) throw new Error();
+          updatesState.data = json;
+          updatesState.status = 'ready';
+        })
+        .catch(() => { updatesState.status = 'error'; })
+    );
+  }
+  if (!(rankingsState.status === 'ready' && rankingsState.data)) {
+    tasks.push(
+      fetch('/data/rankings.json', { headers: { Accept: 'application/json' } })
+        .then(r => { if (!r.ok) throw new Error(); return r.json(); })
+        .then(json => {
+          if (!Array.isArray(json?.tracks)) throw new Error();
+          rankingsState.data = json;
+          rankingsState.status = 'ready';
+        })
+        .catch(() => { rankingsState.status = 'error'; })
+    );
+  }
+  if (tasks.length) {
+    await Promise.all(tasks);
+    mountNewsSlots();
+  }
 }
 
 function readInitialView() {
@@ -596,13 +929,13 @@ function render(animateSwitch = false) {
       const open = colId === active;
       column.classList.toggle('expanded', open);
       column.querySelector('.column-toggle').setAttribute('aria-expanded', String(open));
-      if (module === 'news' && colId === 'reset') {
+      if (module === 'news') {
         column.querySelector('.column-summary').hidden = false;
         column.querySelector('.column-detail').hidden = true;
         column.querySelectorAll('.zone-extra').forEach(extraNode => {
           extraNode.inert = !open;
           extraNode.setAttribute('aria-hidden', String(!open));
-          if (open) {
+          if (open && colId === 'reset') {
             const scroller = extraNode.querySelector('.heatmap-scroll');
             if (scroller && scroller.scrollWidth > scroller.clientWidth) {
               requestAnimationFrame(() => { scroller.scrollLeft = scroller.scrollWidth; });
@@ -626,7 +959,7 @@ function render(animateSwitch = false) {
     toggle.id = `column-${currentModule}-${id}`;
     const summaryId = `summary-${currentModule}-${id}`;
     const detailId = `detail-${currentModule}-${id}`;
-    toggle.setAttribute('aria-controls', currentModule === 'news' && id === 'reset' ? summaryId : detailId);
+    toggle.setAttribute('aria-controls', currentModule === 'news' ? summaryId : detailId);
     const title = document.createElement('span');
     title.className = 'card-title';
     title.textContent = name;
@@ -658,7 +991,7 @@ function render(animateSwitch = false) {
     columns.append(column);
   });
   panel.replaceChildren(columns);
-  mountResetSlots();
+  mountNewsSlots();
   updateExpansion();
   if (animateSwitch) {
     panel.classList.remove('enter');
@@ -680,7 +1013,7 @@ tabs.forEach((tab, index) => {
   });
 });
 render(false);
-loadResetSnapshot();
+loadAllSnapshots();
 
 // Hover is optional: keyboard focus and touch/click expose the same information.
 const contactItems = [...document.querySelectorAll('.contact-item')];

@@ -13,12 +13,16 @@
     {
       "id": "news/updates",
       "name": "AI 资讯",
-      "sourceIds": []
+      "sourceIds": [
+        "aihot-updates"
+      ]
     },
     {
       "id": "news/rankings",
       "name": "LLM 排行榜",
-      "sourceIds": []
+      "sourceIds": [
+        "aihot-leaderboard"
+      ]
     },
     {
       "id": "library/prompts",
@@ -68,6 +72,34 @@
       "verification": "http_json_verified",
       "limitations": "第三方公开信号不等于个人账户额度；保留模型适用范围，尚未启用定时自动采集。",
       "reusePolicy": "仅保存结构化元数据、自写客观短述与原帖/原站链接，不引用任何原文或译文正文。",
+      "monitoringEnabled": false
+    },
+    {
+      "id": "aihot-updates",
+      "name": "AIHOT 资讯与热点",
+      "category": "news/updates",
+      "url": "https://aihot.news/",
+      "publisherType": "第三方 AI 资讯精选与热点聚合",
+      "provides": "48 小时热点事件、AI 日报判词及近 7 日模型/工具精选标题与出处链接",
+      "method": "api",
+      "updateUrl": "https://aihot.news/api/v1/items?mode=selected&window=7d&limit=20",
+      "verification": "http_json_verified",
+      "limitations": "接口须开启 gzip/br 压缩，同一 IP 限 150 次/小时；已接入最小化静态快照，尚未启用定时自动采集。",
+      "reusePolicy": "保留 attribution、canonical 与原文链接，仅提取标题、时间与信号计数，不搬运摘要正文；开启搜索收录、广告、赞助或导流前须联系 agent@virxact.com 取得书面授权。",
+      "monitoringEnabled": false
+    },
+    {
+      "id": "aihot-leaderboard",
+      "name": "AIHOT 大模型排行榜",
+      "category": "news/rankings",
+      "url": "https://aihot.news/leaderboard",
+      "publisherType": "第三方多评测聚合模型榜",
+      "provides": "编程实测、专业办公与高性价比模型前五名评分、上下文长度及官方 API 价格",
+      "method": "web",
+      "updateUrl": "https://aihot.news/leaderboard.md",
+      "verification": "web_read_verified",
+      "limitations": "评分系 41 项第三方评测折算值而非正确率，共享 150 次/小时限流；已接入分场景前五静态快照，尚未启用定时自动采集。",
+      "reusePolicy": "保留 attribution 与模型详情 canonical 链接，仅展示分场景前五核心指标，不镜像 92 模型全表；开启搜索收录、广告、赞助或导流前须联系 agent@virxact.com 取得书面授权。",
       "monitoringEnabled": false
     }
   ],
