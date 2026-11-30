@@ -26,7 +26,7 @@ npm run dev
 
 每次构建写入 `/build-info.json`，包含 commit 和 builtAt；用它核对线上版本。HTML 每次重新验证，版本信息 no-store。回滚可在 Pages 选择历史成功部署；永久修复在 GitHub revert 后推送，不覆盖提交历史。部署失败时先看构建日志，避免盲目重复发布。
 
-当前占位页通过 robots.txt 与 noindex 禁止收录；正式内容上线时同步调整。未安装广告、分析、Cookie、外部字体或第三方脚本。后续群聊、推荐和广告由用户提供材料后接入。
+当前占位页通过 robots.txt 与 noindex 禁止收录；正式内容上线时同步调整。未安装广告或外部字体。已接入免费的 Cloudflare Web Analytics，统计加载器只在正式域名执行。后续群聊、推荐和广告由用户提供材料后接入。
 
 ## 数据更新
 
@@ -37,3 +37,5 @@ npm run dev
 交互代码在 `public/app.js`，样式在 `public/app.css`。`data-summary-slot` 与 `data-content-slot` 为后续内容接入点；`data-slot` 标识广告和联系位置。路由示例：`#news/reset`、`#library/prompts`。不支持 JS 时目前没有交互内容。
 
 构建时为 CSS、JS 生成内容哈希文件名，更新后自动换 URL，避免旧资源缓存影响新版本交互。
+
+访问统计配置、查看路径及对外口径见 `docs/analytics.md`。统计使用独立 AI Hub 站点，不将 Tab 切换当作新的整页浏览。

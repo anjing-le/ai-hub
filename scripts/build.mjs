@@ -5,7 +5,7 @@ await rm('dist', { recursive: true, force: true });
 await mkdir('dist', { recursive: true });
 await cp('public', 'dist', { recursive: true });
 let html = await readFile('index.html', 'utf8');
-for (const file of ['app.css', 'app.js']) {
+for (const file of ['app.css', 'app.js', 'analytics.js']) {
   const content = await readFile(`public/${file}`);
   const hash = createHash('sha256').update(content).digest('hex').slice(0, 12);
   const [name, extension] = file.split('.');
