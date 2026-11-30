@@ -1,0 +1,33 @@
+# AI Hub
+
+安静的 AI 门户。当前为纯前端空白首页，栏目及内容由用户逐步规划。重置监控是第一个候选模块，当前未接入。
+
+- GitHub： https://github.com/anjing-le/ai-hub
+- 本地目录：`/Users/lvxianghe/project/anjing/ai-hub.anjing.cc`
+- 正式域名： https://ai-hub.anjing.cc
+- Cloudflare Pages 项目：`ai-hub`
+- Pages 默认地址： https://ai-hub-70l.pages.dev
+- 生产分支：`main`；构建：`npm run build`；输出：`dist`；Node：22。
+
+## 开发
+
+无第三方运行依赖，无需 npm install。
+
+```sh
+npm run build
+npm run dev
+```
+
+访问 http://localhost:4173 。页面源文件为 `index.html`，静态资源放在 `public/`。
+
+## 更新与发布
+
+推送 `main` 后 Cloudflare Pages 从 GitHub 自动构建发布；GitHub Actions 同时执行独立构建检查并保留 7 天构建产物。Actions 检查并非部署门禁，首次部署和自动触发验收结果另见 `docs/deployment.md`。
+
+每次构建写入 `/build-info.json`，包含 commit 和 builtAt；用它核对线上版本。HTML 每次重新验证，版本信息 no-store。回滚可在 Pages 选择历史成功部署；永久修复在 GitHub revert 后推送，不覆盖提交历史。部署失败时先看构建日志，避免盲目重复发布。
+
+当前占位页通过 robots.txt 与 noindex 禁止收录；正式内容上线时同步调整。未安装广告、分析、Cookie、外部字体或第三方脚本。后续群聊、推荐和广告由用户提供材料后接入。
+
+## 数据更新
+
+代码发布和监控数据刷新是两件事。当前已准备代码发布链路，数据采集、定时任务和监控 UI 均未启用。候选来源、限制和后续验收点见 `docs/reference-sources.md`。
