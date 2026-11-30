@@ -57,3 +57,10 @@ button{font:inherit;color:inherit}button:focus-visible,a:focus-visible,[tabindex
 @media(max-width:800px){.module-panel,.cards{min-height:0}.detail{min-height:420px}.hub{width:calc(100% - 40px);margin-inline:auto}.contact-rail{left:20px}}
 @media(max-width:480px){.hub{width:calc(100% - 32px);margin-inline:auto}.contact-rail{left:16px;gap:8px;bottom:max(16px,env(safe-area-inset-bottom))}.contact-card{width:min(224px,calc(100vw - 32px))}}
 @media(prefers-reduced-motion:reduce){.contact-trigger{transition:none}.contact-card:not([hidden]){animation:none}}
+
+/* Advertising follows all module content; the module uses the complete row. */
+.layout{display:block}
+.ad-placement{width:100%;margin-top:32px}
+.ad-placement .ad-reserve{padding:14px 18px;border-radius:14px 17px 13px 16px}
+.ad-placement .reserved-space{min-height:28px}
+@media(max-width:480px){.ad-placement{margin-top:24px}}
