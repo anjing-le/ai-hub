@@ -192,41 +192,34 @@ function buildPrerenderedUpdatesHtml(updatesData, buildMs) {
   return `<div class="reset-summary"><div class="reset-zones is-compact">${zonesHtml}</div></div>`;
 }
 
+const CROWN_SVG = `<svg class="champion-crown" viewBox="0 0 24 20" fill="none" aria-hidden="true"><path d="M2.6 15.6L1.8 5.6L7.6 10.3L12.1 2.8L16.5 10.2L22.2 5.4L21.1 15.6C15.2 16.4 8.8 16.4 2.6 15.6Z" fill="#F2D479" stroke="#302D29" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.2 18.1C9.5 18.7 14.6 18.6 19.8 18.0" stroke="#302D29" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+
 function buildPrerenderedRankingsHtml(rankingsData) {
   if (!Array.isArray(rankingsData?.tracks)) return '';
   const zonesHtml = rankingsData.tracks.map(track => {
     const items = track.items || [];
     const top1 = items[0];
-    const top2 = items[1];
-    const top3 = items[2];
+    const runnersUp = items.slice(1, 3);
+    const champMetric = top1 ? (track.metricKind === 'value' ? `¥${top1.blendCny}/M` : `${top1.score} 分`) : '';
     const heroInner = top1
-      ? `<a class="status-hero-text status-hero-link is-model" href="${escapeHtml(top1.canonicalUrl || track.sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(top1.name)}</a>`
+      ? `<a class="status-hero-text status-hero-link is-model" href="${escapeHtml(top1.canonicalUrl || track.sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(top1.name)}</a><span class="champion-metric">${escapeHtml(champMetric)}</span>`
       : `<span class="status-hero-text is-model">暂无上榜模型</span>`;
 
-    let factsHtml = '';
-    if (top1) {
-      if (track.metricKind === 'value') {
-        const runners = [top2?.name, top3?.name].filter(Boolean).join(' · ') || top1.vendor;
-        factsHtml =
-          `<div class="zone-facts">` +
-          `<div class="zone-fact-line"><span class="zone-line-muted">折算：</span><strong class="zone-line-strong">${escapeHtml(`¥${top1.blendCny}/百万`)}</strong><span class="zone-line-muted">${escapeHtml(` · 综合 ${top1.score} 分 · ${top1.apiPrice}`)}</span></div>` +
-          `<div class="zone-fact-line"><span class="zone-line-muted">同档：</span><span class="zone-line-body">${escapeHtml(runners)}</span></div>` +
-          `</div>`;
-      } else {
-        const priceStr = [top1.apiPrice, top1.contextWindow ? `${top1.contextWindow}上下文` : ''].filter(Boolean).join(' · ');
-        factsHtml =
-          `<div class="zone-facts">` +
-          `<div class="zone-fact-line"><span class="zone-line-muted">领先：</span><strong class="zone-line-strong">${escapeHtml(`${top1.score} 分`)}</strong><span class="zone-line-muted">${top2 ? escapeHtml(` · 次席 ${top2.name}`) : ''}</span></div>` +
-          `<div class="zone-fact-line"><span class="zone-line-muted">单价：</span><span class="zone-line-body">${escapeHtml(priceStr)}</span></div>` +
-          `</div>`;
-      }
-    }
+    const runnersHtml = runnersUp.map(runner => {
+      const metaHtml = track.metricKind === 'value'
+        ? `${escapeHtml(`¥${runner.blendCny}/M`)}<span class="podium-price">${escapeHtml(` · ${runner.score}分`)}</span>`
+        : `${escapeHtml(`${runner.score} 分`)}${runner.apiPrice ? `<span class="podium-price">${escapeHtml(` · ${runner.apiPrice}`)}</span>` : ''}`;
+      return `<a class="podium-runner" href="${escapeHtml(runner.canonicalUrl || track.sourceUrl)}" target="_blank" rel="noopener noreferrer">` +
+        `<span class="podium-rank">${escapeHtml(String(runner.rank).padStart(2, '0'))}</span>` +
+        `<span class="podium-name">${escapeHtml(runner.name)}</span>` +
+        `<span class="podium-meta">${metaHtml}</span></a>`;
+    }).join('');
 
     return `<section class="reset-zone is-${escapeHtml(track.tone || 'lavender')}" aria-label="${escapeHtml(track.name)}排行榜">` +
       `<div class="zone-main">` +
       `<div class="reset-zone-head"><span class="reset-product-name">${escapeHtml(track.name)}</span></div>` +
-      `<div class="status-hero is-active is-model-hero"><div class="status-hero-line"><span class="status-dot"></span>${heroInner}</div></div>` +
-      `${factsHtml}</div></section>`;
+      `<div class="status-hero is-model-hero"><div class="status-hero-line">${CROWN_SVG}${heroInner}</div></div>` +
+      `<div class="zone-facts">${runnersHtml}</div></div></section>`;
   }).join('');
 
   return `<div class="reset-summary"><div class="reset-zones is-compact">${zonesHtml}</div></div>`;

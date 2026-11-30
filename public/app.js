@@ -67,6 +67,29 @@ const MODEL_NAMES = {
   gpt: 'GPT'
 };
 
+function createCrownIcon() {
+  const svgNs = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(svgNs, 'svg');
+  svg.setAttribute('class', 'champion-crown');
+  svg.setAttribute('viewBox', '0 0 24 20');
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('aria-hidden', 'true');
+  const body = document.createElementNS(svgNs, 'path');
+  body.setAttribute('d', 'M2.6 15.6L1.8 5.6L7.6 10.3L12.1 2.8L16.5 10.2L22.2 5.4L21.1 15.6C15.2 16.4 8.8 16.4 2.6 15.6Z');
+  body.setAttribute('fill', '#F2D479');
+  body.setAttribute('stroke', '#302D29');
+  body.setAttribute('stroke-width', '1.9');
+  body.setAttribute('stroke-linecap', 'round');
+  body.setAttribute('stroke-linejoin', 'round');
+  const base = document.createElementNS(svgNs, 'path');
+  base.setAttribute('d', 'M4.2 18.1C9.5 18.7 14.6 18.6 19.8 18.0');
+  base.setAttribute('stroke', '#302D29');
+  base.setAttribute('stroke-width', '1.8');
+  base.setAttribute('stroke-linecap', 'round');
+  svg.append(body, base);
+  return svg;
+}
+
 function el(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -649,7 +672,9 @@ function buildUpdatesZone(trackKey, track, daily, toneClass, nowMs, isOpen) {
   );
 
   const list = el('div', 'extra-list');
-  items.slice(0, 5).forEach((item, idx) => {
+  const extraItems = items.length > 1 ? items.slice(1, 6) : items;
+  extraItems.forEach((item, idx) => {
+    const rankNum = items.length > 1 ? idx + 2 : idx + 1;
     const href = trackKey === 'hot' ? (item.storyUrl || item.originalUrl) : (item.originalUrl || item.canonicalUrl);
     const row = extLink(href, 'extra-row');
     const ts = item.latestAt || item.publishedAt;
@@ -658,7 +683,7 @@ function buildUpdatesZone(trackKey, track, daily, toneClass, nowMs, isOpen) {
       ? `${item.signalCount || 1} 信号${ago ? ` · ${ago}` : ''}`
       : [item.sourceName, ago].filter(Boolean).join(' · ');
     row.append(
-      el('span', 'extra-rank', String(idx + 1).padStart(2, '0')),
+      el('span', 'extra-rank', String(rankNum).padStart(2, '0')),
       el('span', 'extra-row-title', item.title),
       el('span', 'extra-row-meta', metaText)
     );
@@ -712,19 +737,23 @@ function buildRankingsZone(track, isOpen) {
 
   const items = track.items || [];
   const top1 = items[0];
-  const top2 = items[1];
-  const top3 = items[2];
+  const runnersUp = items.slice(1, 3);
+  const moreItems = items.slice(3, 8);
 
   const main = el('div', 'zone-main');
   const head = el('div', 'reset-zone-head');
   head.append(el('span', 'reset-product-name', track.name));
   main.append(head);
 
-  const hero = el('div', 'status-hero is-active is-model-hero');
+  const hero = el('div', 'status-hero is-model-hero');
   const heroLine = el('div', 'status-hero-line');
-  heroLine.append(el('span', 'status-dot'));
+  heroLine.append(createCrownIcon());
   if (top1) {
-    heroLine.append(extLink(top1.canonicalUrl || track.sourceUrl, 'status-hero-text status-hero-link is-model', top1.name));
+    const champMetric = track.metricKind === 'value' ? `¥${top1.blendCny}/M` : `${top1.score} 分`;
+    heroLine.append(
+      extLink(top1.canonicalUrl || track.sourceUrl, 'status-hero-text status-hero-link is-model', top1.name),
+      el('span', 'champion-metric', champMetric)
+    );
   } else {
     heroLine.append(el('span', 'status-hero-text is-model', '暂无上榜模型'));
   }
@@ -732,76 +761,62 @@ function buildRankingsZone(track, isOpen) {
   main.append(hero);
 
   const facts = el('div', 'zone-facts');
-  if (top1) {
+  for (const runner of runnersUp) {
+    const row = extLink(runner.canonicalUrl || track.sourceUrl, 'podium-runner');
+    const meta = el('span', 'podium-meta');
     if (track.metricKind === 'value') {
-      const line1 = el('div', 'zone-fact-line');
-      line1.append(
-        el('span', 'zone-line-muted', '折算：'),
-        el('strong', 'zone-line-strong', `¥${top1.blendCny}/百万`),
-        el('span', 'zone-line-muted', ` · 综合 ${top1.score} 分 · ${top1.apiPrice}`)
-      );
-      const runners = [top2?.name, top3?.name].filter(Boolean).join(' · ');
-      const line2 = el('div', 'zone-fact-line');
-      line2.append(
-        el('span', 'zone-line-muted', '同档：'),
-        el('span', 'zone-line-body', runners || top1.vendor)
-      );
-      facts.append(line1, line2);
+      meta.append(document.createTextNode(`¥${runner.blendCny}/M`));
+      meta.append(el('span', 'podium-price', ` · ${runner.score}分`));
     } else {
-      const line1 = el('div', 'zone-fact-line');
-      line1.append(
-        el('span', 'zone-line-muted', '领先：'),
-        el('strong', 'zone-line-strong', `${top1.score} 分`),
-        el('span', 'zone-line-muted', top2 ? ` · 次席 ${top2.name}` : '')
-      );
-      const priceParts = [top1.apiPrice, top1.contextWindow ? `${top1.contextWindow}上下文` : ''].filter(Boolean);
-      const line2 = el('div', 'zone-fact-line');
-      line2.append(
-        el('span', 'zone-line-muted', '单价：'),
-        el('span', 'zone-line-body', priceParts.join(' · '))
-      );
-      facts.append(line1, line2);
+      meta.append(document.createTextNode(`${runner.score} 分`));
+      if (runner.apiPrice) meta.append(el('span', 'podium-price', ` · ${runner.apiPrice}`));
     }
+    row.append(
+      el('span', 'podium-rank', String(runner.rank).padStart(2, '0')),
+      el('span', 'podium-name', runner.name),
+      meta
+    );
+    facts.append(row);
   }
   main.append(facts);
 
-  // Right-side revealed Top 5 comparison bars
+  // Right-side revealed #4..#8 models ("展开更多")
   const extra = el('div', 'zone-extra');
   extra.inert = !isOpen;
   extra.setAttribute('aria-hidden', String(!isOpen));
 
   const extraHead = el('div', 'zone-extra-head');
   extraHead.append(
-    el('span', 'zone-extra-title', track.extraTitle || `${track.name} Top 5`),
+    el('span', 'zone-extra-title', track.extraTitle || '第 4 – 8 名 · 更多上榜模型'),
     el('span', 'zone-extra-hint', track.extraHint || '评分 · 输入/输出每百万 Token')
   );
 
   const list = el('div', 'extra-list');
-  const topList = items.slice(0, 5);
-  const scores = topList.map(m => m.score || 0);
-  const maxScore = Math.max(...scores, 80);
-  const minBase = Math.min(...scores, 65) - 6;
+  const allScores = items.map(m => m.score || 0);
+  const maxScore = Math.max(...allScores, 80);
+  const minBase = Math.min(...allScores, 65) - 6;
+  const maxBlend = Math.max(...items.map(x => x.blendCny || 1), 15);
 
-  topList.forEach((m, idx) => {
+  moreItems.forEach((m, idx) => {
+    const rankNum = m.rank || (idx + 4);
     const row = extLink(m.canonicalUrl || track.sourceUrl, 'extra-row');
     const barTrack = el('span', 'extra-bar-track');
     const barFill = el('span', 'extra-bar-fill');
-    let pct = 75;
+    let pct = 70;
     if (track.metricKind === 'value' && m.blendCny) {
-      const maxBlend = Math.max(...topList.map(x => x.blendCny || 1), 12);
-      pct = Math.max(28, Math.min(100, Math.round((1 - (m.blendCny / (maxBlend * 1.35))) * 100)));
+      pct = Math.max(24, Math.min(100, Math.round((1 - (m.blendCny / (maxBlend * 1.25))) * 100)));
     } else {
-      pct = Math.max(32, Math.min(100, Math.round(((m.score - minBase) / Math.max(1, maxScore - minBase)) * 100)));
+      pct = Math.max(28, Math.min(100, Math.round(((m.score - minBase) / Math.max(1, maxScore - minBase)) * 100)));
     }
     barFill.style.width = `${pct}%`;
     barTrack.append(barFill);
 
     const metricLabel = track.metricKind === 'value' ? `¥${m.blendCny}` : `${m.score} 分`;
     const subLabel = track.metricKind === 'value' ? `${m.score}分 · ${m.apiPrice}` : m.apiPrice;
-
     const priceClass = track.metricKind === 'value' ? 'extra-price is-wide' : 'extra-price';
+
     row.append(
-      el('span', 'extra-rank', String(idx + 1).padStart(2, '0')),
+      el('span', 'extra-rank', String(rankNum).padStart(2, '0')),
       el('span', 'extra-model-name', m.name),
       barTrack,
       el('span', 'extra-score', metricLabel),

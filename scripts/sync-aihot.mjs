@@ -167,9 +167,9 @@ const [
 ] = await Promise.all([
   fetchAihot('https://aihot.news/api/v1/hot-topics', true),
   fetchAihot('https://aihot.news/api/v1/dailies/latest', true),
-  fetchAihot('https://aihot.news/api/v1/items?mode=selected&window=7d&category=ai-models&limit=10', true),
-  fetchAihot('https://aihot.news/api/v1/items?mode=selected&window=7d&category=ai-products&limit=10', true),
-  fetchAihot('https://aihot.news/api/v1/items?mode=selected&window=7d&category=tip&limit=6', true),
+  fetchAihot('https://aihot.news/api/v1/items?mode=selected&category=ai-models&limit=12', true),
+  fetchAihot('https://aihot.news/api/v1/items?mode=selected&window=7d&category=ai-products&limit=12', true),
+  fetchAihot('https://aihot.news/api/v1/items?mode=selected&window=7d&category=tip&limit=10', true),
   fetchAihot('https://aihot.news/leaderboard/category/coding.md', false),
   fetchAihot('https://aihot.news/leaderboard/category/professional.md', false),
   fetchAihot('https://aihot.news/leaderboard/prices.md', false)
@@ -177,8 +177,8 @@ const [
 
 const syncedAt = new Date().toISOString();
 
-// 1. Build compact updates.json (zero prose summary/reason fields).
-const hotItems = (hotRes.body.items || []).slice(0, 5).map(sanitizeHotItem);
+// 1. Build compact updates.json (lead #1 on left + #2..#6 on right, zero prose summary/reason fields).
+const hotItems = (hotRes.body.items || []).slice(0, 6).map(sanitizeHotItem);
 
 const modelItemsAll = (modelsRes.body.items || [])
   .map(sanitizeNewsItem)
@@ -197,7 +197,7 @@ const dedupeTop = (list, limit) => {
   return out;
 };
 
-const modelItems = dedupeTop(modelItemsAll, 5);
+const modelItems = dedupeTop(modelItemsAll, 6);
 
 const devTipKeywords = /Claude|Codex|Antigravity|Gemini|Cursor|MCP|Agent|Prompt|API|GitHub|SVG|Recraft/i;
 const filteredTips = (tipsRes.body.items || []).filter(
@@ -206,7 +206,7 @@ const filteredTips = (tipsRes.body.items || []).filter(
 const mergedBuilderItems = [...(productsRes.body.items || []), ...filteredTips]
   .map(sanitizeNewsItem)
   .sort((a, b) => (Date.parse(b.publishedAt || 0) || 0) - (Date.parse(a.publishedAt || 0) || 0));
-const productItems = dedupeTop(mergedBuilderItems, 5);
+const productItems = dedupeTop(mergedBuilderItems, 6);
 
 const dailyReport = dailyRes.body?.report || {};
 const updatesPayload = {
@@ -227,33 +227,33 @@ const updatesPayload = {
     hot: {
       id: 'hot',
       name: '热点风向',
-      extraTitle: '48 小时热点 Top 5',
+      extraTitle: '更多 48 小时热点',
       totalCount: Number(hotRes.body.count || hotItems.length),
       items: hotItems
     },
     models: {
       id: 'models',
       name: '模型发布',
-      extraTitle: '近 7 日新模型精选',
+      extraTitle: '更多近期新模型',
       totalCount: (modelsRes.body.items || []).length,
       items: modelItems
     },
     products: {
       id: 'products',
       name: '产品与实战',
-      extraTitle: '近 7 日工具与技巧',
-      totalCount: (productsRes.body.items || []).length + (tipsRes.body.items || []).length,
+      extraTitle: '更多工具与实战',
+      totalCount: (productsRes.body.items || []).length + filteredTips.length,
       items: productItems
     }
   }
 };
 
-// 2. Build compact rankings.json (Top 5 per practical scenario track, zero 92-row full mirror).
+// 2. Build compact rankings.json (Top 8 per track: #1 Crown + #2..#3 on left, #4..#8 expanded on right).
 const codingParsed = parseCategoryLeaderboard(codingRes.body);
 const profParsed = parseCategoryLeaderboard(profRes.body);
 const pricesParsed = parsePricesTable(pricesRes.body);
 
-function enrichTopModels(rows, limit = 5) {
+function enrichTopModels(rows, limit = 8) {
   return rows.slice(0, limit).map(r => {
     const priceInfo = pricesParsed.byName.get(r.name);
     return {
@@ -274,7 +274,7 @@ function enrichTopModels(rows, limit = 5) {
 const valueRows = pricesParsed.rows
   .filter(r => (r.overallScore ?? 0) >= 68 && r.blendCny !== null && r.blendCny > 0)
   .sort((a, b) => a.blendCny - b.blendCny || (b.overallScore - a.overallScore))
-  .slice(0, 5)
+  .slice(0, 8)
   .map((r, idx) => ({
     rank: idx + 1,
     name: r.name,
@@ -301,10 +301,10 @@ const rankingsPayload = {
       tone: 'lavender',
       metricKind: 'score',
       evalSummary: codingParsed.evalSummary || '11 项评测',
-      extraTitle: '编程实测 Top 5',
+      extraTitle: '第 4 – 8 名 · 更多上榜模型',
       extraHint: '实测分 · 输入/输出单价',
       sourceUrl: 'https://aihot.news/leaderboard/category/coding',
-      items: enrichTopModels(codingParsed.rows, 5)
+      items: enrichTopModels(codingParsed.rows, 8)
     },
     {
       id: 'professional',
@@ -312,10 +312,10 @@ const rankingsPayload = {
       tone: 'yolk',
       metricKind: 'score',
       evalSummary: profParsed.evalSummary || '11 项评测',
-      extraTitle: '专业办公 Top 5',
+      extraTitle: '第 4 – 8 名 · 更多上榜模型',
       extraHint: '实测分 · 输入/输出单价',
       sourceUrl: 'https://aihot.news/leaderboard/category/professional',
-      items: enrichTopModels(profParsed.rows, 5)
+      items: enrichTopModels(profParsed.rows, 8)
     },
     {
       id: 'value',
@@ -323,7 +323,7 @@ const rankingsPayload = {
       tone: 'sage',
       metricKind: 'value',
       evalSummary: '综合 ≥68 分 · 按一般用量成本升序',
-      extraTitle: '高分低成本 Top 5',
+      extraTitle: '第 4 – 8 名 · 更多高分低价',
       extraHint: '折算成本 · 综合分 · 单价',
       sourceUrl: 'https://aihot.news/leaderboard/prices',
       items: valueRows
@@ -336,10 +336,10 @@ const rankingsJson = JSON.stringify(rankingsPayload) + '\n';
 
 assert.ok(!updatesJson.includes('"summary"'), 'updates.json must not include prose summary');
 assert.ok(!updatesJson.includes('"reason"'), 'updates.json must not include editorial reason');
-assert.equal(updatesPayload.tracks.hot.items.length, 5, 'Expected 5 hot items');
+assert.ok(updatesPayload.tracks.hot.items.length >= 6, 'Expected >=6 hot items');
 assert.equal(rankingsPayload.tracks.length, 3, 'Expected 3 ranking tracks');
 for (const t of rankingsPayload.tracks) {
-  assert.ok(t.items.length >= 3, `Track ${t.id} should have at least 3 models`);
+  assert.ok(t.items.length >= 8, `Track ${t.id} should have at least 8 models`);
 }
 
 await writeFile('public/data/updates.json', updatesJson, 'utf8');
