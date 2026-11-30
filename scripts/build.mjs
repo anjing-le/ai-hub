@@ -65,7 +65,7 @@ function formatShortClock(iso, nowMs) {
     : `${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute}`;
 }
 
-function formatRelativeDays(iso, nowMs) {
+function formatRelativeDays(iso, nowMs, spaced = false) {
   const p = getZonedParts(iso);
   if (!p) return '';
   const diffMs = nowMs - p.ms;
@@ -73,9 +73,11 @@ function formatRelativeDays(iso, nowMs) {
   const nowP = getZonedParts(nowMs);
   if (nowP && `${p.year}-${p.month}-${p.day}` === `${nowP.year}-${nowP.month}-${nowP.day}`) {
     const hrs = Math.floor(diffMs / 3600000);
-    return hrs < 1 ? '刚刚' : `今日 · ${hrs}小时前`;
+    if (hrs < 1) return '刚刚';
+    return spaced ? `${hrs} 小时前` : `今日 · ${hrs}小时前`;
   }
-  return `${Math.max(1, Math.floor(diffMs / DAY_MS))}天前`;
+  const days = Math.max(1, Math.floor(diffMs / DAY_MS));
+  return spaced ? `${days} 天前` : `${days}天前`;
 }
 
 function formatResetType(rt) {
@@ -124,25 +126,27 @@ function buildPrerenderedNewsHtml(resetData, buildMs) {
       const pending = prod.nextScheduled;
       const pillTone = pending ? 'active' : 'idle';
       const pillLabel = pending ? '有排期预警' : '暂无排期预警';
-      const upcomingRowHtml = pending
-        ? `<div class="reset-row is-upcoming-active"><span class="reset-row-label">预计下次</span><div class="reset-row-val">已发布排期预告</div></div>`
-        : '';
 
-      let latestRowsHtml = `<div class="reset-row"><span class="reset-row-label">最近完成</span><div class="reset-row-val">暂无公开记录</div></div>`;
+      let heroHtml = `<div class="reset-hero"><div class="reset-hero-sub">暂无公开记录</div></div>`;
+      let metaHtml = '';
       if (latest) {
-        const rel = formatRelativeDays(latest.time, buildMs);
-        const parenText = rel ? `（${rel} · UTC+8）` : '（UTC+8）';
+        const relHero = formatRelativeDays(latest.time, buildMs, true) || '已记录';
         const modelLabel = key === 'agy' ? formatModelScope(latest.modelScope, latest.modelIds) : '';
         const planLabel = formatPlans(latest.plans);
         const scopeStr = [modelLabel, planLabel].filter(Boolean).join(' · ') || '未指明';
-        latestRowsHtml =
-          `<div class="reset-row"><span class="reset-row-label">最近完成</span><div class="reset-row-val"><div class="latest-time-line"><span class="latest-time">${escapeHtml(formatSlashDateTime(latest.time))}</span><span class="rel-time">${escapeHtml(parenText)}</span><span class="type-tag is-${resetTypeTone(latest.resetType)}">${escapeHtml(formatResetType(latest.resetType))}</span></div></div></div>` +
-          `<div class="reset-row"><span class="reset-row-label">重置范围</span><div class="reset-row-val scope-val">${escapeHtml(scopeStr)}</div></div>`;
+        heroHtml =
+          `<div class="reset-hero">` +
+          `<div class="reset-eyebrow"><span class="reset-eyebrow-label">最近完成</span><span class="type-tag is-${resetTypeTone(latest.resetType)}">${escapeHtml(formatResetType(latest.resetType))}</span></div>` +
+          `<div class="reset-hero-primary">${escapeHtml(relHero)}</div>` +
+          `<div class="reset-hero-sub">${escapeHtml(formatSlashDateTime(latest.time))}（UTC+8）</div>` +
+          `</div>`;
+        metaHtml =
+          `<div class="reset-zone-meta"><div class="reset-meta-item"><span class="reset-meta-label">重置范围</span><span class="reset-meta-val">${escapeHtml(scopeStr)}</span></div></div>`;
       }
 
       return `<section class="reset-zone is-${key}" aria-label="${escapeHtml(prod.name)} 最新监控状态">` +
         `<div class="reset-zone-head"><span class="reset-product-name">${escapeHtml(prod.name)}</span><span class="alert-pill is-${pillTone}"><span class="alert-dot"></span>${escapeHtml(pillLabel)}</span></div>` +
-        `<div class="reset-zone-rows">${upcomingRowHtml}${latestRowsHtml}</div></section>`;
+        `${heroHtml}${metaHtml}</section>`;
     }).join('');
 
     resetSummaryInner = `<div class="reset-summary"><div class="reset-zones">${zonesHtml}</div></div>`;

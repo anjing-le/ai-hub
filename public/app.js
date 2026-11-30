@@ -99,17 +99,18 @@ function formatShortClock(iso, nowMs = Date.now()) {
     : `${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute}`;
 }
 
-function formatRelativeDays(iso, nowMs) {
+function formatRelativeDays(iso, nowMs, spaced = false) {
   const p = getZonedParts(iso);
   if (!p) return '';
   const diffMs = nowMs - p.ms;
   if (diffMs < 0) return '';
   if (dateKeyInTz(p.ms) === dateKeyInTz(nowMs)) {
     const hrs = Math.floor(diffMs / 3600000);
-    return hrs < 1 ? '刚刚' : `今日 · ${hrs}小时前`;
+    if (hrs < 1) return '刚刚';
+    return spaced ? `${hrs} 小时前` : `今日 · ${hrs}小时前`;
   }
   const days = Math.max(1, Math.floor(diffMs / DAY_MS));
-  return `${days}天前`;
+  return spaced ? `${days} 天前` : `${days}天前`;
 }
 
 function formatResetType(resetType) {
@@ -254,58 +255,77 @@ function renderResetSummary(container) {
     head.append(el('span', 'reset-product-name', prod.name), createAlertBadge(st));
     zone.append(head);
 
-    const rows = el('div', 'reset-zone-rows');
+    const hero = el('div', 'reset-hero');
+    const footMeta = el('div', 'reset-zone-meta');
 
-    // Only show upcoming row when there is an actual pending or elapsed schedule (avoid repeating "暂无排期预警").
-    if (st.activePending || st.activeElapsed) {
-      const nextRow = el('div', st.activePending ? 'reset-row is-upcoming-active' : 'reset-row is-upcoming-idle');
-      nextRow.append(el('span', 'reset-row-label', '预计下次'));
-      const nextVal = el('div', 'reset-row-val');
-      if (st.activePending) {
-        nextVal.append(
-          el('span', 'upcoming-eta', formatUpcomingEta(st.activePending, nowMs)),
-          el('span', `type-tag is-${resetTypeTone(st.activePending.resetType)}`, formatResetType(st.activePending.resetType))
+    if (st.activePending) {
+      const eyebrow = el('div', 'reset-eyebrow is-upcoming');
+      eyebrow.append(
+        el('span', '', '预计下次'),
+        el('span', `type-tag is-${resetTypeTone(st.activePending.resetType)}`, formatResetType(st.activePending.resetType))
+      );
+      const winEnd = st.activePending.scheduleWindow?.endAt;
+      const remainHrs = winEnd ? Math.max(1, Math.ceil((Date.parse(winEnd) - nowMs) / 3600000)) : null;
+      const heroMainText = st.activePending.schedulePrecision === 'datetime' && remainHrs
+        ? `约 ${remainHrs} 小时内`
+        : '排期进行中';
+      hero.append(
+        eyebrow,
+        el('div', 'reset-hero-primary is-upcoming', heroMainText),
+        el('div', 'reset-hero-sub', formatUpcomingEta(st.activePending, nowMs))
+      );
+      if (st.latest) {
+        const lastMetaRow = el('div', 'reset-meta-item');
+        lastMetaRow.append(
+          el('span', 'reset-meta-label', '上次完成'),
+          el('span', 'reset-meta-val', `${formatSlashDateTime(st.latest.time)}（${formatRelativeDays(st.latest.time, nowMs)}）`)
         );
-      } else {
-        nextVal.textContent = '原排期窗口已过，等待公开确认';
+        footMeta.append(lastMetaRow);
       }
-      nextRow.append(nextVal);
-      rows.append(nextRow);
-    }
-
-    // Latest completed reset + relative days + type tag
-    const lastRow = el('div', 'reset-row');
-    lastRow.append(el('span', 'reset-row-label', '最近完成'));
-    const lastVal = el('div', 'reset-row-val');
-    if (st.latest) {
-      const timeLine = el('div', 'latest-time-line');
-      timeLine.append(el('span', 'latest-time', formatSlashDateTime(st.latest.time)));
-      const rel = formatRelativeDays(st.latest.time, nowMs);
-      timeLine.append(el('span', 'rel-time', rel ? `（${rel} · UTC+8）` : '（UTC+8）'));
-      timeLine.append(
+      const modelLabel = key === 'agy' ? formatModelScope(st.activePending.modelScope, st.activePending.modelIds) : '';
+      const planLabel = formatPlans(st.activePending.plans);
+      const scopeParts = [modelLabel, planLabel].filter(Boolean);
+      const scopeRow = el('div', 'reset-meta-item');
+      scopeRow.append(
+        el('span', 'reset-meta-label', '重置范围'),
+        el('span', 'reset-meta-val', scopeParts.length ? scopeParts.join(' · ') : '未指明')
+      );
+      footMeta.append(scopeRow);
+    } else if (st.latest) {
+      const eyebrow = el('div', 'reset-eyebrow');
+      eyebrow.append(
+        el('span', 'reset-eyebrow-label', '最近完成'),
         el('span', `type-tag is-${resetTypeTone(st.latest.resetType)}`, formatResetType(st.latest.resetType))
       );
-      lastVal.append(timeLine);
-      lastRow.append(lastVal);
-      rows.append(lastRow);
-
-      // Explicit "重置范围" row covering model scope (if Agy) + subscription plans
+      const relHero = formatRelativeDays(st.latest.time, nowMs, true) || '已记录';
+      hero.append(
+        eyebrow,
+        el('div', 'reset-hero-primary', relHero),
+        el('div', 'reset-hero-sub', `${formatSlashDateTime(st.latest.time)}（UTC+8）`)
+      );
+      if (st.activeElapsed) {
+        const elapsedItem = el('div', 'reset-meta-item is-warn');
+        elapsedItem.append(
+          el('span', 'reset-meta-label', '排期状态'),
+          el('span', 'reset-meta-val', '原排期已过点，待公开确认')
+        );
+        footMeta.append(elapsedItem);
+      }
       const modelLabel = key === 'agy' ? formatModelScope(st.latest.modelScope, st.latest.modelIds) : '';
       const planLabel = formatPlans(st.latest.plans);
       const scopeParts = [modelLabel, planLabel].filter(Boolean);
-      const scopeRow = el('div', 'reset-row');
-      scopeRow.append(
-        el('span', 'reset-row-label', '重置范围'),
-        el('div', 'reset-row-val scope-val', scopeParts.length ? scopeParts.join(' · ') : '未指明')
+      const scopeItem = el('div', 'reset-meta-item');
+      scopeItem.append(
+        el('span', 'reset-meta-label', '重置范围'),
+        el('span', 'reset-meta-val', scopeParts.length ? scopeParts.join(' · ') : '未指明')
       );
-      rows.append(scopeRow);
+      footMeta.append(scopeItem);
     } else {
-      lastVal.textContent = '暂无公开记录';
-      lastRow.append(lastVal);
-      rows.append(lastRow);
+      hero.append(el('div', 'reset-hero-sub', '暂无公开记录'));
     }
 
-    zone.append(rows);
+    zone.append(hero);
+    if (footMeta.childNodes.length) zone.append(footMeta);
     zonesWrap.append(zone);
   }
 
