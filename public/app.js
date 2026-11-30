@@ -4,11 +4,10 @@ const modules = {
 };
 const panel = document.querySelector('#module-panel');
 const tabs = [...document.querySelectorAll('[role="tab"]')];
-const scrollPositions = new Map();
 const initialView = readInitialView();
 let currentModule = initialView.module;
-let currentItem = initialView.item;
-// Migrate old shared links once, then keep all navigation in page memory.
+const expandedColumns = new Map(Object.keys(modules).map(id => [id, new Set()]));
+if (initialView.item) expandedColumns.get(currentModule).add(initialView.item[0]);
 if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
 
 function readInitialView() {
@@ -17,15 +16,12 @@ function readInitialView() {
   const match = !rest.length && modules[selected].items.find(([id]) => id === item);
   return { module: selected, item: match || null };
 }
-function navigate(module, item = null, focus = null) {
-  if (!currentItem) scrollPositions.set(currentModule, window.scrollY);
+function navigate(module) {
   currentModule = Object.hasOwn(modules, module) ? module : 'news';
-  currentItem = modules[currentModule].items.find(([id]) => id === item) || null;
-  render(focus);
-  if (!item && !focus) window.scrollTo(0, 0);
+  render();
+  window.scrollTo(0, 0);
 }
-function render(focus = null) {
-  const module = modules[currentModule];
+function render() {
   document.querySelector('.hub').dataset.module = currentModule;
   tabs.forEach(tab => {
     const selected = tab.dataset.module === currentModule;
@@ -33,59 +29,58 @@ function render(focus = null) {
     tab.tabIndex = selected ? 0 : -1;
   });
   panel.setAttribute('aria-labelledby', `tab-${currentModule}`);
-  panel.replaceChildren();
-  const heading = document.createElement('div');
-  heading.className = 'section-heading';
-  const title = document.createElement('h1');
-  title.textContent = currentItem ? currentItem[1] : '';
-  title.tabIndex = -1;
-  heading.append(title);
-  if (currentItem) {
-    const back = document.createElement('button');
-    back.className = 'back';
-    back.textContent = '返回';
-    back.addEventListener('click', () => navigate(currentModule, null, currentItem[0]));
-    heading.append(back);
-    panel.append(heading);
-    const detail = document.createElement('section');
-    detail.className = 'detail';
-    detail.setAttribute('aria-label', `${currentItem[1]}详情`);
-    detail.dataset.contentSlot = `${currentModule}/${currentItem[0]}`;
-    const body = document.createElement('div');
-    body.className = 'detail-body';
-    detail.append(body);
-    panel.append(detail);
-  } else {
-    const cards = document.createElement('div');
-    cards.className = `cards ${currentModule}`;
-    module.items.forEach(([id, name, accent]) => {
-      const card = document.createElement('button');
-      card.className = 'overview-card';
-      card.dataset.item = id;
-      card.style.setProperty('--accent', accent);
-      card.setAttribute('aria-label', `查看${name}详情`);
-      const cardTitle = document.createElement('span');
-      cardTitle.className = 'card-title';
-      cardTitle.textContent = name;
-      const blank = document.createElement('span');
-      blank.className = 'card-blank';
-      blank.dataset.summarySlot = `${currentModule}/${id}`;
-      blank.setAttribute('aria-hidden', 'true');
-      card.append(cardTitle, blank);
-      card.addEventListener('click', () => navigate(currentModule, id, 'detail'));
-      cards.append(card);
-    });
-    panel.append(cards);
-  }
+  const columns = document.createElement('div');
+  columns.className = `cards ${currentModule}`;
+  modules[currentModule].items.forEach(([id, name, accent]) => {
+    const column = document.createElement('section');
+    column.className = 'module-column';
+    column.style.setProperty('--accent', accent);
+    const heading = document.createElement('h2');
+    const toggle = document.createElement('button');
+    toggle.className = 'column-toggle';
+    toggle.id = `column-${currentModule}-${id}`;
+    toggle.setAttribute('aria-controls', `detail-${currentModule}-${id}`);
+    const title = document.createElement('span');
+    title.className = 'card-title';
+    title.textContent = name;
+    const line = document.createElement('span');
+    line.className = 'column-rule';
+    line.setAttribute('aria-hidden', 'true');
+    const mark = document.createElement('span');
+    mark.className = 'toggle-mark';
+    mark.setAttribute('aria-hidden', 'true');
+    toggle.append(title, line, mark);
+    heading.append(toggle);
+    const preview = document.createElement('div');
+    preview.className = 'overview-card';
+    preview.setAttribute('role', 'region');
+    preview.setAttribute('aria-label', `${name}简况`);
+    const summary = document.createElement('div');
+    summary.className = 'column-summary';
+    summary.dataset.summarySlot = `${currentModule}/${id}`;
+    const detail = document.createElement('div');
+    detail.className = 'column-detail';
+    detail.id = `detail-${currentModule}-${id}`;
+    detail.setAttribute('role', 'region');
+    detail.setAttribute('aria-label', `${name}详情`);
+    detail.dataset.contentSlot = `${currentModule}/${id}`;
+    const module = currentModule;
+    function setExpanded(open) {
+      toggle.setAttribute('aria-expanded', String(open));
+      detail.hidden = !open;
+      column.classList.toggle('expanded', open);
+      if (open) expandedColumns.get(module).add(id);
+      else expandedColumns.get(module).delete(id);
+    }
+    setExpanded(expandedColumns.get(module).has(id));
+    toggle.addEventListener('click', () => setExpanded(detail.hidden));
+    preview.append(summary, detail);
+    column.append(heading, preview);
+    columns.append(column);
+  });
+  panel.replaceChildren(columns);
   panel.classList.remove('enter');
   requestAnimationFrame(() => panel.classList.add('enter'));
-  if (focus === 'detail') {
-    window.scrollTo(0, 0);
-    title.focus({ preventScroll: true });
-  } else if (focus) {
-    window.scrollTo(0, scrollPositions.get(currentModule) || 0);
-    [...panel.querySelectorAll('[data-item]')].find(el => el.dataset.item === focus)?.focus({ preventScroll: true });
-  }
 }
 tabs.forEach((tab, index) => {
   tab.addEventListener('click', () => navigate(tab.dataset.module));

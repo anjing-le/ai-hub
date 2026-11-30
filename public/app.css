@@ -64,3 +64,20 @@ button{font:inherit;color:inherit}button:focus-visible,a:focus-visible,[tabindex
 .ad-placement .ad-reserve{padding:14px 18px;border-radius:14px 17px 13px 16px}
 .ad-placement .reserved-space{min-height:28px}
 @media(max-width:480px){.ad-placement{margin-top:24px}}
+
+/* Column headings toggle details in place while retaining each summary. */
+.cards{grid-auto-rows:auto;align-items:start;min-height:0}
+.cards.news{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cards.library{grid-template-columns:repeat(2,minmax(0,1fr))}
+.module-column{min-width:0}.module-column h2{font-size:17px;font-weight:600;margin:0 0 16px}
+.column-toggle{display:flex;align-items:center;gap:16px;width:100%;min-height:44px;padding:4px 2px;border:0;border-radius:8px;background:transparent;text-align:left}
+.column-toggle .card-title{align-self:auto;flex:none}.column-rule{flex:1;min-width:12px;height:2px;background:var(--ink);opacity:.3;border-radius:50% 35% 45% 50%;transform:rotate(-.5deg);transition:opacity .2s}
+.column-toggle:hover .column-rule,.column-toggle[aria-expanded="true"] .column-rule{opacity:.65}
+.toggle-mark{position:relative;flex:none;width:12px;height:12px;margin-inline:2px;color:var(--muted)}.toggle-mark::before,.toggle-mark::after{content:"";position:absolute;top:5px;left:0;width:12px;height:2px;background:currentColor;border-radius:2px}.toggle-mark::after{transform:rotate(90deg);transition:opacity .2s}.column-toggle[aria-expanded="true"] .toggle-mark::after{opacity:0}
+.module-column .overview-card{display:block;min-height:0;cursor:default;padding:22px}.module-column .overview-card:hover{transform:none;box-shadow:3px 4px 0 var(--ink)}
+.column-summary{min-height:clamp(240px,calc(100svh - 360px),600px)}
+.column-detail{min-height:280px;margin-top:24px;padding-top:24px;border-top:1px dashed #c8c0b2;animation:column-expand .22s ease-out}
+@keyframes column-expand{from{opacity:0;translate:0 -4px}to{opacity:1;translate:0 0}}
+@media(max-width:800px){.cards.news{grid-template-columns:minmax(0,1fr)}.column-summary{min-height:180px}.column-detail{min-height:220px}.module-column h2{margin-bottom:12px}}
+@media(max-width:480px){.cards.library{grid-template-columns:minmax(0,1fr)}.column-summary{min-height:148px}.module-column .overview-card{padding:20px}}
+@media(prefers-reduced-motion:reduce){.column-rule,.toggle-mark::after{transition:none}.column-detail{animation:none}}
