@@ -378,6 +378,7 @@ button.hm-cell.is-selected{box-shadow:0 0 0 2px var(--ink)}
 .ranking-head{display:grid;grid-template-columns:minmax(0,1fr) 52px 86px;gap:10px;align-items:center}
 .ranking-head .zone-col-hint{font-size:13px;font-weight:600;line-height:1.4;color:#514d46}
 .rank-score-heading,.rank-price-heading{text-align:center}
+.ranking-extra-head{justify-content:flex-end}
 .podium-score,.price-pair,.extra-score{font-family:var(--font-ui);font-variant-numeric:tabular-nums;line-height:1.4}
 .podium-row .podium-score{font-size:clamp(12px,1.48vh,13.2px);font-weight:600;text-align:center}
 .podium-row .price-pair{font-size:clamp(12px,1.48vh,13.2px);font-weight:600}

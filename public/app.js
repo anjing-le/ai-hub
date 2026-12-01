@@ -828,11 +828,8 @@ function buildRankingsZone(track, isOpen) {
   extra.inert = !isOpen;
   extra.setAttribute('aria-hidden', String(!isOpen));
 
-  const extraHead = el('div', 'zone-extra-head');
-  extraHead.append(
-    el('span', 'zone-extra-title', track.extraTitle || '第 4 – 8 名 · 更多上榜模型'),
-    el('span', 'zone-extra-hint', '评分 · 输入/输出单价')
-  );
+  const extraHead = el('div', 'zone-extra-head ranking-extra-head');
+  extraHead.append(el('span', 'zone-extra-hint', '评分 · 输入/输出单价'));
 
   const list = el('div', 'extra-list');
   const allScores = items.map(m => m.score || 0);
