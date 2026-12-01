@@ -67,27 +67,90 @@ const MODEL_NAMES = {
   gpt: 'GPT'
 };
 
-function createCrownIcon() {
+function createRankIcon(rank) {
   const svgNs = 'http://www.w3.org/2000/svg';
   const svg = document.createElementNS(svgNs, 'svg');
-  svg.setAttribute('class', 'champion-crown');
-  svg.setAttribute('viewBox', '0 0 24 20');
+  svg.setAttribute('class', `rank-medal-icon is-rank-${rank}`);
+  svg.setAttribute('viewBox', '0 0 24 24');
   svg.setAttribute('fill', 'none');
   svg.setAttribute('aria-hidden', 'true');
-  const body = document.createElementNS(svgNs, 'path');
-  body.setAttribute('d', 'M2.6 15.6L1.8 5.6L7.6 10.3L12.1 2.8L16.5 10.2L22.2 5.4L21.1 15.6C15.2 16.4 8.8 16.4 2.6 15.6Z');
-  body.setAttribute('fill', '#F2D479');
-  body.setAttribute('stroke', '#302D29');
-  body.setAttribute('stroke-width', '1.9');
-  body.setAttribute('stroke-linecap', 'round');
-  body.setAttribute('stroke-linejoin', 'round');
-  const base = document.createElementNS(svgNs, 'path');
-  base.setAttribute('d', 'M4.2 18.1C9.5 18.7 14.6 18.6 19.8 18.0');
-  base.setAttribute('stroke', '#302D29');
-  base.setAttribute('stroke-width', '1.8');
-  base.setAttribute('stroke-linecap', 'round');
-  svg.append(body, base);
+
+  const path = (d, attrs = {}) => {
+    const p = document.createElementNS(svgNs, 'path');
+    p.setAttribute('d', d);
+    for (const [k, v] of Object.entries(attrs)) p.setAttribute(k, v);
+    return p;
+  };
+
+  if (rank === 1) {
+    // Hand-drawn Gold Crown (#1)
+    svg.append(
+      path('M3.2 17.2L2.3 7.1L8.1 11.6L12.1 4.2L16.2 11.5L21.8 6.9L20.7 17.2C15.1 18.0 8.9 18.0 3.2 17.2Z', {
+        fill: '#F3D36B',
+        stroke: '#302D29',
+        'stroke-width': '1.85',
+        'stroke-linecap': 'round',
+        'stroke-linejoin': 'round'
+      }),
+      path('M4.6 19.8C9.6 20.4 14.5 20.3 19.5 19.7', {
+        stroke: '#302D29',
+        'stroke-width': '1.8',
+        'stroke-linecap': 'round'
+      })
+    );
+    return svg;
+  }
+
+  // Hand-drawn Silver (#2) & Bronze (#3) Rosette Medals (zero text/digits inside decoration)
+  const palette = rank === 2
+    ? { ribbon: '#9BB5CA', disc: '#E3E9EF', inner: '#FFFFFF' }
+    : { ribbon: '#CE9679', disc: '#EEC4A8', inner: '#FFF6EE' };
+
+  svg.append(
+    path('M8.7 14.2L6.3 21.1L10.3 19.3L11.7 21.4L12.2 15.0', {
+      fill: palette.ribbon,
+      stroke: '#302D29',
+      'stroke-width': '1.7',
+      'stroke-linecap': 'round',
+      'stroke-linejoin': 'round'
+    }),
+    path('M15.3 14.2L17.7 21.0L13.8 19.3L12.4 21.3L12.0 15.0', {
+      fill: palette.ribbon,
+      stroke: '#302D29',
+      'stroke-width': '1.7',
+      'stroke-linecap': 'round',
+      'stroke-linejoin': 'round'
+    }),
+    path('M12.1 3.1C16.1 3.0 19.1 6.0 19.0 9.9C18.9 13.8 15.9 16.7 11.9 16.6C8.0 16.5 5.0 13.6 5.1 9.7C5.2 5.9 8.2 3.2 12.1 3.1Z', {
+      fill: palette.disc,
+      stroke: '#302D29',
+      'stroke-width': '1.85',
+      'stroke-linecap': 'round',
+      'stroke-linejoin': 'round'
+    }),
+    path('M9.1 7.3C10.0 6.1 11.5 5.6 13.0 5.8', {
+      stroke: palette.inner,
+      'stroke-width': '1.7',
+      'stroke-linecap': 'round'
+    })
+  );
   return svg;
+}
+
+function createPricePairNode(apiPrice) {
+  const wrap = el('span', 'price-pair');
+  const raw = String(apiPrice || '').trim();
+  const parts = raw.split(/\s*\/\s*/);
+  if (parts.length === 2) {
+    wrap.append(
+      el('span', 'price-in', parts[0]),
+      el('span', 'price-sep', '/'),
+      el('span', 'price-out', parts[1])
+    );
+  } else {
+    wrap.append(el('span', 'price-single', raw || '—'));
+  }
+  return wrap;
 }
 
 function el(tag, className, text) {
@@ -736,49 +799,30 @@ function buildRankingsZone(track, isOpen) {
   zone.setAttribute('aria-label', `${track.name}排行榜`);
 
   const items = track.items || [];
-  const top1 = items[0];
-  const runnersUp = items.slice(1, 3);
+  const podiumItems = items.slice(0, 3);
   const moreItems = items.slice(3, 8);
 
   const main = el('div', 'zone-main');
   const head = el('div', 'reset-zone-head');
-  head.append(el('span', 'reset-product-name', track.name));
+  head.append(
+    el('span', 'reset-product-name', track.name),
+    el('span', 'zone-col-hint', '评分 · 输入/输出单价')
+  );
   main.append(head);
 
-  const hero = el('div', 'status-hero is-model-hero');
-  const heroLine = el('div', 'status-hero-line');
-  heroLine.append(createCrownIcon());
-  if (top1) {
-    const champMetric = track.metricKind === 'value' ? `¥${top1.blendCny}/M` : `${top1.score} 分`;
-    heroLine.append(
-      extLink(top1.canonicalUrl || track.sourceUrl, 'status-hero-text status-hero-link is-model', top1.name),
-      el('span', 'champion-metric', champMetric)
-    );
-  } else {
-    heroLine.append(el('span', 'status-hero-text is-model', '暂无上榜模型'));
-  }
-  hero.append(heroLine);
-  main.append(hero);
-
-  const facts = el('div', 'zone-facts');
-  for (const runner of runnersUp) {
-    const row = extLink(runner.canonicalUrl || track.sourceUrl, 'podium-runner');
-    const meta = el('span', 'podium-meta');
-    if (track.metricKind === 'value') {
-      meta.append(document.createTextNode(`¥${runner.blendCny}/M`));
-      meta.append(el('span', 'podium-price', ` · ${runner.score}分`));
-    } else {
-      meta.append(document.createTextNode(`${runner.score} 分`));
-      if (runner.apiPrice) meta.append(el('span', 'podium-price', ` · ${runner.apiPrice}`));
-    }
+  const podium = el('div', 'podium-list');
+  podiumItems.forEach((m, idx) => {
+    const place = idx + 1;
+    const row = extLink(m.canonicalUrl || track.sourceUrl, `podium-row${place === 1 ? ' is-top1' : ' is-runner'}`);
     row.append(
-      el('span', 'podium-rank', String(runner.rank).padStart(2, '0')),
-      el('span', 'podium-name', runner.name),
-      meta
+      createRankIcon(place),
+      el('span', 'podium-name', m.name),
+      el('span', 'podium-score', `${m.score} 分`),
+      createPricePairNode(m.apiPrice)
     );
-    facts.append(row);
-  }
-  main.append(facts);
+    podium.append(row);
+  });
+  main.append(podium);
 
   // Right-side revealed #4..#8 models ("展开更多")
   const extra = el('div', 'zone-extra');
@@ -788,7 +832,7 @@ function buildRankingsZone(track, isOpen) {
   const extraHead = el('div', 'zone-extra-head');
   extraHead.append(
     el('span', 'zone-extra-title', track.extraTitle || '第 4 – 8 名 · 更多上榜模型'),
-    el('span', 'zone-extra-hint', track.extraHint || '评分 · 输入/输出每百万 Token')
+    el('span', 'zone-extra-hint', '评分 · 输入/输出单价')
   );
 
   const list = el('div', 'extra-list');
@@ -799,7 +843,7 @@ function buildRankingsZone(track, isOpen) {
 
   moreItems.forEach((m, idx) => {
     const rankNum = m.rank || (idx + 4);
-    const row = extLink(m.canonicalUrl || track.sourceUrl, 'extra-row');
+    const row = extLink(m.canonicalUrl || track.sourceUrl, 'extra-row is-ranking-row');
     const barTrack = el('span', 'extra-bar-track');
     const barFill = el('span', 'extra-bar-fill');
     let pct = 70;
@@ -811,16 +855,12 @@ function buildRankingsZone(track, isOpen) {
     barFill.style.width = `${pct}%`;
     barTrack.append(barFill);
 
-    const metricLabel = track.metricKind === 'value' ? `¥${m.blendCny}` : `${m.score} 分`;
-    const subLabel = track.metricKind === 'value' ? `${m.score}分 · ${m.apiPrice}` : m.apiPrice;
-    const priceClass = track.metricKind === 'value' ? 'extra-price is-wide' : 'extra-price';
-
     row.append(
       el('span', 'extra-rank', String(rankNum).padStart(2, '0')),
       el('span', 'extra-model-name', m.name),
       barTrack,
-      el('span', 'extra-score', metricLabel),
-      el('span', priceClass, subLabel)
+      el('span', 'extra-score', `${m.score} 分`),
+      createPricePairNode(m.apiPrice)
     );
     list.append(row);
   });

@@ -192,34 +192,46 @@ function buildPrerenderedUpdatesHtml(updatesData, buildMs) {
   return `<div class="reset-summary"><div class="reset-zones is-compact">${zonesHtml}</div></div>`;
 }
 
-const CROWN_SVG = `<svg class="champion-crown" viewBox="0 0 24 20" fill="none" aria-hidden="true"><path d="M2.6 15.6L1.8 5.6L7.6 10.3L12.1 2.8L16.5 10.2L22.2 5.4L21.1 15.6C15.2 16.4 8.8 16.4 2.6 15.6Z" fill="#F2D479" stroke="#302D29" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.2 18.1C9.5 18.7 14.6 18.6 19.8 18.0" stroke="#302D29" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+function renderRankIconHtml(rank) {
+  if (rank === 1) {
+    return `<svg class="rank-medal-icon is-rank-1" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.2 17.2L2.3 7.1L8.1 11.6L12.1 4.2L16.2 11.5L21.8 6.9L20.7 17.2C15.1 18.0 8.9 18.0 3.2 17.2Z" fill="#F3D36B" stroke="#302D29" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.6 19.8C9.6 20.4 14.5 20.3 19.5 19.7" stroke="#302D29" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+  }
+  const palette = rank === 2
+    ? { ribbon: '#9BB5CA', disc: '#E3E9EF', inner: '#FFFFFF' }
+    : { ribbon: '#CE9679', disc: '#EEC4A8', inner: '#FFF6EE' };
+  return `<svg class="rank-medal-icon is-rank-${rank}" viewBox="0 0 24 24" fill="none" aria-hidden="true">` +
+    `<path d="M8.7 14.2L6.3 21.1L10.3 19.3L11.7 21.4L12.2 15.0" fill="${palette.ribbon}" stroke="#302D29" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>` +
+    `<path d="M15.3 14.2L17.7 21.0L13.8 19.3L12.4 21.3L12.0 15.0" fill="${palette.ribbon}" stroke="#302D29" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>` +
+    `<path d="M12.1 3.1C16.1 3.0 19.1 6.0 19.0 9.9C18.9 13.8 15.9 16.7 11.9 16.6C8.0 16.5 5.0 13.6 5.1 9.7C5.2 5.9 8.2 3.2 12.1 3.1Z" fill="${palette.disc}" stroke="#302D29" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>` +
+    `<path d="M9.1 7.3C10.0 6.1 11.5 5.6 13.0 5.8" stroke="${palette.inner}" stroke-width="1.7" stroke-linecap="round"/></svg>`;
+}
+
+function renderPricePairHtml(apiPrice) {
+  const raw = String(apiPrice || '').trim();
+  const parts = raw.split(/\s*\/\s*/);
+  if (parts.length === 2) {
+    return `<span class="price-pair"><span class="price-in">${escapeHtml(parts[0])}</span><span class="price-sep">/</span><span class="price-out">${escapeHtml(parts[1])}</span></span>`;
+  }
+  return `<span class="price-pair"><span class="price-single">${escapeHtml(raw || '—')}</span></span>`;
+}
 
 function buildPrerenderedRankingsHtml(rankingsData) {
   if (!Array.isArray(rankingsData?.tracks)) return '';
   const zonesHtml = rankingsData.tracks.map(track => {
-    const items = track.items || [];
-    const top1 = items[0];
-    const runnersUp = items.slice(1, 3);
-    const champMetric = top1 ? (track.metricKind === 'value' ? `¥${top1.blendCny}/M` : `${top1.score} 分`) : '';
-    const heroInner = top1
-      ? `<a class="status-hero-text status-hero-link is-model" href="${escapeHtml(top1.canonicalUrl || track.sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(top1.name)}</a><span class="champion-metric">${escapeHtml(champMetric)}</span>`
-      : `<span class="status-hero-text is-model">暂无上榜模型</span>`;
-
-    const runnersHtml = runnersUp.map(runner => {
-      const metaHtml = track.metricKind === 'value'
-        ? `${escapeHtml(`¥${runner.blendCny}/M`)}<span class="podium-price">${escapeHtml(` · ${runner.score}分`)}</span>`
-        : `${escapeHtml(`${runner.score} 分`)}${runner.apiPrice ? `<span class="podium-price">${escapeHtml(` · ${runner.apiPrice}`)}</span>` : ''}`;
-      return `<a class="podium-runner" href="${escapeHtml(runner.canonicalUrl || track.sourceUrl)}" target="_blank" rel="noopener noreferrer">` +
-        `<span class="podium-rank">${escapeHtml(String(runner.rank).padStart(2, '0'))}</span>` +
-        `<span class="podium-name">${escapeHtml(runner.name)}</span>` +
-        `<span class="podium-meta">${metaHtml}</span></a>`;
+    const podiumItems = (track.items || []).slice(0, 3);
+    const rowsHtml = podiumItems.map((m, idx) => {
+      const place = idx + 1;
+      return `<a class="podium-row ${place === 1 ? 'is-top1' : 'is-runner'}" href="${escapeHtml(m.canonicalUrl || track.sourceUrl)}" target="_blank" rel="noopener noreferrer">` +
+        `${renderRankIconHtml(place)}` +
+        `<span class="podium-name">${escapeHtml(m.name)}</span>` +
+        `<span class="podium-score">${escapeHtml(`${m.score} 分`)}</span>` +
+        `${renderPricePairHtml(m.apiPrice)}</a>`;
     }).join('');
 
     return `<section class="reset-zone is-${escapeHtml(track.tone || 'lavender')}" aria-label="${escapeHtml(track.name)}排行榜">` +
       `<div class="zone-main">` +
-      `<div class="reset-zone-head"><span class="reset-product-name">${escapeHtml(track.name)}</span></div>` +
-      `<div class="status-hero is-model-hero"><div class="status-hero-line">${CROWN_SVG}${heroInner}</div></div>` +
-      `<div class="zone-facts">${runnersHtml}</div></div></section>`;
+      `<div class="reset-zone-head"><span class="reset-product-name">${escapeHtml(track.name)}</span><span class="zone-col-hint">评分 · 输入/输出单价</span></div>` +
+      `<div class="podium-list">${rowsHtml}</div></div></section>`;
   }).join('');
 
   return `<div class="reset-summary"><div class="reset-zones is-compact">${zonesHtml}</div></div>`;
