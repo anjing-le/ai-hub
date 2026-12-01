@@ -354,7 +354,7 @@ a.extra-row:hover,a.extra-row:focus-visible{background:rgba(48,45,41,.055)}
 .contact-card .contact-value:empty{display:none}
 .wechat-group-qr{position:relative;overflow:hidden;filter:invert(1);mix-blend-mode:multiply}
 .contact-card .wechat-group-qr img{position:absolute;display:block;max-width:none;width:136.574074%;height:auto;left:-18.364198%;top:-85.648148%;margin:0}
-.wechat-group-caption{font-size:12px;white-space:nowrap}
+.contact-card .wechat-group-caption{font-size:12px;white-space:nowrap}
 @media(max-height:400px){.contact-card{max-height:calc(100dvh - 70px);overflow-y:auto}}
 
 /* Quiet paper-clock: only changed digits turn, with a stable numeric width. */
