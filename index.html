@@ -21,7 +21,10 @@
         <button id="tab-news" class="tab" role="tab" aria-selected="true" aria-controls="module-panel" data-module="news">实时信息</button>
         <button id="tab-library" class="tab" role="tab" aria-selected="false" aria-controls="module-panel" tabindex="-1" data-module="library">经验库</button>
       </div>
-
+      <aside class="world-clock" aria-label="当前时间，使用设备时钟">
+        <div class="clock-row" data-zone="Asia/Shanghai"><span class="clock-zone">UTC+8 <span>北京</span></span><time class="clock-date"></time><time class="clock-digits" aria-label="北京时间"></time></div>
+        <div class="clock-row" data-zone="UTC"><span class="clock-zone">UTC <span>协调世界时</span></span><time class="clock-date"></time><time class="clock-digits" aria-label="协调世界时"></time></div>
+      </aside>
     </nav>
     <div class="layout">
       <section id="module-panel" class="module-panel" role="tabpanel" aria-labelledby="tab-news" tabindex="-1"></section>
