@@ -223,8 +223,8 @@ function buildPrerenderedRankingsHtml(rankingsData) {
   if (!Array.isArray(rankingsData?.tracks)) return '';
   const zonesHtml = rankingTracks(rankingsData).map(track => {
     if (track.id === 'creative') {
-      const groups = track.groups.map(group => `<section class="creative-category"><h3 class="creative-heading">${escapeHtml(group.name)}</h3><div class="creative-podium">${[0,1,2].map(i=>`<div class="creative-row is-place-${i+1}${group.items[i] ? '' : ' is-empty'}">${renderRankIconHtml(i+1)}<span class="creative-name">${escapeHtml(group.items[i]?.name || '—')}</span></div>`).join('')}</div></section>`).join('');
-      return `<section class="reset-zone is-yolk creative-zone" aria-label="内容创作排行榜"><div class="creative-main"><div class="reset-zone-head"><span class="reset-product-name">内容创作</span></div><div class="creative-grid">${groups}</div></div></section>`;
+      const groups = track.groups.map(group => `<section class="creative-category"><h3 class="creative-heading">${escapeHtml(group.name)}</h3><div class="creative-podium">${group.items.slice(0,3).map((item,i)=>`<div class="creative-row is-place-${i+1}">${renderRankIconHtml(i+1)}<span class="creative-name">${escapeHtml(item.name)}</span></div>`).join('')}</div></section>`).join('');
+      return `<section class="reset-zone is-yolk creative-zone" aria-label="内容创作排行榜"><div class="zone-main creative-main"><div class="reset-zone-head"><span class="reset-product-name">内容创作${track.mock ? ' · Mock' : ''}</span></div><div class="creative-grid">${groups}</div></div></section>`;
     }
     if (!track.items.length) return `<section class="reset-zone is-${track.tone} ranking-pending"><div class="zone-main"><div class="reset-zone-head"><span class="reset-product-name">${escapeHtml(track.name)}</span></div><p class="ranking-pending-note">榜单待补充</p></div></section>`;
     const podiumItems = (track.items || []).slice(0, 3);
@@ -239,7 +239,7 @@ function buildPrerenderedRankingsHtml(rankingsData) {
 
     return `<section class="reset-zone is-${escapeHtml(track.tone || 'lavender')}" aria-label="${escapeHtml(track.name)}排行榜">` +
       `<div class="zone-main">` +
-      `<div class="reset-zone-head ranking-head"><span class="reset-product-name">${escapeHtml(track.name)}</span><span class="zone-col-hint rank-score-heading">评分</span><span class="zone-col-hint rank-price-heading">输入/输出单价</span></div>` +
+      `<div class="reset-zone-head ranking-head"><span class="reset-product-name">${escapeHtml(track.name)}${track.mock ? ' · Mock' : ''}</span><span class="zone-col-hint rank-score-heading">评分</span><span class="zone-col-hint rank-price-heading">输入/输出单价</span></div>` +
       `<div class="podium-list">${rowsHtml}</div></div></section>`;
   }).join('');
 

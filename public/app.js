@@ -741,7 +741,7 @@ function buildRankingsZone(track, isOpen) {
   const main = el('div', 'zone-main');
   const head = el('div', 'reset-zone-head ranking-head');
   head.append(
-    el('span', 'reset-product-name', track.name),
+    el('span', 'reset-product-name', track.name + (track.mock ? ' · Mock' : '')),
     el('span', 'zone-col-hint rank-score-heading', '评分'),
     el('span', 'zone-col-hint rank-price-heading', '输入/输出单价')
   );
@@ -801,28 +801,38 @@ function buildRankingsZone(track, isOpen) {
   return zone;
 }
 
-function buildCreativeZone(track) {
+function buildCreativeZone(track, isOpen) {
   const zone = el('section', 'reset-zone is-yolk creative-zone');
   zone.setAttribute('aria-label', '内容创作排行榜');
-  const main = el('div', 'creative-main');
+  const main = el('div', 'zone-main creative-main');
   const head = el('div', 'reset-zone-head');
-  head.append(el('span', 'reset-product-name', track.name));
-  const grid = el('div', 'creative-grid');
-  for (const group of track.groups) {
-    const column = el('section', 'creative-category');
-    const heading = el('h3', 'creative-heading', group.name);
-    column.append(heading);
-    const list = el('div', 'creative-podium');
-    for (let i=0;i<3;i++) {
-      const item = group.items[i];
-      const row = el('div', `creative-row is-place-${i+1}${item ? '' : ' is-empty'}`);
-      row.append(createRankIcon(i+1),el('span', 'creative-name', item?.name || '—'));
-      if (!item) row.setAttribute('aria-label', `${group.name}第${i+1}名待补充`);
-      list.append(row);
-    }
-    column.append(list);grid.append(column);
+  head.append(el('span', 'reset-product-name', track.name + (track.mock ? ' · Mock' : '')));
+  const makeGrid = (more) => {
+    const grid = el('div', `creative-grid${more ? ' creative-more-grid' : ''}`);
+    track.groups.forEach((group,index) => {
+      const items = more ? group.items.slice(3,8) : group.items.slice(0,3);
+      if (!items.length) return;
+      const column = el('section', 'creative-category');
+      column.style.gridColumn = String(index+1);
+      column.append(el('h3', 'creative-heading', group.name));
+      const list = el('div', 'creative-podium');
+      items.forEach((item,i) => {
+        const rank = i+(more ? 4 : 1);
+        const row = el('div', `creative-row is-place-${rank}`);
+        row.append(more ? el('span','creative-rank',String(rank).padStart(2,'0')) : createRankIcon(rank),el('span','creative-name',item.name));
+        list.append(row);
+      });
+      column.append(list);grid.append(column);
+    });
+    return grid;
+  };
+  main.append(head,makeGrid(false));zone.append(main);
+  if (track.groups.some(group=>group.items.length>3)) {
+    const extra=el('div','zone-extra creative-extra');
+    extra.inert=!isOpen;extra.setAttribute('aria-hidden',String(!isOpen));
+    extra.append(makeGrid(true));zone.append(extra);
   }
-  main.append(head,grid);zone.append(main);return zone;
+  return zone;
 }
 
 function renderRankingsUnified(container, isOpen) {
@@ -845,7 +855,7 @@ function renderRankingsUnified(container, isOpen) {
 
   const zonesWrap = el('div', 'reset-zones is-compact');
   for (const track of rankingTracks(rankingsState.data)) {
-    if (track.id === 'creative') zonesWrap.append(buildCreativeZone(track));
+    if (track.id === 'creative') zonesWrap.append(buildCreativeZone(track, isOpen));
     else if (track.items.length) zonesWrap.append(buildRankingsZone(track, isOpen));
     else {
       const zone = el('section', `reset-zone is-${track.tone} ranking-pending`);

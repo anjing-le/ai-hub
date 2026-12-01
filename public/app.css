@@ -473,3 +473,10 @@ a.extra-row:hover,a.extra-row:focus-visible{background:rgba(48,45,41,.055)}
 @container(max-width:285px){.creative-grid{gap:5px}.creative-category+.creative-category{padding-left:5px}.creative-row{gap:3px}.creative-row .rank-medal-icon{width:16px;height:16px}.creative-heading{font-size:14px}}
 @media(max-width:860px){.creative-grid{grid-template-columns:minmax(0,1fr);gap:14px}.creative-category{gap:7px}.creative-category+.creative-category{border-left:0;border-top:1px solid #514d4017;padding:12px 0 0}.creative-heading{text-align:left}.creative-podium{gap:9px;padding:0}.creative-name{font-size:14px}.ranking-pending{min-height:160px}}
 .traffic-freshness{margin-top:7px;font:12px/1.6 var(--font-ui);color:#817b72}
+
+/* Creative details continue each discipline at fourth place, without filler rows. */
+.zone-main.creative-main{width:min(100%,var(--collapsed-main-w))}
+.creative-extra{padding-top:28px}
+.creative-extra .creative-grid{width:100%;height:100%}
+.creative-rank{flex:none;min-width:18px;font-size:12px;color:#8a8379;font-variant-numeric:tabular-nums}
+@media(max-width:860px){.zone-main.creative-main{width:100%}.creative-category{grid-column:auto!important}.creative-extra{padding-top:14px}}
