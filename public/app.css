@@ -421,3 +421,9 @@ button.hm-cell.is-selected{box-shadow:0 0 0 2px var(--ink)}
 
 @media(max-width:560px){.nav-status{position:relative}.traffic-widget{position:static}.traffic-card{right:0;top:calc(100% + 10px)}}
 @media(prefers-reduced-motion:reduce){.traffic-trigger{transition:none}}
+
+/* Time-zone help stays quiet until the user points, focuses or taps. */
+.world-clock{position:relative}
+.clock-help-trigger{border:0;padding:0;background:transparent;cursor:help;font:inherit;color:inherit;text-align:right}
+.clock-help{position:absolute;top:calc(100% + 9px);right:0;z-index:55;width:min(254px,calc(100vw - 24px));padding:12px 14px;border:1px solid #d8ccba;border-radius:13px 16px 12px 15px;background:#fbfaf6;box-shadow:2px 3px 0 #d8ccba66;font:13px/1.75 var(--font-ui);color:#514d40;text-align:left;white-space:normal}
+.world-clock:has(.clock-help:not([hidden]))::after{content:"";position:absolute;top:100%;right:0;width:100%;height:11px}

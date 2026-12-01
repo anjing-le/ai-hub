@@ -1190,3 +1190,28 @@ function updateWorldClocks(animate=true) {
 }
 document.addEventListener('visibilitychange',()=>{clearTimeout(clockTimer);if(!document.hidden)updateWorldClocks(false)});
 updateWorldClocks(false);
+
+// Plain-language clock explanations: hover, keyboard and touch share one popover.
+const clockGroup = document.querySelector('.world-clock');
+const clockHelpRows = [...document.querySelectorAll('.clock-row')];
+function closeClockHelp() {
+  clockHelpRows.forEach(row=>{
+    row.querySelector('.clock-help').hidden=true;
+    row.querySelector('.clock-help-trigger').setAttribute('aria-expanded','false');
+  });
+}
+function openClockHelp(row) {
+  closeClockHelp();
+  row.querySelector('.clock-help').hidden=false;
+  row.querySelector('.clock-help-trigger').setAttribute('aria-expanded','true');
+}
+clockHelpRows.forEach(row=>{
+  const trigger=row.querySelector('.clock-help-trigger');
+  row.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')openClockHelp(row);});
+  trigger.addEventListener('focus',()=>{if(trigger.matches(':focus-visible'))openClockHelp(row);});
+  trigger.addEventListener('click',()=>{if(row.querySelector('.clock-help').hidden)openClockHelp(row);else closeClockHelp();});
+});
+clockGroup?.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!clockGroup.querySelector(':focus-visible'))closeClockHelp();});
+clockGroup?.addEventListener('focusout',e=>{if(!clockGroup.contains(e.relatedTarget))closeClockHelp();});
+document.addEventListener('pointerdown',e=>{if(!clockGroup?.contains(e.target))closeClockHelp();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeClockHelp();});

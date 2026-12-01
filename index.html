@@ -34,8 +34,8 @@
           </section>
         </div>
       <aside class="world-clock" aria-label="当前时间，使用设备时钟">
-        <div class="clock-row" data-zone="Asia/Shanghai"><span class="clock-zone">北京时间</span><time class="clock-date"></time><time class="clock-digits" aria-label="北京时间"></time></div>
-        <div class="clock-row" data-zone="UTC"><span class="clock-zone">UTC</span><time class="clock-date"></time><time class="clock-digits" aria-label="UTC"></time></div>
+        <div class="clock-row" data-zone="Asia/Shanghai"><button class="clock-zone clock-help-trigger" type="button" aria-label="北京时间说明" aria-describedby="clock-help-beijing" aria-expanded="false">北京时间</button><time class="clock-date"></time><time class="clock-digits" aria-label="北京时间"></time><span id="clock-help-beijing" class="clock-help" role="tooltip" hidden>就是咱们在国内平时看的时间，上班、吃饭、约时间都按它来。</span></div>
+        <div class="clock-row" data-zone="UTC"><button class="clock-zone clock-help-trigger" type="button" aria-label="UTC说明" aria-describedby="clock-help-utc" aria-expanded="false">UTC</button><time class="clock-date"></time><time class="clock-digits" aria-label="UTC"></time><span id="clock-help-utc" class="clock-help" role="tooltip" hidden>世界各地对时间用的统一参考，比北京时间慢8小时，不是美国当地时间。</span></div>
       </aside>
       </div>
     </nav>
