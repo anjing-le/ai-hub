@@ -173,14 +173,6 @@ function el(tag, className, text) {
   return node;
 }
 
-function extLink(href, className, text) {
-  const a = el('a', className, text);
-  a.href = href || 'https://aihot.news/';
-  a.target = '_blank';
-  a.rel = 'noopener noreferrer';
-  return a;
-}
-
 function getZonedParts(input) {
   const ms = typeof input === 'number' ? input : Date.parse(input || '');
   if (!Number.isFinite(ms)) return null;
@@ -693,7 +685,7 @@ function buildUpdatesZone(trackKey, track, daily, toneClass, nowMs, isOpen) {
   const heroLine = el('div', 'status-hero-line');
   heroLine.append(el('span', 'status-dot'));
   if (lead) {
-    const link = extLink(lead.originalUrl || lead.canonicalUrl, 'status-hero-text status-hero-link is-news', lead.title);
+    const link = el('span', 'status-hero-text is-news', lead.title);
     heroLine.append(link);
   } else {
     heroLine.append(el('span', 'status-hero-text is-news', '暂无近期动态'));
@@ -727,17 +719,13 @@ function buildUpdatesZone(trackKey, track, daily, toneClass, nowMs, isOpen) {
   extra.setAttribute('aria-hidden', String(!isOpen));
 
   const extraHead = el('div', 'zone-extra-head');
-  extraHead.append(
-    el('span', 'zone-extra-title', track.extraTitle || track.name),
-    el('span', 'zone-extra-hint', '点击直达出处')
-  );
+  extraHead.append(el('span', 'zone-extra-title', track.extraTitle || track.name));
 
   const list = el('div', 'extra-list');
   const extraItems = items.length > 1 ? items.slice(1, 6) : items;
   extraItems.forEach((item, idx) => {
     const rankNum = items.length > 1 ? idx + 2 : idx + 1;
-    const href = trackKey === 'hot' ? (item.storyUrl || item.originalUrl) : (item.originalUrl || item.canonicalUrl);
-    const row = extLink(href, 'extra-row');
+    const row = el('div', 'extra-row');
     const ts = item.latestAt || item.publishedAt;
     const ago = formatBriefAgo(ts, nowMs);
     const metaText = trackKey === 'hot'
@@ -812,7 +800,7 @@ function buildRankingsZone(track, isOpen) {
   const podium = el('div', 'podium-list');
   podiumItems.forEach((m, idx) => {
     const place = idx + 1;
-    const row = extLink(m.canonicalUrl || track.sourceUrl, `podium-row is-place-${place}${place === 1 ? ' is-top1' : ' is-runner'}`);
+    const row = el('div', `podium-row is-place-${place}${place === 1 ? ' is-top1' : ' is-runner'}`);
     row.append(
       createRankIcon(place),
       el('span', 'podium-name', m.name),
@@ -836,7 +824,7 @@ function buildRankingsZone(track, isOpen) {
 
   moreItems.forEach((m, idx) => {
     const rankNum = m.rank || (idx + 4);
-    const row = extLink(m.canonicalUrl || track.sourceUrl, 'extra-row is-ranking-row');
+    const row = el('div', 'extra-row is-ranking-row');
     const barTrack = el('span', 'extra-bar-track');
     const barFill = el('span', 'extra-bar-fill');
     let pct = 70;

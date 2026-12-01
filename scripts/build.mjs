@@ -161,7 +161,7 @@ function buildPrerenderedUpdatesHtml(updatesData, buildMs) {
     const heroTone = key === 'hot' ? (daily?.hasMajorNews || isFresh ? 'active' : 'idle') : (isFresh ? 'active' : 'idle');
 
     const heroInner = lead
-      ? `<a class="status-hero-text status-hero-link is-news" href="${escapeHtml(lead.originalUrl || lead.canonicalUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(lead.title)}</a>`
+      ? `<span class="status-hero-text is-news">${escapeHtml(lead.title)}</span>`
       : `<span class="status-hero-text is-news">暂无近期动态</span>`;
 
     let factsHtml = '';
@@ -224,11 +224,11 @@ function buildPrerenderedRankingsHtml(rankingsData) {
     const podiumItems = (track.items || []).slice(0, 3);
     const rowsHtml = podiumItems.map((m, idx) => {
       const place = idx + 1;
-      return `<a class="podium-row is-place-${place} ${place === 1 ? 'is-top1' : 'is-runner'}" href="${escapeHtml(m.canonicalUrl || track.sourceUrl)}" target="_blank" rel="noopener noreferrer">` +
+      return `<div class="podium-row is-place-${place} ${place === 1 ? 'is-top1' : 'is-runner'}">` +
         `${renderRankIconHtml(place)}` +
         `<span class="podium-name">${escapeHtml(m.name)}</span>` +
         `<span class="podium-score">${escapeHtml(`${m.score} 分`)}</span>` +
-        `${renderPricePairHtml(m.apiPrice)}</a>`;
+        `${renderPricePairHtml(m.apiPrice)}</div>`;
     }).join('');
 
     return `<section class="reset-zone is-${escapeHtml(track.tone || 'lavender')}" aria-label="${escapeHtml(track.name)}排行榜">` +
