@@ -380,10 +380,11 @@ button.hm-cell.is-selected{box-shadow:0 0 0 2px var(--ink)}
 .rank-price-heading{text-align:center}
 .podium-score,.price-pair,.extra-score{font-family:var(--font-ui);font-variant-numeric:tabular-nums;line-height:1.4}
 .podium-row .podium-score{font-size:clamp(12px,1.48vh,13.2px);font-weight:600}
-.podium-row .price-pair{font-size:clamp(11.2px,1.38vh,12.2px);font-weight:500}
+.podium-row .price-pair{font-size:clamp(12px,1.48vh,13.2px);font-weight:600}
 .podium-row.is-place-1{--rank-color:#936b18}
 .podium-row.is-place-2{--rank-color:#626a75}
 .podium-row.is-place-3{--rank-color:#95613f}
 .podium-row .podium-name,.podium-row .podium-score,.podium-row .price-pair{color:var(--rank-color,var(--ink))}
 .podium-row .price-sep{opacity:1}
-@container(max-width:285px){.ranking-head{grid-template-columns:minmax(0,1fr)}}
+@container(max-width:285px){.ranking-head{grid-template-columns:minmax(0,1fr)}.podium-row .podium-score{font-size:11.5px}}
+@media(min-width:861px) and (max-width:1120px){.ranking-head{grid-template-columns:minmax(0,1fr)}}
