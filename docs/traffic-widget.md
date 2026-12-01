@@ -16,8 +16,8 @@
 2. scripts/sync-traffic.mjs 使用仓库 Secret CF_WEB_ANALYTICS_TOKEN 读取统计，生成 /tmp/ai-hub-traffic.json。
 3. scripts/publish-traffic.mjs 用本次 GITHUB_TOKEN 将汇总 JSON 发布到同仓库独立 traffic-data 分支，只包含 traffic.json。无强推。
 4. 数据提交使用 [CF-Pages-Skip] 前缀，避免每小时触发 Cloudflare Pages 构建。代码仍由 main 正常构建发布。
-5. 前端从 https://raw.githubusercontent.com/anjing-le/ai-hub/traffic-data/traffic.json 读取，不带凭据；每5分钟检查，后台页暂停请求。GitHub CDN可能有缓存延迟。
-6. 若远端不可用，可读取同源 /data/traffic.json 的最近真实备份；备份同样必须通过时效、主机名、24小时完整性和总和校验。
+5. 前端从 https://raw.githubusercontent.com/anjing-le/ai-hub/traffic-data/traffic.json 读取，失败时尝试公开 GitHub Contents API，不带凭据；每5分钟检查，后台页暂停请求。GitHub CDN可能有缓存延迟。
+6. 并行读取同源 /data/traffic.json 的最近真实备份；备份同样必须通过时效、主机名、24小时完整性和总和校验。
 
 数据有效期3小时，过期或读取失败且无有效备份时显示「—」，隐藏曲线，使用中性灰色火苗。不会用旧数字继续宣称当前热度。卡片不额外添加坐标文字、来源列表或在线人数。
 
@@ -32,3 +32,9 @@
 测试：npm run test:traffic，覆盖小时边界、分组求和、缺失数据与越界拒绝、过期/未来数据、域名/总和校验、火苗分档、零访问图形。
 
 相关入口：docs/analytics.md；Cloudflare 官方 GraphQL 说明 https://developers.cloudflare.com/analytics/graphql-api/；跳过数据提交构建 https://developers.cloudflare.com/pages/configuration/git-integration/github-integration/。
+
+## 本轮验收
+
+首次真实同步工作流：https://github.com/anjing-le/ai-hub/actions/runs/46577233305，读取、测试、发布均成功。首份快照截至北京时间2026-12-01 12:00，前24个完整小时共61次，24桶总和一致，sampled=false。此前后台滚动窗口的78次含12:00后的未完成小时，因此不与本组件的完整小时口径混用。
+
+专用账户令牌仅有 Account Analytics Read，2027-12-01到期；Cloudflare权限粒度为账户级，脚本另以siteTag与正式Host过滤。密钥仅存GitHub仓库Secret，不写入代码、日志或公开JSON。浏览器只读公开汇总快照。

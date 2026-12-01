@@ -51,21 +51,30 @@ function initTraffic() {
   async function refresh() {
     if (loading || document.hidden) return;
     loading = true;
-    const urls = ['https://raw.githubusercontent.com/anjing-le/ai-hub/traffic-data/traffic.json','/data/traffic.json'];
+    async function read(url) {
+      try {
+        const response = await fetch(url,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(8000)});
+        if (!response.ok) return false;
+        const payload = await response.json();
+        const data = payload?.encoding === 'base64' && typeof payload.content === 'string'
+          ? JSON.parse(atob(payload.content.replace(/\s/g,''))) : payload;
+        if (!validTraffic(data)) return false;
+        if (!snapshot || Date.parse(data.generatedAt)>=Date.parse(snapshot.generatedAt)) { snapshot=data; render(); }
+        return true;
+      } catch { return false; }
+    }
     try {
-      for (const url of urls) {
-        try {
-          const response = await fetch(url,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(8000)});
-          if (!response.ok) continue;
-          const data = await response.json();
-          if (!validTraffic(data)) continue;
-          if (!snapshot || Date.parse(data.generatedAt)>=Date.parse(snapshot.generatedAt)) snapshot=data;
-          break;
-        } catch { /* Keep a previously validated snapshot only until its expiry. */ }
-      }
+      // A real same-origin backup paints quickly while the latest snapshot loads.
+      const backup = read('/data/traffic.json');
+      for (const url of [
+        'https://raw.githubusercontent.com/anjing-le/ai-hub/traffic-data/traffic.json',
+        'https://api.github.com/repos/anjing-le/ai-hub/contents/traffic.json?ref=traffic-data'
+      ]) { if (await read(url)) break; }
+      await backup;
       render();
     } finally { loading=false; }
   }
+
   render();
   void refresh();
   setInterval(()=>{if(!document.hidden)render();},60000);
