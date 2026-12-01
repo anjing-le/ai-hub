@@ -507,3 +507,7 @@ a.extra-row:hover,a.extra-row:focus-visible{background:rgba(48,45,41,.055)}
 .extra-row.is-ranking-row{grid-template-columns:18px minmax(0,1fr) 86px}
 @container(max-width:285px){.podium-row{grid-template-columns:20px minmax(0,1fr)}.ranking-head{grid-template-columns:minmax(0,1fr)}}
 @media(min-width:861px) and (max-width:1120px){.podium-row{grid-template-columns:20px minmax(0,1fr)}.ranking-head{grid-template-columns:minmax(0,1fr)}}
+
+/* Verified news originals retain the paper palette; hover/focus reveal clickability. */
+a.status-hero-text.is-news{text-decoration:none}
+a.status-hero-text.is-news:hover,a.status-hero-text.is-news:focus-visible{text-decoration:underline;text-decoration-color:#b99040;text-underline-offset:4px}

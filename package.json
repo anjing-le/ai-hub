@@ -12,7 +12,10 @@
     "test:traffic": "node --test tests/traffic.test.mjs",
     "test:reset": "node --test tests/reset-status.test.mjs",
     "sync:llmstats": "NODE_USE_ENV_PROXY=1 node --no-warnings scripts/sync-llmstats.mjs",
-    "test:llmstats": "node --test tests/llmstats.test.mjs"
+    "test:llmstats": "node --test tests/llmstats.test.mjs",
+    "collect:sources": "NODE_USE_ENV_PROXY=1 node --no-warnings scripts/collect-sources.mjs",
+    "sync:all": "npm run sync:reset && npm run sync:aihot && npm run sync:llmstats && npm run collect:sources",
+    "test:curation": "node --test tests/curation.test.mjs"
   },
   "engines": {
     "node": ">=22"

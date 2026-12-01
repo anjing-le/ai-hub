@@ -65,3 +65,21 @@ try {
     assert.ok(track.items.every(i=>i.destinationUrl===null),'真实榜单条目当前不得外跳');
   }
 } catch(err) {if(err?.code!=='ENOENT')throw err;}
+
+const { primaryUrl } = await import('./lib/curation.mjs');
+try {
+  const curated = JSON.parse(await readFile('public/data/updates-curated.json','utf8'));
+  const destinations = JSON.parse(await readFile('public/data/news-destinations.json','utf8'));
+  assert.deepEqual(Object.keys(curated.tracks),['hot','models','products']);
+  const seen=new Set();
+  for(const track of Object.values(curated.tracks))for(const item of track.items){
+    assert.ok(!seen.has(item.id),'综合资讯不可重复ID');seen.add(item.id);
+    assert.ok(item.title&&item.evidence?.length);
+    assert.equal(item.destinationUrl,destinations.destinations[item.id]);
+    if(item.destinationUrl){assert.equal(primaryUrl(item.destinationUrl),item.destinationUrl);assert.ok(Object.values(destinations.checks).some(c=>c.verified&&c.finalUrl===item.destinationUrl));}
+    if(item.timePrecision==='issue_day')assert.equal(item.publishedAt,null,'刊载日不可伪造精确时间');
+  }
+  const rankings=JSON.parse(await readFile('public/data/rankings-curated.json','utf8'));
+  assert.deepEqual(rankings.tracks.map(t=>t.id),['coding','assistant','writing','image','video']);
+  for(const track of rankings.tracks){assert.ok(track.items.length>0&&track.items.length<=8);for(const item of track.items){assert.ok(!('score'in item));assert.equal(item.destinationUrl,null);assert.ok(item.evidence?.length);}}
+}catch(err){if(err?.code!=='ENOENT')throw err;}

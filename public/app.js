@@ -613,6 +613,14 @@ function renderResetUnified(container, isOpen) {
 }
 
 /* ================= AI 资讯 (news/updates) ================= */
+function newsElement(item, className, includeTitle = true) {
+  const raw = item.destinationUrl;
+  let url;
+  try { const parsed = new URL(raw); if (parsed.protocol === 'https:' && !parsed.username && !parsed.password) url = parsed.href; } catch {}
+  const node = el(url ? 'a' : 'span', className, includeTitle ? item.title : undefined);
+  if (url) { node.href = url; node.target = '_blank'; node.rel = 'noopener noreferrer'; }
+  return node;
+}
 function buildUpdatesZone(trackKey, track, daily, toneClass, nowMs, isOpen) {
   const zone = el('section', `reset-zone is-${toneClass}`);
   zone.setAttribute('aria-label', track.name);
@@ -635,7 +643,7 @@ function buildUpdatesZone(trackKey, track, daily, toneClass, nowMs, isOpen) {
   const heroLine = el('div', 'status-hero-line');
   heroLine.append(el('span', 'status-dot'));
   if (lead) {
-    const link = el('span', 'status-hero-text is-news', lead.title);
+    const link = newsElement(lead, 'status-hero-text is-news');
     link.dataset.newsId = lead.id;
     heroLine.append(link);
   } else {
@@ -650,7 +658,7 @@ function buildUpdatesZone(trackKey, track, daily, toneClass, nowMs, isOpen) {
     const timeLine = el('div', 'zone-fact-line news-time-line');
     timeLine.append(
       el('strong', 'news-time-relative', brief),
-      el('span', '', ` · ${formatMonthDayClock(leadTime)} (北京时间)`)
+      el('span', '', leadTime ? ` · ${formatMonthDayClock(leadTime)} (北京时间)` : (lead.dateLabel ? ` · ${lead.dateLabel.slice(5).replace('-', '/')} 刊载` : ''))
     );
     facts.append(timeLine);
   }
@@ -665,11 +673,11 @@ function buildUpdatesZone(trackKey, track, daily, toneClass, nowMs, isOpen) {
   const extraItems = items.length > 1 ? items.slice(1, 6) : items;
   extraItems.forEach((item, idx) => {
     const rankNum = items.length > 1 ? idx + 2 : idx + 1;
-    const row = el('div', 'extra-row');
+    const row = newsElement(item, 'extra-row', false);
     row.dataset.newsId = item.id;
     const ts = item.latestAt || item.publishedAt;
     const ago = formatBriefAgo(ts, nowMs);
-    const metaText = ago || '时间未知';
+    const metaText = ago || (item.dateLabel ? `${item.dateLabel.slice(5).replace('-', '/')} 刊载` : '时间未知');
     row.append(
       el('span', 'extra-rank', String(rankNum).padStart(2, '0')),
       el('span', 'extra-row-title', item.title),
@@ -889,7 +897,7 @@ async function loadAllSnapshots() {
   }
   if (!(updatesState.status === 'ready' && updatesState.data)) {
     tasks.push(
-      fetch('/data/updates.json', { headers: { Accept: 'application/json' } })
+      fetch('/data/updates-curated.json', { headers: { Accept: 'application/json' } })
         .then(r => { if (!r.ok) throw new Error(); return r.json(); })
         .then(json => {
           if (!json?.tracks) throw new Error();
@@ -901,7 +909,7 @@ async function loadAllSnapshots() {
   }
   if (!(rankingsState.status === 'ready' && rankingsState.data)) {
     tasks.push(
-      fetch('/data/rankings-llmstats.json', { headers: { Accept: 'application/json' } })
+      fetch('/data/rankings-curated.json', { headers: { Accept: 'application/json' } })
         .then(r => { if (!r.ok) throw new Error(); return r.json(); })
         .then(json => {
           if (!Array.isArray(json?.tracks)) throw new Error();

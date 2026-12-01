@@ -44,3 +44,12 @@
 已登记入口增至5个：Did Codex Reset、Agy Reset、AIHOT资讯、AIHOT榜单、LLM Stats。重置2、资讯1、榜单2；经验库四类仍为0。LLM Stats已按用户声明的作者授权接入五方向真实参考榜，Mock已关闭；内容条目仍无跳转。
 
 新增候选4个：TLDR AI、AIBase日报、EQ-Bench写作、SWE-bench。候选尚未启用，不混入已登记计数。完整入口、逐站核验与暂缓原因见 [本轮来源核验](source-review-2026-12-01.md)，机器候选表为public/data/source-candidates.json。
+
+## 2026-12-01 最新完整清单（9个入口）
+
+- 重置监控2：Did Codex Reset；Agy Reset。
+- AI资讯3：AIHOT资讯；TLDR AI归档；AIBase日报。
+- 排行榜4：AIHOT榜单；LLM Stats；EQ-Bench Creative Writing；SWE-bench。
+- 经验库：提示词0、Skill 0、工具0、开源项目0。
+
+以上均已完成本轮采集，综合快照已接入页面；未启用内容定时更新。图像与视频目前单来源；SWE与EQ属于不同方法的位置参考，不是评分合并。跳转只开放核验过的资讯原始出处，其余保持空。

@@ -36,3 +36,7 @@
 - 最新数据治理方案见 docs/data-maintenance.md；本轮仅设计与移除公开评分/评分条，未部署内容Agent定时任务。公开页面不代表无限复用许可；原站位置是内部权重，不等于事实认证。采集证据与唯一公开跳转分开，未核验URL保持null。跨机维护须核验依赖、登录、推送授权与系统调度，不声称clone即自动运行。
 
 - 2026-12-01 来源更新：用户声明LLM Stats为本人项目，授权复用且当前不要求页面署名回链。新增匿名单轮采集 scripts/sync-llmstats.mjs，写独立 rankings-llmstats.json，构建优先读取；RANKINGS_PREVIEW已关闭，五方向为真实单来源参考，不能称作多源综合结果。其余新候选见 docs/source-review-2026-12-01.md，未启用。旧Mock说明只作历史，不自动恢复。
+
+- 2026-12-01 最新授权覆盖旧的资讯禁外链规则：资讯优先跳转原作者、官方公告、原项目；仅使用采集后逐条HTTP核验的 destinationUrl，不以聚合站、短链或随意主页兜底。无法核验保持null、渲染普通文本。排行榜继续不跳转。
+- 当前正式登记9个来源；TLDR/AIBase/EQ-Bench/SWE-bench已完成单轮采集，不再是未接入候选。npm run sync:all 刷新原始快照后生成 updates-curated.json / rankings-curated.json，构建优先读取综合快照；该命令不是调度器，尚未部署内容定时任务。
+- 综合榜为编辑参考顺序，不是独立评测。位置融合方法与限制见 docs/data-maintenance.md 最新段落；不得把内部权重称作评分，不推断同名不同版本/配置完全等效。

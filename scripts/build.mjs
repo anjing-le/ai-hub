@@ -161,14 +161,18 @@ function buildPrerenderedUpdatesHtml(updatesData, buildMs) {
     const isFresh = ageHrs >= 0 && ageHrs <= 24;
     const heroTone = key === 'hot' ? (daily?.hasMajorNews || isFresh ? 'active' : 'idle') : (isFresh ? 'active' : 'idle');
 
+    let destination = null;
+    try { const u = new URL(lead?.destinationUrl); if (u.protocol === 'https:' && !u.username && !u.password) destination = u.href; } catch {}
+    const tag = destination ? 'a' : 'span';
+    const linkAttrs = destination ? ` href="${escapeHtml(destination)}" target="_blank" rel="noopener noreferrer"` : '';
     const heroInner = lead
-      ? `<span class="status-hero-text is-news" data-news-id="${escapeHtml(lead.id)}">${escapeHtml(lead.title)}</span>`
+      ? `<${tag} class="status-hero-text is-news" data-news-id="${escapeHtml(lead.id)}"${linkAttrs}>${escapeHtml(lead.title)}</${tag}>`
       : `<span class="status-hero-text is-news">暂无近期动态</span>`;
 
     let factsHtml = '';
     if (lead) {
       const brief = formatBriefAgo(leadTime, buildMs) || '近期';
-      factsHtml = `<div class="zone-facts"><div class="zone-fact-line news-time-line"><strong class="news-time-relative">${escapeHtml(brief)}</strong><span> · ${escapeHtml(formatMonthDayClock(leadTime))} (北京时间)</span></div></div>`;
+      factsHtml = `<div class="zone-facts"><div class="zone-fact-line news-time-line"><strong class="news-time-relative">${escapeHtml(brief)}</strong><span> · ${escapeHtml(leadTime ? `${formatMonthDayClock(leadTime)} (北京时间)` : (lead.dateLabel ? `${lead.dateLabel.slice(5).replace('-', '/')} 刊载` : '时间未知'))}</span></div></div>`;
     }
 
     return `<section class="reset-zone is-${tone}" aria-label="${escapeHtml(track.name)}">` +
@@ -280,8 +284,8 @@ let headersContent = await readFile('public/_headers', 'utf8');
 
 const bundle = {
   reset: await readJsonOptional('public/data/reset.json'),
-  updates: await readJsonOptional('public/data/updates.json'),
-  rankings: await readJsonOptional('public/data/rankings-llmstats.json') || await readJsonOptional('public/data/rankings.json')
+  updates: await readJsonOptional('public/data/updates-curated.json') || await readJsonOptional('public/data/updates.json'),
+  rankings: await readJsonOptional('public/data/rankings-curated.json') || await readJsonOptional('public/data/rankings-llmstats.json') || await readJsonOptional('public/data/rankings.json')
 };
 
 const prerendered = buildPrerenderedNewsHtml(bundle, Date.now());

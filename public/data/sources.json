@@ -14,7 +14,9 @@
       "id": "news/updates",
       "name": "AI 资讯",
       "sourceIds": [
-        "aihot-updates"
+        "aihot-updates",
+        "tldr-ai",
+        "aibase-daily"
       ]
     },
     {
@@ -22,7 +24,9 @@
       "name": "LLM 排行榜",
       "sourceIds": [
         "aihot-leaderboard",
-        "llmstats"
+        "llmstats",
+        "eqbench-writing",
+        "swebench"
       ]
     },
     {
@@ -115,6 +119,62 @@
       "verification": "http_page_verified",
       "limitations": "单来源参考排序，不冒充多源综合；推荐卡与正式榜表可能不同，仅取榜表或结构化记录；图像/视频仅取实际可用条目。尚未启用定时采集。",
       "reusePolicy": "用户于2026-12-01声明该站为本人项目并授权当前复用、无需页面署名回链；保留内部溯源，条目跳转保持空。",
+      "monitoringEnabled": false
+    },
+    {
+      "id": "tldr-ai",
+      "name": "TLDR AI",
+      "category": "news/updates",
+      "url": "https://tldr.tech/ai/archives",
+      "publisherType": "公开精选与评测参考",
+      "provides": "海外AI资讯与研究工具精选",
+      "method": "web",
+      "updateUrl": "https://tldr.tech/ai/archives",
+      "verification": "http_page_verified",
+      "limitations": "已完成匿名单轮采集；刊载日不冒充事件发生时间。榜单方法不同，只综合位置参考，不展示或平均评分；尚未启用定时。",
+      "reusePolicy": "只保存标题、日期、必要排名元数据与内部证据，不搬运摘要全文；原始出处单独核验，不回链聚合站。",
+      "monitoringEnabled": false
+    },
+    {
+      "id": "aibase-daily",
+      "name": "AIBase日报",
+      "category": "news/updates",
+      "url": "https://news.aibase.com/daily",
+      "publisherType": "公开精选与评测参考",
+      "provides": "中文AI热点与产品动态",
+      "method": "web",
+      "updateUrl": "https://news.aibase.com/daily",
+      "verification": "http_page_verified",
+      "limitations": "已完成匿名单轮采集；刊载日不冒充事件发生时间。榜单方法不同，只综合位置参考，不展示或平均评分；尚未启用定时。",
+      "reusePolicy": "只保存标题、日期、必要排名元数据与内部证据，不搬运摘要全文；原始出处单独核验，不回链聚合站。",
+      "monitoringEnabled": false
+    },
+    {
+      "id": "eqbench-writing",
+      "name": "EQ-Bench Creative Writing",
+      "category": "news/rankings",
+      "url": "https://eqbench.com/creative_writing",
+      "publisherType": "公开精选与评测参考",
+      "provides": "写作方向交叉参考",
+      "method": "github",
+      "updateUrl": "https://raw.githubusercontent.com/EQ-bench/EQ-bench-site/main/creative_writing.js",
+      "verification": "http_page_verified",
+      "limitations": "已完成匿名单轮采集；刊载日不冒充事件发生时间。榜单方法不同，只综合位置参考，不展示或平均评分；尚未启用定时。",
+      "reusePolicy": "只保存标题、日期、必要排名元数据与内部证据，不搬运摘要全文；原始出处单独核验，不回链聚合站。",
+      "monitoringEnabled": false
+    },
+    {
+      "id": "swebench",
+      "name": "SWE-bench",
+      "category": "news/rankings",
+      "url": "https://www.swebench.com/",
+      "publisherType": "公开精选与评测参考",
+      "provides": "编程方向交叉参考，需区分Agent与模型",
+      "method": "github",
+      "updateUrl": "https://raw.githubusercontent.com/swe-bench/swe-bench.github.io/master/data/leaderboards.json",
+      "verification": "http_page_verified",
+      "limitations": "已完成匿名单轮采集；刊载日不冒充事件发生时间。榜单方法不同，只综合位置参考，不展示或平均评分；尚未启用定时。",
+      "reusePolicy": "只保存标题、日期、必要排名元数据与内部证据，不搬运摘要全文；原始出处单独核验，不回链聚合站。",
       "monitoringEnabled": false
     }
   ],
