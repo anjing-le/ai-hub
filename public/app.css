@@ -455,3 +455,20 @@ a.extra-row:hover,a.extra-row:focus-visible{background:rgba(48,45,41,.055)}
 .reset-zone .zone-main>.reset-zone-head{margin-top:-4px;margin-left:-5px}
 
 .reset-zone .status-hero-text{font-variant-numeric:tabular-nums}
+
+/* Three creative disciplines share one quiet card and never mix their ranks. */
+.creative-main{display:flex;flex-direction:column;width:100%;min-width:0;gap:10px}
+.creative-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;flex:1;min-height:0}
+.creative-category{display:flex;flex-direction:column;min-width:0}
+.creative-category+.creative-category{border-left:1px solid #514d4017;padding-left:10px}
+.creative-heading{font:400 15px/1.4 var(--font-hand);text-align:center;color:#514d40}
+.creative-podium{display:flex;flex:1;flex-direction:column;justify-content:space-evenly;gap:8px;padding-top:6px}
+.creative-row{display:flex;align-items:center;gap:5px;min-width:0;min-height:26px}
+.creative-row .rank-medal-icon{width:20px;height:20px;flex:none}
+.creative-name{font-size:13px;line-height:1.4;overflow-wrap:anywhere;color:#575148}
+.creative-row.is-place-1 .creative-name{color:#b27c09;font-weight:600}
+.creative-row.is-empty .creative-name{color:#aaa18e;font-weight:400}
+.creative-row.is-empty .rank-medal-icon{opacity:.55}
+.ranking-pending-note{margin:auto;text-align:center;font:14px/1.5 var(--font-hand);color:#817b72}
+@container(max-width:285px){.creative-grid{gap:5px}.creative-category+.creative-category{padding-left:5px}.creative-row{gap:3px}.creative-row .rank-medal-icon{width:16px;height:16px}.creative-heading{font-size:14px}}
+@media(max-width:860px){.creative-grid{grid-template-columns:minmax(0,1fr);gap:14px}.creative-category{gap:7px}.creative-category+.creative-category{border-left:0;border-top:1px solid #514d4017;padding:12px 0 0}.creative-heading{text-align:left}.creative-podium{gap:9px;padding:0}.creative-name{font-size:14px}.ranking-pending{min-height:160px}}

@@ -1,3 +1,4 @@
+import { rankingTracks } from '../public/rankings-layout.js';
 import { deriveAlertState } from '../public/reset-status.js';
 import { mkdir, rm, cp, readFile, writeFile } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
@@ -220,7 +221,12 @@ function renderPricePairHtml(apiPrice) {
 
 function buildPrerenderedRankingsHtml(rankingsData) {
   if (!Array.isArray(rankingsData?.tracks)) return '';
-  const zonesHtml = rankingsData.tracks.map(track => {
+  const zonesHtml = rankingTracks(rankingsData).map(track => {
+    if (track.id === 'creative') {
+      const groups = track.groups.map(group => `<section class="creative-category"><h3 class="creative-heading">${escapeHtml(group.name)}</h3><div class="creative-podium">${[0,1,2].map(i=>`<div class="creative-row is-place-${i+1}${group.items[i] ? '' : ' is-empty'}">${renderRankIconHtml(i+1)}<span class="creative-name">${escapeHtml(group.items[i]?.name || '—')}</span></div>`).join('')}</div></section>`).join('');
+      return `<section class="reset-zone is-yolk creative-zone" aria-label="内容创作排行榜"><div class="creative-main"><div class="reset-zone-head"><span class="reset-product-name">内容创作</span></div><div class="creative-grid">${groups}</div></div></section>`;
+    }
+    if (!track.items.length) return `<section class="reset-zone is-${track.tone} ranking-pending"><div class="zone-main"><div class="reset-zone-head"><span class="reset-product-name">${escapeHtml(track.name)}</span></div><p class="ranking-pending-note">榜单待补充</p></div></section>`;
     const podiumItems = (track.items || []).slice(0, 3);
     const rowsHtml = podiumItems.map((m, idx) => {
       const place = idx + 1;
@@ -294,14 +300,15 @@ html = html.replace(
 );
 
 const immutableAssets = [];
-let resetStatusAsset;
-for (const file of ['reset-status.js', 'app.css', 'app.js', 'analytics.js', 'traffic.js']) {
+let resetStatusAsset, rankingsLayoutAsset;
+for (const file of ['reset-status.js', 'rankings-layout.js', 'app.css', 'app.js', 'analytics.js', 'traffic.js']) {
   let content = await readFile(`public/${file}`);
-  if (file === 'app.js') content = Buffer.from(content.toString().replace('./reset-status.js', `./${resetStatusAsset}`));
+  if (file === 'app.js') content = Buffer.from(content.toString().replace('./reset-status.js', `./${resetStatusAsset}`).replace('./rankings-layout.js', `./${rankingsLayoutAsset}`));
   const hash = createHash('sha256').update(content).digest('hex').slice(0, 12);
   const [name, extension] = file.split('.');
   const versioned = `${name}.${hash}.${extension}`;
   if (file === 'reset-status.js') resetStatusAsset = versioned;
+  if (file === 'rankings-layout.js') rankingsLayoutAsset = versioned;
   await writeFile(`dist/${versioned}`, content);
   await rm(`dist/${file}`);
   html = html.replaceAll(`/${file}`, `/${versioned}`);

@@ -1,3 +1,4 @@
+import { rankingTracks } from './rankings-layout.js';
 import { deriveAlertState } from './reset-status.js';
 const modules = {
   news: { name: '实时信息', items: [['reset', '重置监控', 'var(--yolk)'], ['updates', 'AI 资讯', 'var(--mist)'], ['rankings', 'LLM 排行榜', 'var(--lavender)']] },
@@ -800,6 +801,30 @@ function buildRankingsZone(track, isOpen) {
   return zone;
 }
 
+function buildCreativeZone(track) {
+  const zone = el('section', 'reset-zone is-yolk creative-zone');
+  zone.setAttribute('aria-label', '内容创作排行榜');
+  const main = el('div', 'creative-main');
+  const head = el('div', 'reset-zone-head');
+  head.append(el('span', 'reset-product-name', track.name));
+  const grid = el('div', 'creative-grid');
+  for (const group of track.groups) {
+    const column = el('section', 'creative-category');
+    const heading = el('h3', 'creative-heading', group.name);
+    column.append(heading);
+    const list = el('div', 'creative-podium');
+    for (let i=0;i<3;i++) {
+      const item = group.items[i];
+      const row = el('div', `creative-row is-place-${i+1}${item ? '' : ' is-empty'}`);
+      row.append(createRankIcon(i+1),el('span', 'creative-name', item?.name || '—'));
+      if (!item) row.setAttribute('aria-label', `${group.name}第${i+1}名待补充`);
+      list.append(row);
+    }
+    column.append(list);grid.append(column);
+  }
+  main.append(head,grid);zone.append(main);return zone;
+}
+
 function renderRankingsUnified(container, isOpen) {
   container.replaceChildren();
   const wrap = el('div', 'reset-summary');
@@ -819,8 +844,17 @@ function renderRankingsUnified(container, isOpen) {
   }
 
   const zonesWrap = el('div', 'reset-zones is-compact');
-  for (const track of rankingsState.data.tracks) {
-    zonesWrap.append(buildRankingsZone(track, isOpen));
+  for (const track of rankingTracks(rankingsState.data)) {
+    if (track.id === 'creative') zonesWrap.append(buildCreativeZone(track));
+    else if (track.items.length) zonesWrap.append(buildRankingsZone(track, isOpen));
+    else {
+      const zone = el('section', `reset-zone is-${track.tone} ranking-pending`);
+      const main = el('div', 'zone-main');
+      const head = el('div', 'reset-zone-head');
+      head.append(el('span', 'reset-product-name', track.name));
+      main.append(head,el('p', 'ranking-pending-note', '榜单待补充'));
+      zone.append(main);zonesWrap.append(zone);
+    }
   }
   wrap.append(zonesWrap);
   container.append(wrap);
