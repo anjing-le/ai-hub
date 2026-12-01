@@ -169,8 +169,7 @@ function buildPrerenderedUpdatesHtml(updatesData, buildMs) {
       const brief = formatBriefAgo(leadTime, buildMs);
       factsHtml =
         `<div class="zone-facts">` +
-        `<div class="zone-fact-line"><span class="zone-line-muted">日报：</span><span class="zone-line-body">${escapeHtml(daily?.headline || '暂无判词')}</span></div>` +
-        (lead ? `<div class="zone-fact-line"><span class="zone-line-muted">焦点：</span><strong class="zone-line-strong">${escapeHtml(String(lead.signalCount || 1))} 条信号</strong><span class="zone-line-muted">${brief ? ` · ${escapeHtml(brief)}` : ''} · ${escapeHtml(formatMonthDayClock(leadTime))} (北京时间)</span></div>` : '') +
+        (lead ? `<div class="zone-fact-line zone-line-muted">${brief ? `${escapeHtml(brief)} · ` : ''}${escapeHtml(formatMonthDayClock(leadTime))} (北京时间)</div>` : '') +
         `</div>`;
     } else if (lead) {
       const brief = formatBriefAgo(leadTime, buildMs) || '近期';

@@ -703,21 +703,12 @@ function buildUpdatesZone(trackKey, track, daily, toneClass, nowMs, isOpen) {
 
   const facts = el('div', 'zone-facts');
   if (trackKey === 'hot') {
-    const dailyLine = el('div', 'zone-fact-line');
-    dailyLine.append(
-      el('span', 'zone-line-muted', '日报：'),
-      el('span', 'zone-line-body', daily?.headline || '暂无判词')
-    );
-    const sigLine = el('div', 'zone-fact-line');
     if (lead) {
       const brief = formatBriefAgo(leadTime, nowMs);
-      sigLine.append(
-        el('span', 'zone-line-muted', '焦点：'),
-        el('strong', 'zone-line-strong', `${lead.signalCount || 1} 条信号`),
-        el('span', 'zone-line-muted', `${brief ? ` · ${brief}` : ''} · ${formatMonthDayClock(leadTime)} (北京时间)`)
-      );
+      const timeLine = el('div', 'zone-fact-line zone-line-muted');
+      timeLine.textContent = `${brief ? `${brief} · ` : ''}${formatMonthDayClock(leadTime)} (北京时间)`;
+      facts.append(timeLine);
     }
-    facts.append(dailyLine, sigLine);
   } else if (lead) {
     const brief = formatBriefAgo(leadTime, nowMs) || '近期';
     const timeLine = el('div', 'zone-fact-line');
