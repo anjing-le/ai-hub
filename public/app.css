@@ -472,3 +472,4 @@ a.extra-row:hover,a.extra-row:focus-visible{background:rgba(48,45,41,.055)}
 .ranking-pending-note{margin:auto;text-align:center;font:14px/1.5 var(--font-hand);color:#817b72}
 @container(max-width:285px){.creative-grid{gap:5px}.creative-category+.creative-category{padding-left:5px}.creative-row{gap:3px}.creative-row .rank-medal-icon{width:16px;height:16px}.creative-heading{font-size:14px}}
 @media(max-width:860px){.creative-grid{grid-template-columns:minmax(0,1fr);gap:14px}.creative-category{gap:7px}.creative-category+.creative-category{border-left:0;border-top:1px solid #514d4017;padding:12px 0 0}.creative-heading{text-align:left}.creative-podium{gap:9px;padding:0}.creative-name{font-size:14px}.ranking-pending{min-height:160px}}
+.traffic-freshness{margin-top:7px;font:12px/1.6 var(--font-ui);color:#817b72}

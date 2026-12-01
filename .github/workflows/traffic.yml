@@ -1,7 +1,9 @@
 name: Refresh public visit summary
 on:
   schedule:
-    - cron: '17 * * * *'
+    - cron: '17,47 * * * *'
+  push:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: write
@@ -20,7 +22,12 @@ jobs:
       - name: Read real Cloudflare hourly visits
         env:
           CF_WEB_ANALYTICS_TOKEN: ${{ secrets.CF_WEB_ANALYTICS_TOKEN }}
-        run: node scripts/sync-traffic.mjs
+        run: |
+          for attempt in 1 2 3; do
+            if node scripts/sync-traffic.mjs; then exit 0; fi
+            if [ "$attempt" -lt 3 ]; then sleep 10; fi
+          done
+          exit 1
       - name: Check aggregation and UI data rules
         run: node --test tests/traffic.test.mjs
       - name: Publish aggregate data without rebuilding Pages
