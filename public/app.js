@@ -262,12 +262,12 @@ function formatUpcomingEta(sched, nowMs) {
   if (!Number.isFinite(endMs)) return '已发布排期预告';
   const remainHrs = Math.max(1, Math.ceil((endMs - nowMs) / 3600000));
   if (sched.schedulePrecision === 'datetime' && sched.scheduleConstraint === 'deadline') {
-    return `${formatShortClock(win.endAt, nowMs)} 前（UTC+8 · 约 ${remainHrs} 小时内）`;
+    return `${formatShortClock(win.endAt, nowMs)} 前（北京时间 · 约 ${remainHrs} 小时内）`;
   }
   if (dateKeyInTz(win.startAt) === dateKeyInTz(nowMs) || remainHrs <= 24) {
-    return `预计今日内（${formatShortClock(win.endAt, nowMs)} 前 · UTC+8）`;
+    return `预计今日内（${formatShortClock(win.endAt, nowMs)} 前 · 北京时间）`;
   }
-  return `预计 ${formatShortClock(win.startAt, nowMs)} ～ ${formatShortClock(win.endAt, nowMs)}（UTC+8）`;
+  return `预计 ${formatShortClock(win.startAt, nowMs)} ～ ${formatShortClock(win.endAt, nowMs)}（北京时间）`;
 }
 
 function evaluateFreshness(data, nowMs) {
@@ -332,7 +332,7 @@ function createProductBrand(prod) {
   return brand;
 }
 
-// Compute 53-week calendar grid in Asia/Shanghai (UTC+8).
+// Compute 53-week calendar grid in Asia/Shanghai (北京时间).
 function buildHeatmapModel(prod, nowMs) {
   const TZ_OFFSET_MS = 8 * 3600000;
   const shiftedNow = new Date(nowMs + TZ_OFFSET_MS);
@@ -431,7 +431,7 @@ function renderExtraInspect(stripNode, prod, events, isComplementary, complement
     line.append(
       el('span', 'zone-line-muted', `${complementaryLabel}：`),
       el('strong', 'zone-line-strong', rel || ''),
-      el('span', 'zone-line-muted', `${rel ? ' · ' : ''}${formatSlashDateTime(primary.time)} (UTC+8)`)
+      el('span', 'zone-line-muted', `${rel ? ' · ' : ''}${formatSlashDateTime(primary.time)} (北京时间)`)
     );
     stripNode.append(line);
     return;
@@ -445,7 +445,7 @@ function renderExtraInspect(stripNode, prod, events, isComplementary, complement
   const line = el('div', 'zone-fact-line');
   line.append(
     el('span', 'zone-line-muted', '选中：'),
-    el('strong', 'zone-line-strong', `${formatSlashDateTime(primary.time)} (UTC+8)`),
+    el('strong', 'zone-line-strong', `${formatSlashDateTime(primary.time)} (北京时间)`),
     el('span', 'zone-line-muted', ` · ${scopeParts.join(' · ')}${extraCount}`)
   );
   stripNode.append(line);
@@ -477,7 +477,7 @@ function buildZoneMain(key, prod, st, nowMs) {
     timeLine.append(
       el('span', 'zone-line-muted', '上次：'),
       el('strong', 'zone-line-strong', rel || '已记录'),
-      el('span', 'zone-line-muted', ` · ${formatSlashDateTime(st.latest.time)} (UTC+8)`)
+      el('span', 'zone-line-muted', ` · ${formatSlashDateTime(st.latest.time)} (北京时间)`)
     );
 
     const modelLabel = key === 'agy' ? formatModelScope(st.latest.modelScope, st.latest.modelIds) : '';
@@ -701,7 +701,7 @@ function buildUpdatesZone(trackKey, track, daily, toneClass, nowMs, isOpen) {
       sigLine.append(
         el('span', 'zone-line-muted', '焦点：'),
         el('strong', 'zone-line-strong', `${lead.signalCount || 1} 条信号`),
-        el('span', 'zone-line-muted', `${brief ? ` · ${brief}` : ''} · ${formatMonthDayClock(leadTime)} (UTC+8)`)
+        el('span', 'zone-line-muted', `${brief ? ` · ${brief}` : ''} · ${formatMonthDayClock(leadTime)} (北京时间)`)
       );
     }
     facts.append(dailyLine, sigLine);
@@ -711,7 +711,7 @@ function buildUpdatesZone(trackKey, track, daily, toneClass, nowMs, isOpen) {
     timeLine.append(
       el('span', 'zone-line-muted', '最新：'),
       el('strong', 'zone-line-strong', brief),
-      el('span', 'zone-line-muted', ` · ${formatMonthDayClock(leadTime)} (UTC+8)`)
+      el('span', 'zone-line-muted', ` · ${formatMonthDayClock(leadTime)} (北京时间)`)
     );
     const srcLine = el('div', 'zone-fact-line');
     const sourceLabel = lead.sourceName || '公开信源';
@@ -1135,9 +1135,9 @@ document.addEventListener('keydown', event => {
 });
 
 
-// The two clocks share one device timestamp. Hidden tabs do not animate or tick.
+// Display the device timestamp in Beijing time. Hidden tabs do not tick.
 const clockRows = [...document.querySelectorAll('.clock-row')].map(row => {
-  const format = new Intl.DateTimeFormat('en-GB', {timeZone:row.dataset.zone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+  const format = new Intl.DateTimeFormat('en-GB', {timeZone:DISPLAY_TZ,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
   const digits = row.querySelector('.clock-digits');
   for (let i=0;i<8;i++) {
     const slot=document.createElement('span');
@@ -1158,8 +1158,8 @@ function updateWorldClocks(animate=true) {
     const date=`${parts.year}-${parts.month}-${parts.day}`;
     const dateNode=clock.row.querySelector('.clock-date');
     dateNode.textContent=`${parts.month}/${parts.day}`;dateNode.dateTime=date;dateNode.title=date;
-    clock.digits.dateTime=`${date}T${text}${clock.row.dataset.zone==='UTC'?'Z':'+08:00'}`;
-    clock.digits.setAttribute('aria-label',`${clock.row.dataset.zone==='UTC'?'UTC':'北京时间'} ${date} ${text}`);
+    clock.digits.dateTime=`${date}T${text}+08:00`;
+    clock.digits.setAttribute('aria-label',`北京时间 ${date} ${text}`);
     [...text].forEach((digit,i)=>{
       if(i===2||i===5||clock.previous[i]===digit)return;
       const slot=clock.digits.children[i];slot.replaceChildren();

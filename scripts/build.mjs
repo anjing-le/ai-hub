@@ -131,7 +131,7 @@ function buildPrerenderedResetHtml(resetData, buildMs) {
       const scopeStr = [formatResetType(latest.resetType), modelLabel, planLabel].filter(Boolean).join(' · ');
       factsHtml =
         `<div class="zone-facts">` +
-        `<div class="zone-fact-line"><span class="zone-line-muted">上次：</span><strong class="zone-line-strong">${escapeHtml(rel)}</strong><span class="zone-line-muted"> · ${escapeHtml(formatSlashDateTime(latest.time))} (UTC+8)</span></div>` +
+        `<div class="zone-fact-line"><span class="zone-line-muted">上次：</span><strong class="zone-line-strong">${escapeHtml(rel)}</strong><span class="zone-line-muted"> · ${escapeHtml(formatSlashDateTime(latest.time))} (北京时间)</span></div>` +
         `<div class="zone-fact-line"><span class="zone-line-muted">范围：</span><span class="zone-line-body">${escapeHtml(scopeStr)}</span></div>` +
         `</div>`;
     }
@@ -170,14 +170,14 @@ function buildPrerenderedUpdatesHtml(updatesData, buildMs) {
       factsHtml =
         `<div class="zone-facts">` +
         `<div class="zone-fact-line"><span class="zone-line-muted">日报：</span><span class="zone-line-body">${escapeHtml(daily?.headline || '暂无判词')}</span></div>` +
-        (lead ? `<div class="zone-fact-line"><span class="zone-line-muted">焦点：</span><strong class="zone-line-strong">${escapeHtml(String(lead.signalCount || 1))} 条信号</strong><span class="zone-line-muted">${brief ? ` · ${escapeHtml(brief)}` : ''} · ${escapeHtml(formatMonthDayClock(leadTime))} (UTC+8)</span></div>` : '') +
+        (lead ? `<div class="zone-fact-line"><span class="zone-line-muted">焦点：</span><strong class="zone-line-strong">${escapeHtml(String(lead.signalCount || 1))} 条信号</strong><span class="zone-line-muted">${brief ? ` · ${escapeHtml(brief)}` : ''} · ${escapeHtml(formatMonthDayClock(leadTime))} (北京时间)</span></div>` : '') +
         `</div>`;
     } else if (lead) {
       const brief = formatBriefAgo(leadTime, buildMs) || '近期';
       const src = lead.sourceName || '公开信源';
       factsHtml =
         `<div class="zone-facts">` +
-        `<div class="zone-fact-line"><span class="zone-line-muted">最新：</span><strong class="zone-line-strong">${escapeHtml(brief)}</strong><span class="zone-line-muted"> · ${escapeHtml(formatMonthDayClock(leadTime))} (UTC+8)</span></div>` +
+        `<div class="zone-fact-line"><span class="zone-line-muted">最新：</span><strong class="zone-line-strong">${escapeHtml(brief)}</strong><span class="zone-line-muted"> · ${escapeHtml(formatMonthDayClock(leadTime))} (北京时间)</span></div>` +
         `<div class="zone-fact-line"><span class="zone-line-muted">来源：</span><span class="zone-line-body">${escapeHtml(`${src} · 近7日精选 ${items.length} 条`)}</span></div>` +
         `</div>`;
     }
