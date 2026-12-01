@@ -41,4 +41,4 @@
 
 所有适用交互尊重 prefers-reduced-motion；检查窄屏、键盘、触屏与横向溢出。不添加演示内容或虚构状态。
 
-2026-12-01：浏览器标签页 favicon 使用用户提供的512×512金黄色星星原图（public/assets/brand/favicon-star-v1.png），不在页面新增Logo。网站新名称尚未选定，暂保留现有title。
+2026-12-01：浏览器标签页 favicon 使用用户提供的512×512金黄色星星原图（public/assets/brand/favicon-star-v1.png），不在页面新增Logo。网站名称现已确定为「安静のAI小星站」，标签页title与页面description同步使用该名称。
