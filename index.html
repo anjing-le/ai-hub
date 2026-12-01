@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="/app.css">
   <script type="module" src="/app.js"></script>
   <script type="module" src="/analytics.js"></script>
+  <script type="module" src="/traffic.js"></script>
 </head>
 <body>
   <main class="hub" data-module="news">
@@ -21,10 +22,22 @@
         <button id="tab-news" class="tab" role="tab" aria-selected="true" aria-controls="module-panel" data-module="news">实时信息</button>
         <button id="tab-library" class="tab" role="tab" aria-selected="false" aria-controls="module-panel" tabindex="-1" data-module="library">经验库</button>
       </div>
+      <div class="nav-status">
+        <div class="traffic-widget" data-heat="unavailable">
+          <button class="traffic-trigger" type="button" aria-label="访问概况，统计加载中" aria-expanded="false" aria-controls="traffic-card">
+            <svg class="traffic-flame" viewBox="0 0 26 30" fill="none" aria-hidden="true"><path class="flame-body" d="M14 2C15 8 21 9 22 16C23 23 19 28 13 28C6 28 2 23 3 17C3 13 6 10 8 8C8 12 9 13 10 13C14 10 11 7 14 2Z" stroke-linejoin="round"/><path class="flame-core" d="M14 14C14 18 18 19 17 22C17 25 15 26 13 26C10 26 8 24 9 21C9 19 11 17 12 17C12 20 14 18 14 14Z"/><path class="flame-sheen" d="M16 7C17 10 20 12 20 16" stroke-linecap="round"/></svg>
+          </button>
+          <section id="traffic-card" class="traffic-card" aria-label="访问概况" hidden>
+            <h2>访问概况 · 近24小时</h2>
+            <p class="traffic-count-line"><span>访问次数</span><strong class="traffic-count">—</strong></p>
+            <svg class="traffic-chart" viewBox="0 0 216 84" role="img" aria-label="每小时访问趋势" hidden><path class="traffic-trend-area"/><path class="traffic-trend-grain"/><path class="traffic-trend-line"/></svg>
+          </section>
+        </div>
       <aside class="world-clock" aria-label="当前时间，使用设备时钟">
         <div class="clock-row" data-zone="Asia/Shanghai"><span class="clock-zone">北京时间</span><time class="clock-date"></time><time class="clock-digits" aria-label="北京时间"></time></div>
         <div class="clock-row" data-zone="UTC"><span class="clock-zone">UTC</span><time class="clock-date"></time><time class="clock-digits" aria-label="UTC"></time></div>
       </aside>
+      </div>
     </nav>
     <div class="layout">
       <section id="module-panel" class="module-panel" role="tabpanel" aria-labelledby="tab-news" tabindex="-1"></section>

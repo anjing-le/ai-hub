@@ -1,0 +1,29 @@
+name: Refresh public visit summary
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: public-traffic-snapshot
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Read real Cloudflare hourly visits
+        env:
+          CF_WEB_ANALYTICS_TOKEN: ${{ secrets.CF_WEB_ANALYTICS_TOKEN }}
+        run: node scripts/sync-traffic.mjs
+      - name: Check aggregation and UI data rules
+        run: node --test tests/traffic.test.mjs
+      - name: Publish aggregate data without rebuilding Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/publish-traffic.mjs

@@ -29,3 +29,7 @@
 - https://developers.cloudflare.com/web-analytics/get-started/web-analytics-spa/
 - https://developers.cloudflare.com/web-analytics/data-metrics/high-level-metrics/
 - https://developers.cloudflare.com/web-analytics/faq/
+
+## 公开概况
+
+2026-12-01 增加时间左侧火苗：仅公开真实访问次数与24小时分时汇总，按最近24个完整小时统计。专用只读凭据放在仓库 Secret，由 GitHub Actions 每小时同步；数据走独立 traffic-data 分支，页面依然纯前端。实现与时效规则见 [traffic-widget.md](traffic-widget.md)。

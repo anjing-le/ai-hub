@@ -297,7 +297,7 @@ html = html.replace(
 );
 
 const immutableAssets = [];
-for (const file of ['app.css', 'app.js', 'analytics.js']) {
+for (const file of ['app.css', 'app.js', 'analytics.js', 'traffic.js']) {
   const content = await readFile(`public/${file}`);
   const hash = createHash('sha256').update(content).digest('hex').slice(0, 12);
   const [name, extension] = file.split('.');

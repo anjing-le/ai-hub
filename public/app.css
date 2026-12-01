@@ -390,3 +390,34 @@ button.hm-cell.is-selected{box-shadow:0 0 0 2px var(--ink)}
 @media(min-width:861px) and (max-width:1120px){.ranking-head{grid-template-columns:minmax(0,1fr)}}
 
 .podium-row.is-place-1 .podium-name,.podium-row.is-place-1 .podium-score,.podium-row.is-place-1 .price-pair{color:var(--rank-color)}
+
+/* A quiet crayon flame beside the clocks; only aggregate visits are public. */
+.nav-status{display:flex;align-items:center;gap:10px;margin-left:auto;flex:none}
+.traffic-widget{position:relative;--flame-fill:#dc9a50;--flame-stroke:#805432;flex:none}
+.traffic-trigger{display:grid;place-items:center;width:30px;height:34px;padding:3px;border:0;background:transparent;border-radius:8px;transition:transform .18s}
+.traffic-trigger:hover{transform:translateY(-1px)}
+.traffic-flame{display:block;width:21px;height:25px}
+.flame-body{fill:var(--flame-fill);stroke:var(--flame-stroke);stroke-width:1.6}
+.flame-core{fill:#f3d187;opacity:0}
+.flame-sheen{stroke:#fff3d4;stroke-width:1.3;opacity:0}
+[data-heat="quiet"]{--flame-fill:#ddcfad;--flame-stroke:#9c8e73}
+[data-heat="warm"]{--flame-fill:#df9642;--flame-stroke:#80512a}
+[data-heat="warm"] .flame-core{opacity:.85}
+[data-heat="high"]{--flame-fill:#e3a130;--flame-stroke:#865827}
+[data-heat="high"] .flame-core,[data-heat="high"] .flame-sheen{opacity:1}
+[data-heat="unavailable"]{--flame-fill:#ddd8ca;--flame-stroke:#a49b8b}
+.traffic-widget:has(.traffic-trigger[aria-expanded="true"])::after{content:"";position:absolute;top:100%;left:0;width:100%;height:14px}
+.traffic-card{position:absolute;right:0;top:calc(100% + 10px);z-index:50;width:min(230px,calc(100vw - 24px));padding:15px 14px 10px;border:1.5px solid #4d473b;border-radius:15px 18px 14px 17px;background:#fbfaf6 url('/assets/contact/wechat-paper-v1.png') center/cover;box-shadow:2px 3px 0 #4d473b}
+.traffic-card h2{font:400 14px/1.5 var(--font-hand);color:#514d40;white-space:nowrap}
+.traffic-count-line{display:flex;align-items:baseline;gap:12px;margin-top:9px;color:#625a4a;font-size:13px}
+.traffic-count{font:600 23px/1.2 var(--font-ui);font-variant-numeric:tabular-nums;color:#855c30}
+.traffic-chart{display:block;width:100%;height:auto;margin-top:9px;overflow:visible}
+.traffic-chart[hidden]{display:none}
+.traffic-trend-area{fill:#deb67a;opacity:.18;stroke:none}
+.traffic-trend-line{fill:none;stroke:#ab7136;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.traffic-trend-grain{fill:none;stroke:#e1b47b;stroke-width:4;stroke-linejoin:round;stroke-linecap:round;opacity:.3;stroke-dasharray:1 3}
+@media(max-width:560px){.nav-status{gap:7px}.traffic-card{right:-40px}.nav-status .world-clock{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.traffic-trigger{transition:none}}
+
+@media(max-width:560px){.nav-status{position:relative}.traffic-widget{position:static}.traffic-card{right:0;top:calc(100% + 10px)}}
+@media(prefers-reduced-motion:reduce){.traffic-trigger{transition:none}}
