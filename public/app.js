@@ -661,9 +661,6 @@ function buildUpdatesZone(trackKey, track, daily, toneClass, nowMs, isOpen) {
   extra.inert = !isOpen;
   extra.setAttribute('aria-hidden', String(!isOpen));
 
-  const extraHead = el('div', 'zone-extra-head');
-  extraHead.append(el('span', 'zone-extra-title', track.extraTitle || track.name));
-
   const list = el('div', 'extra-list');
   const extraItems = items.length > 1 ? items.slice(1, 6) : items;
   extraItems.forEach((item, idx) => {
@@ -681,7 +678,7 @@ function buildUpdatesZone(trackKey, track, daily, toneClass, nowMs, isOpen) {
     list.append(row);
   });
 
-  extra.append(extraHead, list);
+  extra.append(list);
   zone.append(main, extra);
   return zone;
 }
