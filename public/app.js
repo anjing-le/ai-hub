@@ -816,17 +816,18 @@ function buildRankingsZone(track, isOpen) {
   const moreItems = items.slice(3, 8);
 
   const main = el('div', 'zone-main');
-  const head = el('div', 'reset-zone-head');
+  const head = el('div', 'reset-zone-head ranking-head');
   head.append(
     el('span', 'reset-product-name', track.name),
-    el('span', 'zone-col-hint', '评分 · 输入/输出单价')
+    el('span', 'zone-col-hint rank-score-heading', '评分'),
+    el('span', 'zone-col-hint rank-price-heading', '输入/输出单价')
   );
   main.append(head);
 
   const podium = el('div', 'podium-list');
   podiumItems.forEach((m, idx) => {
     const place = idx + 1;
-    const row = extLink(m.canonicalUrl || track.sourceUrl, `podium-row${place === 1 ? ' is-top1' : ' is-runner'}`);
+    const row = extLink(m.canonicalUrl || track.sourceUrl, `podium-row is-place-${place}${place === 1 ? ' is-top1' : ' is-runner'}`);
     row.append(
       createRankIcon(place),
       el('span', 'podium-name', m.name),

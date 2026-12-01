@@ -227,7 +227,7 @@ function buildPrerenderedRankingsHtml(rankingsData) {
     const podiumItems = (track.items || []).slice(0, 3);
     const rowsHtml = podiumItems.map((m, idx) => {
       const place = idx + 1;
-      return `<a class="podium-row ${place === 1 ? 'is-top1' : 'is-runner'}" href="${escapeHtml(m.canonicalUrl || track.sourceUrl)}" target="_blank" rel="noopener noreferrer">` +
+      return `<a class="podium-row is-place-${place} ${place === 1 ? 'is-top1' : 'is-runner'}" href="${escapeHtml(m.canonicalUrl || track.sourceUrl)}" target="_blank" rel="noopener noreferrer">` +
         `${renderRankIconHtml(place)}` +
         `<span class="podium-name">${escapeHtml(m.name)}</span>` +
         `<span class="podium-score">${escapeHtml(`${m.score} 分`)}</span>` +
@@ -236,7 +236,7 @@ function buildPrerenderedRankingsHtml(rankingsData) {
 
     return `<section class="reset-zone is-${escapeHtml(track.tone || 'lavender')}" aria-label="${escapeHtml(track.name)}排行榜">` +
       `<div class="zone-main">` +
-      `<div class="reset-zone-head"><span class="reset-product-name">${escapeHtml(track.name)}</span><span class="zone-col-hint">评分 · 输入/输出单价</span></div>` +
+      `<div class="reset-zone-head ranking-head"><span class="reset-product-name">${escapeHtml(track.name)}</span><span class="zone-col-hint rank-score-heading">评分</span><span class="zone-col-hint rank-price-heading">输入/输出单价</span></div>` +
       `<div class="podium-list">${rowsHtml}</div></div></section>`;
   }).join('');
 
