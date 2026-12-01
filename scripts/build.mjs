@@ -166,18 +166,9 @@ function buildPrerenderedUpdatesHtml(updatesData, buildMs) {
       : `<span class="status-hero-text is-news">暂无近期动态</span>`;
 
     let factsHtml = '';
-    if (key === 'hot') {
-      const brief = formatBriefAgo(leadTime, buildMs);
-      factsHtml =
-        `<div class="zone-facts">` +
-        (lead ? `<div class="zone-fact-line zone-line-muted">${brief ? `${escapeHtml(brief)} · ` : ''}${escapeHtml(formatMonthDayClock(leadTime))} (北京时间)</div>` : '') +
-        `</div>`;
-    } else if (lead) {
+    if (lead) {
       const brief = formatBriefAgo(leadTime, buildMs) || '近期';
-      factsHtml =
-        `<div class="zone-facts">` +
-        `<div class="zone-fact-line"><span class="zone-line-muted">最新：</span><strong class="zone-line-strong">${escapeHtml(brief)}</strong><span class="zone-line-muted"> · ${escapeHtml(formatMonthDayClock(leadTime))} (北京时间)</span></div>` +
-        `</div>`;
+      factsHtml = `<div class="zone-facts"><div class="zone-fact-line news-time-line"><strong class="news-time-relative">${escapeHtml(brief)}</strong><span> · ${escapeHtml(formatMonthDayClock(leadTime))} (北京时间)</span></div></div>`;
     }
 
     return `<section class="reset-zone is-${tone}" aria-label="${escapeHtml(track.name)}">` +

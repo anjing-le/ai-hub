@@ -644,20 +644,12 @@ function buildUpdatesZone(trackKey, track, daily, toneClass, nowMs, isOpen) {
   main.append(hero);
 
   const facts = el('div', 'zone-facts');
-  if (trackKey === 'hot') {
-    if (lead) {
-      const brief = formatBriefAgo(leadTime, nowMs);
-      const timeLine = el('div', 'zone-fact-line zone-line-muted');
-      timeLine.textContent = `${brief ? `${brief} · ` : ''}${formatMonthDayClock(leadTime)} (北京时间)`;
-      facts.append(timeLine);
-    }
-  } else if (lead) {
+  if (lead) {
     const brief = formatBriefAgo(leadTime, nowMs) || '近期';
-    const timeLine = el('div', 'zone-fact-line');
+    const timeLine = el('div', 'zone-fact-line news-time-line');
     timeLine.append(
-      el('span', 'zone-line-muted', '最新：'),
-      el('strong', 'zone-line-strong', brief),
-      el('span', 'zone-line-muted', ` · ${formatMonthDayClock(leadTime)} (北京时间)`)
+      el('strong', 'news-time-relative', brief),
+      el('span', '', ` · ${formatMonthDayClock(leadTime)} (北京时间)`)
     );
     facts.append(timeLine);
   }
