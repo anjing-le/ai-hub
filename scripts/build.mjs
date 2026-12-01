@@ -173,11 +173,9 @@ function buildPrerenderedUpdatesHtml(updatesData, buildMs) {
         `</div>`;
     } else if (lead) {
       const brief = formatBriefAgo(leadTime, buildMs) || '近期';
-      const src = lead.sourceName || '公开信源';
       factsHtml =
         `<div class="zone-facts">` +
         `<div class="zone-fact-line"><span class="zone-line-muted">最新：</span><strong class="zone-line-strong">${escapeHtml(brief)}</strong><span class="zone-line-muted"> · ${escapeHtml(formatMonthDayClock(leadTime))} (北京时间)</span></div>` +
-        `<div class="zone-fact-line"><span class="zone-line-muted">来源：</span><span class="zone-line-body">${escapeHtml(`${src} · 近7日精选 ${items.length} 条`)}</span></div>` +
         `</div>`;
     }
 

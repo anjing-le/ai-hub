@@ -717,13 +717,7 @@ function buildUpdatesZone(trackKey, track, daily, toneClass, nowMs, isOpen) {
       el('strong', 'zone-line-strong', brief),
       el('span', 'zone-line-muted', ` · ${formatMonthDayClock(leadTime)} (北京时间)`)
     );
-    const srcLine = el('div', 'zone-fact-line');
-    const sourceLabel = lead.sourceName || '公开信源';
-    srcLine.append(
-      el('span', 'zone-line-muted', '来源：'),
-      el('span', 'zone-line-body', `${sourceLabel} · 近7日精选 ${items.length} 条`)
-    );
-    facts.append(timeLine, srcLine);
+    facts.append(timeLine);
   }
   main.append(facts);
 
