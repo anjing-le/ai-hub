@@ -192,3 +192,23 @@ Cloudflare Web Analytics是单独链路，保持现有GitHub Secret和Actions，
 这是用于试看的编辑参考榜，不能称作独立实测或统一基准：SWE-bench只取Verified下mini-SWE-agent、过滤warning，同模型不同配置只保留该来源最优记录，仍保留具体配置、版本和日期；该方法存在挑选最优配置偏差，所以降权，不能断言裸模型能力。EQ-Bench创意写作与LLM Stats写作口径不同，不等价于中文综合创作水平。来源缺少日期不能声称评测刚发生；抓取日期与评测日期分开。价格仅沿用已核验的来源记录，缺失不推测，不以SWE-bench任务成本冒充API单价。
 
 验证：`npm run test:curation`覆盖聚合站/危险URL拒绝、广告排除、日期精度、去重证据、评分剥离、SWE代理过滤与EQ不执行远端JS；再运行现有测试和build。发布核对正式build-info commit及综合快照中的真实内容，不以推送成功代替线上验收。
+
+## 最新覆盖：按专项主榜展示（2026-12-01）
+
+用户要求基于新核对的Artificial Analysis/Arena更新榜单。当前停止使用上一节的跨源倒数加权；旧方法只作历史，不再生成线上名次。
+
+|方向|明确主榜|口径|
+|---|---|---|
+|编程开发|Arena Coding Index|真实Agent编程任务；推理档位单独保留，初步结果存preliminary|
+|通用助理|Arena Text Overall|日常对话匿名偏好，不当作办公任务正确率|
+|写作|EQ-Bench Creative Writing v3|沿用最近一次已采集的Elo顺序；本轮未重新采集，检查时间保留旧值|
+|生图|AA-Image-T2I v2.1 Overall|文生图人工偏好|
+|生视频|AA-Video-T2V v2.1 Overall / With Audio|含音频文生视频偏好，不代表图生视频。图生视频另有独立榜，未混入此处|
+
+`config/ranking-primary-sources.json`是本轮人工核对的最小来源摘录，保存检查时间、来源URL、原榜日期及明确顺序；不是自动采集器。Arena两个页面标注2026-11-22，即使12月1日核对，也不得把原榜日期写成12月1日。AA页面没有明确原榜更新时间，字段保持null；不能推断为今天更新。AA Coding图表未获得可核验排行表，本轮编程使用Arena Coding，不能声称采用AA Coding。
+
+本轮Artificial Analysis和Arena仅人工核对快照，不配置轮询或API密钥，不把免费内部使用权限当成商业公开再分发授权。今后正式长期商业接入仍需确认授权；此次用户要求的页面数据试版不代表已解决长期自动更新授权。
+
+`npm run publish:rankings`按人工摘录重建`rankings-curated.json`，不重排、不投票加权、不按字母决定冠军；EQ使用最近已采集的记录。`collect:sources`也调用同一构建函数，未来刷新资讯/EQ时不能恢复旧的加权排序。重新构建只更新assembledAt，人工核对reviewedAt和原榜日期保持原值。
+
+编程与助理价格只从已有LLM Stats快照按显式型号映射取得，不作为排名依据；缺失则显示“—”，不从平均任务成本换算单价。不把同系列不同版本、Max/High等推理配置合并去重；AA不确定名次区间保留在rankRange中，页面仍只显示来源的点估计顺序，不承诺第一显著强于第二。写作名称只做明确可逆的排版规范化。

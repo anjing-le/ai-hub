@@ -26,7 +26,9 @@
         "aihot-leaderboard",
         "llmstats",
         "eqbench-writing",
-        "swebench"
+        "swebench",
+        "arena",
+        "artificial-analysis"
       ]
     },
     {
@@ -175,6 +177,34 @@
       "verification": "http_page_verified",
       "limitations": "已完成匿名单轮采集；刊载日不冒充事件发生时间。榜单方法不同，只综合位置参考，不展示或平均评分；尚未启用定时。",
       "reusePolicy": "只保存标题、日期、必要排名元数据与内部证据，不搬运摘要全文；原始出处单独核验，不回链聚合站。",
+      "monitoringEnabled": false
+    },
+    {
+      "id": "arena",
+      "name": "Arena",
+      "category": "news/rankings",
+      "url": "https://arena.ai/leaderboard/chat/text",
+      "publisherType": "专项评测与偏好榜",
+      "provides": "编程代理Coding Index与日常对话Text Overall人工核对快照",
+      "method": "web",
+      "updateUrl": "https://arena.ai/leaderboard/chat/text",
+      "verification": "web_read_verified",
+      "limitations": "仅当前人工核对快照，未启用自动抓取或定时更新；采集核对时间不代表原榜更新时间。",
+      "reusePolicy": "保留榜单口径与内部溯源，仅最小排名元数据；Arena自动访问受条款限制，AA免费API不含公开再分发权，持续商业接入另行确认。",
+      "monitoringEnabled": false
+    },
+    {
+      "id": "artificial-analysis",
+      "name": "Artificial Analysis",
+      "category": "news/rankings",
+      "url": "https://artificialanalysis.ai/",
+      "publisherType": "专项评测与偏好榜",
+      "provides": "AA文生图、文生视频专项公开排名人工核对快照",
+      "method": "web",
+      "updateUrl": "https://artificialanalysis.ai/",
+      "verification": "web_read_verified",
+      "limitations": "仅当前人工核对快照，未启用自动抓取或定时更新；采集核对时间不代表原榜更新时间。",
+      "reusePolicy": "保留榜单口径与内部溯源，仅最小排名元数据；Arena自动访问受条款限制，AA免费API不含公开再分发权，持续商业接入另行确认。",
       "monitoringEnabled": false
     }
   ],

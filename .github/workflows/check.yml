@@ -15,6 +15,7 @@ jobs:
           node-version: 22
       - run: npm run test:traffic
       - run: npm run test:reset
+      - run: npm run test:rankings
       - run: npm run test:curation
       - run: npm run test:llmstats
       - run: npm run build

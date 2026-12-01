@@ -1,0 +1,234 @@
+{
+  "version": 1,
+  "reviewedAt": "2026-12-01T14:02:01.309561Z",
+  "mode": "reviewed_public_pages",
+  "note": "User requested one reviewed update. No scheduled scraping or API redistribution integration has been enabled. Page dates and review dates are separate.",
+  "tracks": [
+    {
+      "id": "coding",
+      "name": "编程开发",
+      "sourceId": "arena",
+      "sourceUrl": "https://arena.ai/leaderboard/agent/code",
+      "sourceUpdatedOn": "2026-11-22",
+      "scope": "Arena Coding Index：代理真实编程任务表现；保留推理档位，初步结果另存标识。",
+      "items": [
+        {
+          "name": "Claude Fable 5.2 (Max)",
+          "priceModel": "Claude Fable 5.2"
+        },
+        {
+          "name": "Claude Opus 5.5 (Max)",
+          "priceModel": "Claude Opus 5.5"
+        },
+        {
+          "name": "Claude Sonnet 5.5 (Max)",
+          "priceModel": "Claude Sonnet 5.5"
+        },
+        {
+          "name": "Gemini 4 Neon (xHigh)",
+          "priceModel": "Gemini 4 Neon",
+          "preliminary": true
+        },
+        {
+          "name": "Claude Opus 5.5 (High)",
+          "priceModel": "Claude Opus 5.5"
+        },
+        {
+          "name": "GPT-6.2 Astra (Max)",
+          "priceModel": "GPT-6.2 Astra"
+        },
+        {
+          "name": "Gemini 4 Carbon (High)",
+          "priceModel": "Gemini 4 Carbon"
+        },
+        {
+          "name": "GPT-6 Astra (Max)",
+          "priceModel": "GPT-6 Astra"
+        }
+      ]
+    },
+    {
+      "id": "assistant",
+      "name": "通用助理",
+      "sourceId": "arena",
+      "sourceUrl": "https://arena.ai/leaderboard/chat/text",
+      "sourceUpdatedOn": "2026-11-22",
+      "scope": "Arena Text Overall：匿名对比投票的日常对话偏好；不等同办公或知识正确率。",
+      "items": [
+        {
+          "name": "Gemini 4 Carbon (High)",
+          "priceModel": "Gemini 4 Carbon"
+        },
+        {
+          "name": "Gemini 4 Argon (High)",
+          "priceModel": null
+        },
+        {
+          "name": "Gemini 4 Neon (xHigh)",
+          "priceModel": "Gemini 4 Neon"
+        },
+        {
+          "name": "Muse Wonder (Max)",
+          "priceModel": null
+        },
+        {
+          "name": "Claude Opus 5.5 (High)",
+          "priceModel": "Claude Opus 5.5"
+        },
+        {
+          "name": "Claude Fable 5 (High)",
+          "priceModel": null
+        },
+        {
+          "name": "Claude Opus 4.6 (High)",
+          "priceModel": null
+        },
+        {
+          "name": "Claude Fable 5.2 (Max)",
+          "priceModel": "Claude Fable 5.2"
+        }
+      ]
+    },
+    {
+      "id": "writing",
+      "name": "写作",
+      "sourceId": "eqbench-writing",
+      "sourceUrl": "https://eqbench.com/creative_writing",
+      "sourceUpdatedOn": null,
+      "scope": "EQ-Bench Creative Writing v3 Elo顺序：LLM裁判的创意写作专项，不代表中文通用写作。",
+      "snapshot": "eq"
+    },
+    {
+      "id": "image",
+      "name": "生图",
+      "sourceId": "artificial-analysis",
+      "sourceUrl": "https://artificialanalysis.ai/image/leaderboard/text-to-image",
+      "sourceUpdatedOn": null,
+      "scope": "AA-Image-T2I v2.1 Overall：文生图人工偏好顺序。",
+      "items": [
+        {
+          "name": "GPT Image 2.6 Sunburst (max)",
+          "rankRange": [
+            1,
+            1
+          ]
+        },
+        {
+          "name": "GPT Image 2.5 Sunburst (max)",
+          "rankRange": [
+            2,
+            4
+          ]
+        },
+        {
+          "name": "GPT Image 2.6 Flare (max)",
+          "rankRange": [
+            2,
+            4
+          ]
+        },
+        {
+          "name": "MAI-Image-2.7",
+          "rankRange": [
+            3,
+            5
+          ]
+        },
+        {
+          "name": "GPT Image 2.5 Flare (max)",
+          "rankRange": [
+            4,
+            5
+          ]
+        },
+        {
+          "name": "GPT Image 2 (high)",
+          "rankRange": [
+            6,
+            6
+          ]
+        },
+        {
+          "name": "Kling Image 4.0",
+          "rankRange": [
+            7,
+            9
+          ]
+        },
+        {
+          "name": "Nano Banana 2.1",
+          "rankRange": [
+            7,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "id": "video",
+      "name": "生视频",
+      "sourceId": "artificial-analysis",
+      "sourceUrl": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
+      "sourceUpdatedOn": null,
+      "scope": "AA-Video-T2V v2.1 Overall / With Audio：文生视频偏好，不能当图生视频总榜。名次置信区间重叠时不能声称确定胜出。",
+      "items": [
+        {
+          "name": "Wan 3.0",
+          "rankRange": [
+            1,
+            3
+          ]
+        },
+        {
+          "name": "Utopai X",
+          "rankRange": [
+            1,
+            3
+          ]
+        },
+        {
+          "name": "MiniMax H3 (768p)",
+          "rankRange": [
+            2,
+            5
+          ]
+        },
+        {
+          "name": "Hyperflow H3",
+          "rankRange": [
+            3,
+            9
+          ]
+        },
+        {
+          "name": "Dreamina Seedance 2.5",
+          "rankRange": [
+            3,
+            10
+          ]
+        },
+        {
+          "name": "Gemini Omni Flash 1.2",
+          "rankRange": [
+            4,
+            11
+          ]
+        },
+        {
+          "name": "FLUX 3 Max",
+          "rankRange": [
+            4,
+            12
+          ]
+        },
+        {
+          "name": "MAGI-2",
+          "rankRange": [
+            4,
+            12
+          ]
+        }
+      ]
+    }
+  ]
+}

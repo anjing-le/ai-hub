@@ -42,19 +42,21 @@
   ],
   "deferred": [
     {
-      "name": "Arena",
-      "url": "https://help.arena.ai/articles/5629909088-terms-of-use",
-      "reason": "公开条款限制自动访问和抓取"
-    },
-    {
-      "name": "Artificial Analysis",
-      "url": "https://artificialanalysis.ai/data-api/docs/reference",
-      "reason": "正式数据API需要密钥，商业再分发路径另行确认"
-    },
-    {
       "name": "LiveBench",
       "url": "https://livebench.ai/",
       "reason": "匿名文本读取仅得到JS壳，数据与复用入口尚未完成核验"
+    }
+  ],
+  "manualReferences": [
+    {
+      "id": "arena",
+      "status": "reviewed_snapshot_only",
+      "automaticCollectionEnabled": false
+    },
+    {
+      "id": "artificial-analysis",
+      "status": "reviewed_snapshot_only",
+      "automaticCollectionEnabled": false
     }
   ]
 }

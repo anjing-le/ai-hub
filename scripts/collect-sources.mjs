@@ -1,8 +1,9 @@
+import {buildPrimaryRankings} from './lib/primary-rankings.mjs';
 import { readFile,writeFile,mkdir,rename } from 'node:fs/promises';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { createHash } from 'node:crypto';
-import { text,cleanUrl,primaryUrl,parseTldr,parseAibase,parseEq,parseSwe,combineRanks } from './lib/curation.mjs';
+import { text,cleanUrl,primaryUrl,parseTldr,parseAibase,parseEq,parseSwe } from './lib/curation.mjs';
 const exec=promisify(execFile),now=new Date().toISOString();
 const read=async p=>JSON.parse(await readFile(p,'utf8'));
 async function fetchPage(url){const {stdout}=await exec('curl',['-fsSL','--compressed','--max-time','30','--max-redirs','4','--proto','=https','--proto-redir','=https',url],{maxBuffer:24*1024*1024});return stdout;}
@@ -84,13 +85,7 @@ for(const [id,group]of Object.entries(base.tracks)){
  const items=selected.map(({editorialWeight,track,...x})=>x);
  tracks[id]={...group,totalCount:all.filter(x=>x.track===id).length,items};
 }
-const board={version:1,dataMode:'rank_position_reference',syncedAt:now,displayTimeZone:'Asia/Shanghai',method:'Weighted reciprocal source rank; not benchmark scores or independently measured quality',limitations:['SWE-bench mini-SWE-agent reference uses varying model configurations; low weight 0.25, configuration retained.','Writing benchmarks measure different writing tasks; blended positions are editorial reference, not a benchmark score.','No fuzzy version matching; prices unavailable in a source remain null.'],tracks:llm.tracks.map(t=>{
- const lists=[{items:t.items,sourceId:'llmstats',weight:1}];
- if(t.id==='coding'){lists.push({items:aihot.tracks.find(x=>x.id==='coding').items,sourceId:'aihot-leaderboard',weight:1},{items:swe,sourceId:'swebench',weight:.25});}
- if(t.id==='assistant')lists.push({items:aihot.tracks.find(x=>x.id==='professional').items,sourceId:'aihot-leaderboard',weight:.65});
- if(t.id==='writing')lists.push({items:eq,sourceId:'eqbench-writing',weight:1});
- return {...t,sourceId:'combined-reference',items:combineRanks(lists)};
-})};
+const board=buildPrimaryRankings(await read('config/ranking-primary-sources.json'),{eq,eqCheckedAt:evidence['eqbench-writing'].retrievedAt,prices:llm},now);
 const output={
  'public/data/updates-curated.json':{...base,syncedAt:now,sourceId:'curated',sourceIds:['aihot-updates','tldr-ai','aibase-daily'],tracks},
  'public/data/news-destinations.json':{version:1,updatedAt:now,destinations,checks},

@@ -40,3 +40,5 @@
 - 2026-12-01 最新授权覆盖旧的资讯禁外链规则：资讯优先跳转原作者、官方公告、原项目；仅使用采集后逐条HTTP核验的 destinationUrl，不以聚合站、短链或随意主页兜底。无法核验保持null、渲染普通文本。排行榜继续不跳转。
 - 当前正式登记9个来源；TLDR/AIBase/EQ-Bench/SWE-bench已完成单轮采集，不再是未接入候选。npm run sync:all 刷新原始快照后生成 updates-curated.json / rankings-curated.json，构建优先读取综合快照；该命令不是调度器，尚未部署内容定时任务。
 - 综合榜为编辑参考顺序，不是独立评测。位置融合方法与限制见 docs/data-maintenance.md 最新段落；不得把内部权重称作评分，不推断同名不同版本/配置完全等效。
+
+- 2026-12-01 排行榜最新规则覆盖此前综合加权：按 config/ranking-primary-sources.json 的明确主榜顺序展示；编程Arena Coding、助理Arena Text、写作EQ、图像与文生视频AA。scripts/lib/primary-rankings.mjs为唯一发布构建逻辑，collect:sources不可恢复旧加权。AA/Arena仅本轮人工核对参考，未开自动采集，原榜更新时间与检查时间分开保留。最新清单11入口，其中AA/Arena为人工参考。
