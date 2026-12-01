@@ -782,19 +782,19 @@ function buildCreativeZone(track, isOpen) {
   track.groups.forEach(group => {
     const lane = el('div', 'creative-lane');
     lane.append(el('span', 'creative-lane-label', group.name));
-    group.items.slice(0, 3).forEach((item, i) => {
-      const place = i + 1;
-      const cell = el('div', `creative-cell is-place-${place}`);
-      cell.append(createRankIcon(place), el('span', 'creative-name', item.name));
+    const top1 = group.items[0];
+    if (top1) {
+      const cell = el('div', 'creative-cell is-place-1');
+      cell.append(createRankIcon(1), el('span', 'creative-name', top1.name));
       lane.append(cell);
-    });
+    }
     mainRows.append(lane);
   });
 
   main.append(head, mainRows);
   zone.append(main);
 
-  const maxExtra = Math.max(0, ...track.groups.map(g => Math.min(5, Math.max(0, g.items.length - 3))));
+  const maxExtra = Math.max(0, ...track.groups.map(g => Math.min(2, Math.max(0, g.items.length - 1))));
   if (maxExtra > 0) {
     const extra = el('div', 'zone-extra creative-extra');
     extra.inert = !isOpen;
@@ -805,16 +805,16 @@ function buildCreativeZone(track, isOpen) {
     spacer.append(el('span', 'reset-product-name', track.name));
 
     const moreRows = el('div', 'creative-rows is-more');
-    moreRows.style.setProperty('--creative-more-cols', String(Math.max(3, maxExtra)));
+    moreRows.style.setProperty('--creative-more-cols', String(Math.max(2, maxExtra)));
     track.groups.forEach(group => {
-      const moreItems = group.items.slice(3, 8);
+      const moreItems = group.items.slice(1, 3);
       const lane = el('div', `creative-lane is-more${moreItems.length ? '' : ' is-empty-lane'}`);
       const mobileLbl = el('span', 'creative-lane-label creative-mobile-label', group.name);
       lane.append(mobileLbl);
       moreItems.forEach((item, i) => {
-        const rank = i + 4;
-        const cell = el('div', `creative-cell is-more is-place-${rank}`);
-        cell.append(el('span', 'creative-rank', String(rank).padStart(2, '0')), el('span', 'creative-name', item.name));
+        const place = i + 2;
+        const cell = el('div', `creative-cell is-more is-place-${place}`);
+        cell.append(createRankIcon(place), el('span', 'creative-name', item.name));
         lane.append(cell);
       });
       moreRows.append(lane);

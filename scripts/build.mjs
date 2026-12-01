@@ -215,10 +215,11 @@ function buildPrerenderedRankingsHtml(rankingsData) {
   const zonesHtml = rankingTracks(rankingsData).map(track => {
     if (track.id === 'creative') {
       const lanes = track.groups.map(group => {
-        const cells = group.items.slice(0, 3).map((item, i) =>
-          `<div class="creative-cell is-place-${i + 1}">${renderRankIconHtml(i + 1)}<span class="creative-name">${escapeHtml(item.name)}</span></div>`
-        ).join('');
-        return `<div class="creative-lane"><span class="creative-lane-label">${escapeHtml(group.name)}</span>${cells}</div>`;
+        const top1 = group.items[0];
+        const cell = top1
+          ? `<div class="creative-cell is-place-1">${renderRankIconHtml(1)}<span class="creative-name">${escapeHtml(top1.name)}</span></div>`
+          : '';
+        return `<div class="creative-lane"><span class="creative-lane-label">${escapeHtml(group.name)}</span>${cell}</div>`;
       }).join('');
       return `<section class="reset-zone is-yolk creative-zone" aria-label="内容创作排行榜"><div class="zone-main creative-main"><div class="reset-zone-head"><span class="reset-product-name">内容创作${track.mock ? ' · Mock' : ''}</span></div><div class="creative-rows">${lanes}</div></div></section>`;
     }
