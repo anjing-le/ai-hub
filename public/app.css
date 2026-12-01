@@ -433,3 +433,23 @@ button.hm-cell.is-selected{box-shadow:0 0 0 2px var(--ink)}
   html,body{cursor:url('/assets/cursors/richfree-cursor-20.png') 0 0,auto}
   :is(a[href],button,[role="button"],[role="tab"],summary):not(:disabled):not([aria-disabled="true"]){cursor:url('/assets/cursors/richfree-pointer-20.png') 7 3,pointer}
 }
+
+/* Small paper tabs keep card labels in the upper-left corner. */
+.reset-zone{--label-wash:#e4d3a1}
+.reset-zone:is(.is-agy,.is-mist){--label-wash:#cbdbe3}
+.reset-zone.is-peach{--label-wash:#efcdbb}
+.reset-zone.is-sage{--label-wash:#ced8bd}
+.reset-zone.is-lavender{--label-wash:#d9cde4}
+.reset-zone .reset-product-name{
+  position:relative;isolation:isolate;display:inline-flex;align-items:center;
+  width:fit-content;max-width:100%;padding:4px 9px;
+  font-size:14px;line-height:1.25;letter-spacing:.02em;white-space:nowrap;
+}
+.reset-zone .reset-product-name::before{
+  content:"";position:absolute;inset:0;z-index:-1;background:var(--label-wash);opacity:.75;
+  clip-path:polygon(2% 7%,28% 3%,52% 7%,77% 2%,98% 6%,100% 46%,97% 94%,72% 98%,47% 94%,20% 99%,1% 92%,0 47%);
+}
+.reset-zone .reset-zone-head{align-items:center}
+.reset-zone .product-brand{gap:5px}
+.reset-zone .product-brand-icon{width:24px;height:24px}
+.reset-zone .zone-main>.reset-zone-head{margin-top:-4px;margin-left:-5px}
