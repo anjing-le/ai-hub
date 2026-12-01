@@ -751,7 +751,7 @@ function buildRankingsZone(track, isOpen) {
   main.append(podium);
 
   // Right-side revealed #4..#8 models ("展开更多")
-  const extra = el('div', 'zone-extra');
+  const extra = el('div', 'zone-extra ranking-extra');
   extra.inert = !isOpen;
   extra.setAttribute('aria-hidden', String(!isOpen));
 
