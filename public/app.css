@@ -440,7 +440,7 @@ button.hm-cell.is-selected{box-shadow:0 0 0 2px var(--ink)}
 .reset-zone.is-peach{--label-wash:#efcdbb}
 .reset-zone.is-sage{--label-wash:#ced8bd}
 .reset-zone.is-lavender{--label-wash:#d9cde4}
-.reset-zone .reset-product-name{
+.reset-zones .reset-zone .reset-product-name{
   position:relative;isolation:isolate;display:inline-flex;align-items:center;
   width:fit-content;max-width:100%;padding:4px 9px;
   font-size:14px;line-height:1.25;letter-spacing:.02em;white-space:nowrap;
