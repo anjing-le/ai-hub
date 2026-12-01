@@ -66,3 +66,7 @@
 ## 2026-12-01 调度状态更新（清单仍为11入口）
 
 资讯3源（AIHOT资讯、TLDR AI、AIBase）已配置本机Codex每小时维护，尚待首次定时触发验证；来源更新频率各异，不承诺每小时有新消息。重置2源（Did Codex Reset、Agy Reset）与排行榜6源（AIHOT榜单、LLM Stats、EQ-Bench、SWE-bench、Artificial Analysis、Arena）本次未新增定时任务，AA/Arena仍为人工参考。经验库各栏均0。自动配置与来源授权、内容实际更新是不同状态。
+
+## 常开电脑执行方式
+
+清单仍为11个来源入口，不新增来源。统一频次见config/maintenance.json，跨机执行见docs/executor-handoff.md，启动提示词见docs/new-machine-prompt.md。开发机旧小时任务已暂停；新电脑创建调度后才有新的执行端，当前不能宣称新电脑已开始运行。AA/Arena自动采集仍关闭。

@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "revision": "2026-12-01.1",
+  "enabled": true,
+  "tickMinutes": 5,
+  "timeZone": "Asia/Shanghai",
+  "branch": "main",
+  "remote": "origin",
+  "siteUrl": "https://ai-hub.anjing.cc/",
+  "configCheckEveryTicks": 1,
+  "retryMinutes": 15,
+  "maxBackoffMinutes": 120,
+  "publishOnlyOnContentChange": true,
+  "jobs": [
+    {
+      "id": "news",
+      "enabled": true,
+      "intervalMinutes": 15,
+      "commands": [
+        "npm run sync:news"
+      ],
+      "checks": [
+        "npm run test:news",
+        "npm run test:curation"
+      ],
+      "outputs": [
+        "public/data/updates.json",
+        "public/data/updates-curated.json",
+        "public/data/news-destinations.json",
+        "public/data/source-collection.json",
+        "public/data/rankings.json"
+      ],
+      "notes": "只维护已登记资讯源；原文24小时优先、48小时补充；信号时间不冒充发布时间"
+    },
+    {
+      "id": "reset",
+      "enabled": true,
+      "intervalMinutes": 15,
+      "commands": [
+        "npm run sync:reset"
+      ],
+      "checks": [
+        "npm run test:reset"
+      ],
+      "outputs": [
+        "public/data/reset.json"
+      ],
+      "notes": "当前命令包含历史核对，先每15分钟运行；将来改为增量接口后可在这里降为5分钟"
+    },
+    {
+      "id": "ranking-references",
+      "enabled": true,
+      "intervalMinutes": 360,
+      "commands": [
+        "npm run sync:llmstats",
+        "npm run collect:sources",
+        "npm run publish:rankings"
+      ],
+      "checks": [
+        "npm run test:llmstats",
+        "npm run test:rankings",
+        "npm run test:curation",
+        "npm run test:news"
+      ],
+      "outputs": [
+        "public/data/rankings-llmstats.json",
+        "public/data/rankings-curated.json",
+        "public/data/source-collection.json",
+        "public/data/updates-curated.json",
+        "public/data/news-destinations.json"
+      ],
+      "notes": "刷新可采集的参考、EQ写作与价格；不擅自改AA/Arena人工摘录，不恢复跨来源加权"
+    },
+    {
+      "id": "restricted-leaderboards",
+      "enabled": false,
+      "intervalMinutes": 1440,
+      "commands": [],
+      "checks": [],
+      "outputs": [],
+      "notes": "AA/Arena当前为人工核对参考，持续自动采集及公开再分发接入未解决；禁止把本地重建当成原榜已更新"
+    }
+  ],
+  "healthPublishMinutes": 180
+}

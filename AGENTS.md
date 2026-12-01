@@ -44,3 +44,5 @@
 - 2026-12-01 排行榜最新规则覆盖此前综合加权：按 config/ranking-primary-sources.json 的明确主榜顺序展示；编程Arena Coding、助理Arena Text、写作EQ、图像与文生视频AA。scripts/lib/primary-rankings.mjs为唯一发布构建逻辑，collect:sources不可恢复旧加权。AA/Arena仅本轮人工核对参考，未开自动采集，原榜更新时间与检查时间分开保留。最新清单11入口，其中AA/Arena为人工参考。
 
 - 2026-12-01 资讯最新维护：已创建本机Codex每小时heartbeat（ai），只维护AIHOT/TLDR/AIBase；配置ACTIVE不等于首次定时执行已验收。命令npm run sync:news，NEWS_ONLY不改排行榜。原文24小时内优先，48小时补充，不够不凑。聚合信号时间不等于发布时间，未知原文日期显示“收录”；不使用旧项目仓库提交日冒充发布。来源失败保留原时间，记录failures。只在实际内容改变时提交发布，避免时间戳空提交。换机需要在目标机重建任务与推送授权。
+
+- 最新跨机约定：本开发会话是设计/代码/规则维护端；常开电脑Codex是执行端。唯一频次参数为config/maintenance.json；每5分钟fast-forward同步main、读参数并执行到期任务，不等于每5分钟全抓。执行步骤见docs/executor-handoff.md。执行端只能按outputs白名单提交数据，不自行改页面、脚本、规则或新增来源。旧本机小时任务迁移时暂停，避免双写。调度器与本机状态不随clone自动安装；需在目标电脑创建并验收首次定时触发。
