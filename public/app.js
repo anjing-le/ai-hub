@@ -793,33 +793,55 @@ function buildRankingsZone(track, isOpen) {
 function buildCreativeZone(track, isOpen) {
   const zone = el('section', 'reset-zone is-yolk creative-zone');
   zone.setAttribute('aria-label', '内容创作排行榜');
+
   const main = el('div', 'zone-main creative-main');
   const head = el('div', 'reset-zone-head');
   head.append(el('span', 'reset-product-name', track.name + (track.mock ? ' · Mock' : '')));
-  const makeGrid = (more) => {
-    const grid = el('div', `creative-grid${more ? ' creative-more-grid' : ''}`);
-    track.groups.forEach((group,index) => {
-      const items = more ? group.items.slice(3,8) : group.items.slice(0,3);
-      if (!items.length) return;
-      const column = el('section', 'creative-category');
-      column.style.gridColumn = String(index+1);
-      column.append(el('h3', 'creative-heading', group.name));
-      const list = el('div', 'creative-podium');
-      items.forEach((item,i) => {
-        const rank = i+(more ? 4 : 1);
-        const row = el('div', `creative-row is-place-${rank}`);
-        row.append(more ? el('span','creative-rank',String(rank).padStart(2,'0')) : createRankIcon(rank),el('span','creative-name',item.name));
-        list.append(row);
-      });
-      column.append(list);grid.append(column);
+
+  const mainRows = el('div', 'creative-rows');
+  track.groups.forEach(group => {
+    const lane = el('div', 'creative-lane');
+    lane.append(el('span', 'creative-lane-label', group.name));
+    group.items.slice(0, 3).forEach((item, i) => {
+      const place = i + 1;
+      const cell = el('div', `creative-cell is-place-${place}`);
+      cell.append(createRankIcon(place), el('span', 'creative-name', item.name));
+      lane.append(cell);
     });
-    return grid;
-  };
-  main.append(head,makeGrid(false));zone.append(main);
-  if (track.groups.some(group=>group.items.length>3)) {
-    const extra=el('div','zone-extra creative-extra');
-    extra.inert=!isOpen;extra.setAttribute('aria-hidden',String(!isOpen));
-    extra.append(makeGrid(true));zone.append(extra);
+    mainRows.append(lane);
+  });
+
+  main.append(head, mainRows);
+  zone.append(main);
+
+  const maxExtra = Math.max(0, ...track.groups.map(g => Math.min(5, Math.max(0, g.items.length - 3))));
+  if (maxExtra > 0) {
+    const extra = el('div', 'zone-extra creative-extra');
+    extra.inert = !isOpen;
+    extra.setAttribute('aria-hidden', String(!isOpen));
+
+    const spacer = el('div', 'reset-zone-head creative-extra-spacer');
+    spacer.setAttribute('aria-hidden', 'true');
+    spacer.append(el('span', 'reset-product-name', track.name));
+
+    const moreRows = el('div', 'creative-rows is-more');
+    moreRows.style.setProperty('--creative-more-cols', String(Math.max(3, maxExtra)));
+    track.groups.forEach(group => {
+      const moreItems = group.items.slice(3, 8);
+      const lane = el('div', `creative-lane is-more${moreItems.length ? '' : ' is-empty-lane'}`);
+      const mobileLbl = el('span', 'creative-lane-label creative-mobile-label', group.name);
+      lane.append(mobileLbl);
+      moreItems.forEach((item, i) => {
+        const rank = i + 4;
+        const cell = el('div', `creative-cell is-more is-place-${rank}`);
+        cell.append(el('span', 'creative-rank', String(rank).padStart(2, '0')), el('span', 'creative-name', item.name));
+        lane.append(cell);
+      });
+      moreRows.append(lane);
+    });
+
+    extra.append(spacer, moreRows);
+    zone.append(extra);
   }
   return zone;
 }
