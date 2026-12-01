@@ -34,3 +34,5 @@
 - 资讯条目补充信息仅展示时间，不展示信号数量、来源名称等。每条以 data-news-id 关联唯一目标预留表 public/data/news-destinations.json，当前目标全为 null；暂不渲染链接。用户之后提供唯一可靠来源时再接入，不自动使用抓取数据里的原站、聚合站或 canonical 地址。
 
 - 最新数据治理方案见 docs/data-maintenance.md；本轮仅设计与移除公开评分/评分条，未部署内容Agent定时任务。公开页面不代表无限复用许可；原站位置是内部权重，不等于事实认证。采集证据与唯一公开跳转分开，未核验URL保持null。跨机维护须核验依赖、登录、推送授权与系统调度，不声称clone即自动运行。
+
+- 2026-12-01 来源更新：用户声明LLM Stats为本人项目，授权复用且当前不要求页面署名回链。新增匿名单轮采集 scripts/sync-llmstats.mjs，写独立 rankings-llmstats.json，构建优先读取；RANKINGS_PREVIEW已关闭，五方向为真实单来源参考，不能称作多源综合结果。其余新候选见 docs/source-review-2026-12-01.md，未启用。旧Mock说明只作历史，不自动恢复。

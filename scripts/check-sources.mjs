@@ -54,3 +54,14 @@ try {
   if (err?.code !== 'ENOENT') throw err;
 }
 console.log(`Source registry valid: ${ids.size} sources / ${data.categories.length} categories`);
+try {
+  const board = JSON.parse(await readFile('public/data/rankings-llmstats.json','utf8'));
+  assert.equal(board.version,1);
+  assert.equal(board.sourceId,'llmstats');
+  assert.deepEqual(board.tracks.map(t=>t.id),['coding','assistant','writing','image','video']);
+  for (const track of board.tracks) {
+    assert.ok(track.items.length>0&&track.items.length<=8);
+    assert.equal(new Set(track.items.map(i=>i.modelId)).size,track.items.length);
+    assert.ok(track.items.every(i=>i.destinationUrl===null),'真实榜单条目当前不得外跳');
+  }
+} catch(err) {if(err?.code!=='ENOENT')throw err;}

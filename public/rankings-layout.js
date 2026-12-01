@@ -1,5 +1,5 @@
 // Temporary design fixtures are separate from collected source snapshots.
-export const RANKINGS_PREVIEW = true;
+export const RANKINGS_PREVIEW = false;
 const fixture = (prefix,count) => Array.from({length:count},(_,i)=>({rank:i+1,name:`${prefix} ${String.fromCharCode(65+i)}`,score:Number((91.2-i*1.7).toFixed(1)),apiPrice:'$2 / $8'}));
 const previewTracks = [
   {id:'coding',items:fixture('Code',6)},

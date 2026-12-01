@@ -21,7 +21,8 @@
       "id": "news/rankings",
       "name": "LLM 排行榜",
       "sourceIds": [
-        "aihot-leaderboard"
+        "aihot-leaderboard",
+        "llmstats"
       ]
     },
     {
@@ -101,9 +102,23 @@
       "limitations": "评分系 41 项第三方评测折算值而非正确率，共享 150 次/小时限流；已接入分场景前五静态快照，尚未启用定时自动采集。",
       "reusePolicy": "保留 attribution 与模型详情 canonical 链接，仅展示分场景前五核心指标，不镜像 92 模型全表；开启搜索收录、广告、赞助或导流前须联系 agent@virxact.com 取得书面授权。",
       "monitoringEnabled": false
+    },
+    {
+      "id": "llmstats",
+      "name": "LLM Stats",
+      "category": "news/rankings",
+      "url": "https://llm-stats.com/",
+      "publisherType": "公开模型评测与场景榜单聚合",
+      "provides": "编程、通用模型、写作、生图、生视频的公开参考顺序及可核验价格",
+      "method": "web",
+      "updateUrl": "https://llm-stats.com/llms.txt",
+      "verification": "http_page_verified",
+      "limitations": "单来源参考排序，不冒充多源综合；推荐卡与正式榜表可能不同，仅取榜表或结构化记录；图像/视频仅取实际可用条目。尚未启用定时采集。",
+      "reusePolicy": "用户于2026-12-01声明该站为本人项目并授权当前复用、无需页面署名回链；保留内部溯源，条目跳转保持空。",
+      "monitoringEnabled": false
     }
   ],
   "evidenceFiles": [],
   "resetOn": "2026-11-30",
-  "updatedOn": "2026-11-30"
+  "updatedOn": "2026-12-01"
 }

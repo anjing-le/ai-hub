@@ -280,7 +280,7 @@ let headersContent = await readFile('public/_headers', 'utf8');
 const bundle = {
   reset: await readJsonOptional('public/data/reset.json'),
   updates: await readJsonOptional('public/data/updates.json'),
-  rankings: await readJsonOptional('public/data/rankings.json')
+  rankings: await readJsonOptional('public/data/rankings-llmstats.json') || await readJsonOptional('public/data/rankings.json')
 };
 
 const prerendered = buildPrerenderedNewsHtml(bundle, Date.now());

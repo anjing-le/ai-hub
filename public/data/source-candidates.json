@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "reviewedOn": "2026-12-01",
+  "automaticCollectionEnabled": false,
+  "candidates": [
+    {"id":"tldr-ai","name":"TLDR AI","category":"news/updates","url":"https://tldr.tech/ai/archives","status":"public_pages_verified_reuse_pending","purpose":"海外AI资讯与研究工具精选","integrated":false},
+    {"id":"aibase-daily","name":"AIBase日报","category":"news/updates","url":"https://news.aibase.com/daily","status":"public_pages_verified_reuse_pending","purpose":"中文AI热点与产品动态","integrated":false},
+    {"id":"eqbench-writing","name":"EQ-Bench Creative Writing","category":"news/rankings","url":"https://eqbench.com/creative_writing","status":"public_pages_verified_dataset_review_pending","purpose":"写作方向交叉参考","integrated":false},
+    {"id":"swebench","name":"SWE-bench","category":"news/rankings","url":"https://www.swebench.com/","status":"public_pages_verified_dataset_review_pending","purpose":"编程方向交叉参考，需区分Agent与模型","integrated":false}
+  ],
+  "deferred": [
+    {"name":"Arena","url":"https://help.arena.ai/articles/5629909088-terms-of-use","reason":"公开条款限制自动访问和抓取"},
+    {"name":"Artificial Analysis","url":"https://artificialanalysis.ai/data-api/docs/reference","reason":"正式数据API需要密钥，商业再分发路径另行确认"},
+    {"name":"LiveBench","url":"https://livebench.ai/","reason":"匿名文本读取仅得到JS壳，数据与复用入口尚未完成核验"}
+  ]
+}

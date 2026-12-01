@@ -901,7 +901,7 @@ async function loadAllSnapshots() {
   }
   if (!(rankingsState.status === 'ready' && rankingsState.data)) {
     tasks.push(
-      fetch('/data/rankings.json', { headers: { Accept: 'application/json' } })
+      fetch('/data/rankings-llmstats.json', { headers: { Accept: 'application/json' } })
         .then(r => { if (!r.ok) throw new Error(); return r.json(); })
         .then(json => {
           if (!Array.isArray(json?.tracks)) throw new Error();

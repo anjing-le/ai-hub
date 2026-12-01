@@ -38,3 +38,9 @@
 | LLM 排行榜 | AIHOT 大模型排行榜 | https://aihot.news/leaderboard | `https://aihot.news/leaderboard.md` | `web_read_verified` · 已接入静态快照（未开定时采集；商用/广告/公开收录前须书面授权） |
 
 「经验库」四个栏目（提示词、Skill、工具、开源项目）暂无来源。
+
+## 2026-12-01 新一轮更新（以本节为当前状态）
+
+已登记入口增至5个：Did Codex Reset、Agy Reset、AIHOT资讯、AIHOT榜单、LLM Stats。重置2、资讯1、榜单2；经验库四类仍为0。LLM Stats已按用户声明的作者授权接入五方向真实参考榜，Mock已关闭；内容条目仍无跳转。
+
+新增候选4个：TLDR AI、AIBase日报、EQ-Bench写作、SWE-bench。候选尚未启用，不混入已登记计数。完整入口、逐站核验与暂缓原因见 [本轮来源核验](source-review-2026-12-01.md)，机器候选表为public/data/source-candidates.json。
