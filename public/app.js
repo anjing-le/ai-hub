@@ -1133,3 +1133,46 @@ document.addEventListener('keydown', event => {
     showContact(active, false);
   }
 });
+
+// Use one instant with explicit Beijing and UTC zones. Hidden tabs do not tick.
+const clockRows = [...document.querySelectorAll('.clock-row')].map(row => {
+  const format = new Intl.DateTimeFormat('en-GB', {timeZone:row.dataset.zone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+  const digits = row.querySelector('.clock-digits');
+  for (let i=0;i<8;i++) {
+    const slot=document.createElement('span');
+    slot.className=i===2||i===5?'clock-colon':'clock-digit';
+    slot.setAttribute('aria-hidden','true');
+    if(i===2||i===5)slot.textContent=':';
+    digits.append(slot);
+  }
+  return {row,format,digits,previous:''};
+});
+let clockTimer;
+function updateWorldClocks(animate=true) {
+  const now=new Date();
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  for(const clock of clockRows) {
+    const parts=Object.fromEntries(clock.format.formatToParts(now).map(p=>[p.type,p.value]));
+    const text=`${parts.hour}:${parts.minute}:${parts.second}`;
+    const date=`${parts.year}-${parts.month}-${parts.day}`;
+    const dateNode=clock.row.querySelector('.clock-date');
+    dateNode.textContent=`${parts.month}/${parts.day}`;dateNode.dateTime=date;dateNode.title=date;
+    clock.digits.dateTime=`${date}T${text}${clock.row.dataset.zone==='UTC'?'Z':'+08:00'}`;
+    clock.digits.setAttribute('aria-label',`${clock.row.dataset.zone==='UTC'?'UTC':'北京时间'} ${date} ${text}`);
+    [...text].forEach((digit,i)=>{
+      if(i===2||i===5||clock.previous[i]===digit)return;
+      const slot=clock.digits.children[i];slot.replaceChildren();
+      const next=document.createElement('span');next.textContent=digit;
+      if(animate&&!reduced&&clock.previous) {
+        const old=document.createElement('span');old.textContent=clock.previous[i];old.className='digit-leave';
+        old.addEventListener('animationend',()=>old.remove(),{once:true});slot.append(old);next.className='digit-enter';
+      }
+      slot.append(next);
+    });
+    clock.previous=text;
+  }
+  clearTimeout(clockTimer);
+  if(!document.hidden)clockTimer=setTimeout(updateWorldClocks,1000-Date.now()%1000+10);
+}
+document.addEventListener('visibilitychange',()=>{clearTimeout(clockTimer);if(!document.hidden)updateWorldClocks(false)});
+updateWorldClocks(false);
