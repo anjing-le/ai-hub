@@ -1043,13 +1043,14 @@ let copyStatusTimer;
 async function copyContactId(item) {
   const id = item.dataset.copyId;
   if (!id) return;
+  const label = item.dataset.copyLabel || '账号';
   const status = document.querySelector('.contact-copy-status');
   clearTimeout(copyStatusTimer);
   try {
     await navigator.clipboard.writeText(id);
-    status.textContent = `已复制微信号：${id}`;
+    status.textContent = `已复制${label}：${id}`;
   } catch {
-    status.textContent = `复制未成功，请长按或选中微信号复制：${id}`;
+    status.textContent = `复制未成功，请长按或选中${label}复制：${id}`;
   }
   status.classList.add('visible');
   copyStatusTimer = setTimeout(() => status.classList.remove('visible'), 3000);

@@ -13,3 +13,14 @@
 Use case: stylized-concept. Create a production web asset: a very quiet portrait paper background for a personal WeChat QR contact card, aspect ratio 4:5. Warm ivory #FBFAF6 paper fibers, subtle crayon grain. Sparse hand-rubbed low saturation sage green and pale egg-yolk yellow crayon patches ONLY along outer corners and edges, a few imperfect short black pencil edge dashes. Broad clean unmarked ivory center occupying 85% of the canvas, for placing an original QR code later. Flat scanned handmade paper, calm simple personal digital garden aesthetic. No text, no letters, no digits, no QR code, no logos, no people, no characters, no face, no stickers, no shadows, no 3D, no frame within frame. Very restrained, most of image blank warm white.
 
 2026-12-01：五个社交图标移除外层灰色底框，默认、悬停和展开状态均保持透明；保留原点击范围、键盘焦点及卡片交互。
+
+## 小红书与抖音迁移（2026-12-01）
+
+用户授权从 anjing.cc 迁移现有联系方式。已读取正式站首页，核对公开 data-copy-value；二维码直接下载自正式站同路径并保留原始像素。
+
+| 入口 | 复制内容 | 原站图片 | 本站资源 |
+| --- | --- | --- | --- |
+| 小红书 | 8973452455 | https://anjing.cc/assets/social/xiaohongshu-qr.png | public/assets/contact/xiaohongshu-qr-v1.png |
+| 抖音 | 49799361621 | https://anjing.cc/assets/social/douyin-qr.png | public/assets/contact/douyin-qr-v1.png |
+
+沿用已生成的 wechat-paper-v1.png 纸纹背景，统一标题、号码、二维码按钮布局。未使用生成模型重画二维码。图标和图片均复制各自 ID，成功/失败提示随对应平台变化。微信保留用户最新确认的 daxingbomei 和「来意请备注」，不采用主站旧号码。未找到微信群、QQ群资料，两入口继续空白。
