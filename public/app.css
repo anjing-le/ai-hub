@@ -388,3 +388,5 @@ button.hm-cell.is-selected{box-shadow:0 0 0 2px var(--ink)}
 .podium-row .price-sep{opacity:1}
 @container(max-width:285px){.ranking-head{grid-template-columns:minmax(0,1fr)}.podium-row .podium-score{font-size:11.5px}}
 @media(min-width:861px) and (max-width:1120px){.ranking-head{grid-template-columns:minmax(0,1fr)}}
+
+.podium-row.is-place-1 .podium-name,.podium-row.is-place-1 .podium-score,.podium-row.is-place-1 .price-pair{color:var(--rank-color)}
