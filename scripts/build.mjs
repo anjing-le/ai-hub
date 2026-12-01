@@ -194,16 +194,22 @@ function buildPrerenderedUpdatesHtml(updatesData, buildMs) {
 
 function renderRankIconHtml(rank) {
   if (rank === 1) {
-    return `<svg class="rank-medal-icon is-rank-1" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.2 17.2L2.3 7.1L8.1 11.6L12.1 4.2L16.2 11.5L21.8 6.9L20.7 17.2C15.1 18.0 8.9 18.0 3.2 17.2Z" fill="#F3D36B" stroke="#302D29" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.6 19.8C9.6 20.4 14.5 20.3 19.5 19.7" stroke="#302D29" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+    return `<svg class="rank-medal-icon is-rank-1" viewBox="0 0 24 24" fill="none" aria-hidden="true">` +
+      `<path d="M3.0 16.8L2.1 6.8L7.9 11.3L12.0 3.8L16.2 11.2L21.9 6.6L20.8 16.8C15.1 17.6 8.8 17.6 3.0 16.8Z" fill="#F6D665" stroke="#302D29" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>` +
+      `<path d="M3.5 16.8C9.1 17.5 14.9 17.5 20.5 16.8L20.1 19.6C14.7 20.3 9.3 20.3 3.9 19.6Z" fill="#E5B544" stroke="#302D29" stroke-width="1.7" stroke-linejoin="round"/></svg>`;
   }
   const palette = rank === 2
-    ? { ribbon: '#9BB5CA', disc: '#E3E9EF', inner: '#FFFFFF' }
-    : { ribbon: '#CE9679', disc: '#EEC4A8', inner: '#FFF6EE' };
+    ? { strapL: '#78AAD9', strapR: '#578EC4', disc: '#DCE4EC', sheen: '#F7FAFD' }
+    : { strapL: '#78AAD9', strapR: '#578EC4', disc: '#E39D6B', sheen: '#F8CAA4' };
+  const numPath = rank === 2
+    ? 'M10.1 13.4C10.5 12.1 11.7 11.8 12.8 12.1C13.9 12.4 14.1 13.6 13.2 14.6L10.0 17.9L14.2 17.9'
+    : 'M10.2 12.5C11.0 11.8 13.5 11.8 13.7 13.2C13.9 14.3 12.6 14.8 11.7 14.9C12.9 15.0 14.1 15.7 13.8 17.0C13.5 18.2 11.1 18.3 10.1 17.5';
   return `<svg class="rank-medal-icon is-rank-${rank}" viewBox="0 0 24 24" fill="none" aria-hidden="true">` +
-    `<path d="M8.7 14.2L6.3 21.1L10.3 19.3L11.7 21.4L12.2 15.0" fill="${palette.ribbon}" stroke="#302D29" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>` +
-    `<path d="M15.3 14.2L17.7 21.0L13.8 19.3L12.4 21.3L12.0 15.0" fill="${palette.ribbon}" stroke="#302D29" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>` +
-    `<path d="M12.1 3.1C16.1 3.0 19.1 6.0 19.0 9.9C18.9 13.8 15.9 16.7 11.9 16.6C8.0 16.5 5.0 13.6 5.1 9.7C5.2 5.9 8.2 3.2 12.1 3.1Z" fill="${palette.disc}" stroke="#302D29" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>` +
-    `<path d="M9.1 7.3C10.0 6.1 11.5 5.6 13.0 5.8" stroke="${palette.inner}" stroke-width="1.7" stroke-linecap="round"/></svg>`;
+    `<path d="M4.8 2.1L9.2 2.1L12.7 9.1L9.1 9.4Z" fill="${palette.strapL}" stroke="#302D29" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>` +
+    `<path d="M19.2 2.1L14.8 2.1L11.0 9.3L14.9 9.3Z" fill="${palette.strapR}" stroke="#302D29" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>` +
+    `<path d="M12.0 8.3C16.0 8.2 19.0 11.2 18.9 15.1C18.8 19.1 15.8 22.0 11.9 21.9C8.0 21.8 5.0 18.9 5.1 15.0C5.2 11.1 8.1 8.4 12.0 8.3Z" fill="${palette.disc}" stroke="#302D29" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>` +
+    `<path d="M7.8 11.8C8.6 10.6 9.9 9.9 11.3 9.8" stroke="${palette.sheen}" stroke-width="1.6" stroke-linecap="round"/>` +
+    `<path d="${numPath}" stroke="#302D29" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 }
 
 function renderPricePairHtml(apiPrice) {
