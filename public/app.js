@@ -731,7 +731,6 @@ function buildRankingsZone(track, isOpen) {
   const head = el('div', 'reset-zone-head ranking-head');
   head.append(
     el('span', 'reset-product-name', track.name + (track.mock ? ' · Mock' : '')),
-    el('span', 'zone-col-hint rank-score-heading', '评分'),
     el('span', 'zone-col-hint rank-price-heading', '输入/输出单价')
   );
   main.append(head);
@@ -743,7 +742,6 @@ function buildRankingsZone(track, isOpen) {
     row.append(
       createRankIcon(place),
       el('span', 'podium-name', m.name),
-      el('span', 'podium-score', `${m.score} 分`),
       createPricePairNode(m.apiPrice)
     );
     podium.append(row);
@@ -756,30 +754,12 @@ function buildRankingsZone(track, isOpen) {
   extra.setAttribute('aria-hidden', String(!isOpen));
 
   const list = el('div', 'extra-list');
-  const allScores = items.map(m => m.score || 0);
-  const maxScore = Math.max(...allScores, 80);
-  const minBase = Math.min(...allScores, 65) - 6;
-  const maxBlend = Math.max(...items.map(x => x.blendCny || 1), 15);
-
   moreItems.forEach((m, idx) => {
     const rankNum = m.rank || (idx + 4);
     const row = el('div', 'extra-row is-ranking-row');
-    const barTrack = el('span', 'extra-bar-track');
-    const barFill = el('span', 'extra-bar-fill');
-    let pct = 70;
-    if (track.metricKind === 'value' && m.blendCny) {
-      pct = Math.max(24, Math.min(100, Math.round((1 - (m.blendCny / (maxBlend * 1.25))) * 100)));
-    } else {
-      pct = Math.max(28, Math.min(100, Math.round(((m.score - minBase) / Math.max(1, maxScore - minBase)) * 100)));
-    }
-    barFill.style.width = `${pct}%`;
-    barTrack.append(barFill);
-
     row.append(
       el('span', 'extra-rank', String(rankNum).padStart(2, '0')),
       el('span', 'extra-model-name', m.name),
-      barTrack,
-      el('span', 'extra-score', `${m.score} 分`),
       createPricePairNode(m.apiPrice)
     );
     list.append(row);

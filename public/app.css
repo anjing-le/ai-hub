@@ -501,3 +501,10 @@ a.extra-row:hover,a.extra-row:focus-visible{background:rgba(48,45,41,.055)}
 
 .news-time-line{font-family:var(--font-ui);font-weight:400;color:#7a746a}
 .news-time-relative{font:inherit;font-weight:600;color:var(--ink)}
+
+/* Rankings expose order and price, never a synthetic score or score bar. */
+.ranking-head{grid-template-columns:minmax(0,1fr) 86px}
+.podium-row{grid-template-columns:24px minmax(0,1fr) 86px}
+.extra-row.is-ranking-row{grid-template-columns:18px minmax(0,1fr) 86px}
+@container(max-width:285px){.podium-row{grid-template-columns:20px minmax(0,1fr)}.ranking-head{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:861px) and (max-width:1120px){.podium-row{grid-template-columns:20px minmax(0,1fr)}.ranking-head{grid-template-columns:minmax(0,1fr)}}

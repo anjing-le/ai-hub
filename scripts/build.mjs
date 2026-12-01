@@ -229,13 +229,12 @@ function buildPrerenderedRankingsHtml(rankingsData) {
       return `<div class="podium-row is-place-${place} ${place === 1 ? 'is-top1' : 'is-runner'}">` +
         `${renderRankIconHtml(place)}` +
         `<span class="podium-name">${escapeHtml(m.name)}</span>` +
-        `<span class="podium-score">${escapeHtml(`${m.score} 分`)}</span>` +
         `${renderPricePairHtml(m.apiPrice)}</div>`;
     }).join('');
 
     return `<section class="reset-zone is-${escapeHtml(track.tone || 'lavender')}" aria-label="${escapeHtml(track.name)}排行榜">` +
       `<div class="zone-main">` +
-      `<div class="reset-zone-head ranking-head"><span class="reset-product-name">${escapeHtml(track.name)}${track.mock ? ' · Mock' : ''}</span><span class="zone-col-hint rank-score-heading">评分</span><span class="zone-col-hint rank-price-heading">输入/输出单价</span></div>` +
+      `<div class="reset-zone-head ranking-head"><span class="reset-product-name">${escapeHtml(track.name)}${track.mock ? ' · Mock' : ''}</span><span class="zone-col-hint rank-price-heading">输入/输出单价</span></div>` +
       `<div class="podium-list">${rowsHtml}</div></div></section>`;
   }).join('');
 
