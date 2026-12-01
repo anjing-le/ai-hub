@@ -1,3 +1,4 @@
+import { deriveAlertState } from './reset-status.js';
 const modules = {
   news: { name: '实时信息', items: [['reset', '重置监控', 'var(--yolk)'], ['updates', 'AI 资讯', 'var(--mist)'], ['rankings', 'LLM 排行榜', 'var(--lavender)']] },
   library: { name: '经验库', items: [['prompts', '提示词', 'var(--sage)'], ['skills', 'Skill', 'var(--peach)'], ['tools', '工具', 'var(--mist)'], ['opensource', '开源项目', 'var(--lavender)']] }
@@ -260,21 +261,6 @@ function formatModelScope(modelScope, modelIds) {
   return '';
 }
 
-function formatUpcomingEta(sched, nowMs) {
-  const win = sched?.scheduleWindow;
-  if (!win?.endAt) return '已发布排期预告';
-  const endMs = Date.parse(win.endAt);
-  if (!Number.isFinite(endMs)) return '已发布排期预告';
-  const remainHrs = Math.max(1, Math.ceil((endMs - nowMs) / 3600000));
-  if (sched.schedulePrecision === 'datetime' && sched.scheduleConstraint === 'deadline') {
-    return `${formatShortClock(win.endAt, nowMs)} 前（北京时间 · 约 ${remainHrs} 小时内）`;
-  }
-  if (dateKeyInTz(win.startAt) === dateKeyInTz(nowMs) || remainHrs <= 24) {
-    return `预计今日内（${formatShortClock(win.endAt, nowMs)} 前 · 北京时间）`;
-  }
-  return `预计 ${formatShortClock(win.startAt, nowMs)} ～ ${formatShortClock(win.endAt, nowMs)}（北京时间）`;
-}
-
 function evaluateFreshness(data, nowMs) {
   const candidates = [
     data.products?.codex?.sourceGeneratedAt,
@@ -285,44 +271,6 @@ function evaluateFreshness(data, nowMs) {
   const ageHours = Number.isFinite(snapshotMs) ? Math.max(0, (nowMs - snapshotMs) / 3600000) : Infinity;
   const expireHours = data.staleExpireHours || 6;
   return { isExpired: ageHours >= expireHours };
-}
-
-function deriveAlertState(prod, freshness, nowMs) {
-  let activePending = null;
-  let activeElapsed = prod.latestElapsedSchedule || null;
-  if (prod.nextScheduled) {
-    const endMs = Date.parse(prod.nextScheduled.scheduleWindow?.endAt || '');
-    if (Number.isFinite(endMs) && nowMs > endMs) {
-      activeElapsed = prod.nextScheduled;
-    } else {
-      activePending = prod.nextScheduled;
-    }
-  }
-
-  const todayKey = dateKeyInTz(nowMs);
-  const latest = prod.latestCompleted || prod.latestGlobal || prod.latestBanked;
-  const completedToday = latest?.time && dateKeyInTz(latest.time) === todayKey;
-
-  if (freshness.isExpired) {
-    return { tone: 'expired', heroText: '数据快照已过期', heroNote: '', activePending, activeElapsed, latest };
-  }
-  if (activePending) {
-    const winEnd = activePending.scheduleWindow?.endAt;
-    const remainHrs = winEnd ? Math.max(1, Math.ceil((Date.parse(winEnd) - nowMs) / 3600000)) : null;
-    const heroText = activePending.schedulePrecision === 'datetime' && remainHrs
-      ? `预计 ${remainHrs} 小时内重置`
-      : '有排期预警';
-    const heroNote = `${formatUpcomingEta(activePending, nowMs)} · ${formatResetType(activePending.resetType)}`;
-    return { tone: 'active', heroText, heroNote, activePending, activeElapsed, latest };
-  }
-  if (completedToday) {
-    const heroText = latest.resetType === 'banked' ? '今日已发放重置卡' : '今日已完成重置';
-    return { tone: 'active', heroText, heroNote: '', activePending, activeElapsed, latest };
-  }
-  if (activeElapsed) {
-    return { tone: 'warn', heroText: '排期已过点 · 待确认', heroNote: '', activePending, activeElapsed, latest };
-  }
-  return { tone: 'idle', heroText: '暂无排期预警', heroNote: '', activePending, activeElapsed, latest };
 }
 
 function createProductBrand(prod) {
@@ -470,9 +418,9 @@ function buildZoneMain(key, prod, st, nowMs) {
     el('span', 'status-hero-text', st.heroText)
   );
   hero.append(heroLine);
-  if (st.heroNote) {
-    hero.append(el('div', 'status-hero-note', st.heroNote));
-  }
+  const note = el('div', 'status-hero-note', st.heroNote);
+  note.hidden = !st.heroNote;
+  hero.append(note);
   main.append(hero);
 
   const facts = el('div', 'zone-facts');
@@ -651,6 +599,7 @@ function renderResetUnified(container, isOpen) {
     const st = deriveAlertState(prod, freshness, nowMs);
     const zone = el('section', `reset-zone is-${key}`);
     zone.setAttribute('aria-label', `${prod.name} 重置监控`);
+    zone.dataset.product = key;
     zone.append(
       buildZoneMain(key, prod, st, nowMs),
       buildZoneExtra(key, prod, st, nowMs, isOpen)
@@ -1182,3 +1131,43 @@ clockGroup?.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!clo
 clockGroup?.addEventListener('focusout',e=>{if(!clockGroup.contains(e.relatedTarget))closeClockHelp();});
 document.addEventListener('pointerdown',e=>{if(!clockGroup?.contains(e.target))closeClockHelp();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeClockHelp();});
+
+// Update only the status text; preserve expansion, heatmap selection and focus.
+function tickResetCountdown() {
+  if (document.hidden || !resetState.data) return;
+  const now = Date.now();
+  const freshness = evaluateFreshness(resetState.data, now);
+  for (const zone of panel.querySelectorAll('.reset-zone[data-product]')) {
+    const prod = resetState.data.products[zone.dataset.product];
+    if (!prod) continue;
+    const state = deriveAlertState(prod, freshness, now);
+    const hero = zone.querySelector('.status-hero');
+    const text = hero.querySelector('.status-hero-text');
+    const note = hero.querySelector('.status-hero-note');
+    hero.className = `status-hero is-${state.tone}`;
+    if (text.textContent !== state.heroText) text.textContent = state.heroText;
+    if (note.textContent !== state.heroNote) note.textContent = state.heroNote;
+    note.hidden = !state.heroNote;
+  }
+}
+setInterval(tickResetCountdown, 1000);
+document.addEventListener('visibilitychange', tickResetCountdown);
+
+let resetRefreshing = false;
+async function refreshResetSnapshot() {
+  if (document.hidden || resetRefreshing) return;
+  resetRefreshing = true;
+  try {
+    const response = await fetch('/data/reset.json', {cache:'no-store',signal:AbortSignal.timeout(8000)});
+    if (!response.ok) return;
+    const data = await response.json();
+    if (!data?.products?.codex || !data.products.agy || !(Date.parse(data.syncedAt) > Date.parse(resetState.data?.syncedAt || 0))) return;
+    resetState.data = data;
+    resetState.status = 'ready';
+    const slot = panel.querySelector('[data-summary-slot="news/reset"]');
+    if (slot) renderResetUnified(slot, expandedColumns.get('news') === 'reset');
+  } catch { /* Keep the last successful snapshot and its freshness warning. */ }
+  finally { resetRefreshing = false; }
+}
+setInterval(refreshResetSnapshot, 300000);
+document.addEventListener('visibilitychange', () => {if (!document.hidden) void refreshResetSnapshot();});

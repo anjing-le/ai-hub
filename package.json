@@ -9,7 +9,8 @@
     "check:sources": "node scripts/check-sources.mjs",
     "sync:reset": "NODE_USE_ENV_PROXY=1 node --no-warnings scripts/sync-reset.mjs",
     "sync:aihot": "NODE_USE_ENV_PROXY=1 node --no-warnings scripts/sync-aihot.mjs",
-    "test:traffic": "node --test tests/traffic.test.mjs"
+    "test:traffic": "node --test tests/traffic.test.mjs",
+    "test:reset": "node --test tests/reset-status.test.mjs"
   },
   "engines": {
     "node": ">=22"

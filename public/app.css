@@ -450,3 +450,5 @@ a.extra-row:hover,a.extra-row:focus-visible{background:rgba(48,45,41,.055)}
 .reset-zone .product-brand{gap:5px}
 .reset-zone .product-brand-icon{width:24px;height:24px}
 .reset-zone .zone-main>.reset-zone-head{margin-top:-4px;margin-left:-5px}
+
+.reset-zone .status-hero-text{font-variant-numeric:tabular-nums}

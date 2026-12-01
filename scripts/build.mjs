@@ -1,3 +1,4 @@
+import { deriveAlertState } from '../public/reset-status.js';
 import { mkdir, rm, cp, readFile, writeFile } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -119,9 +120,8 @@ function buildPrerenderedResetHtml(resetData, buildMs) {
   const zonesHtml = ['codex', 'agy'].map(key => {
     const prod = resetData.products[key];
     const latest = prod.latestCompleted || prod.latestGlobal || prod.latestBanked;
-    const pending = prod.nextScheduled;
-    const heroTone = pending ? 'active' : 'idle';
-    const heroText = pending ? '有排期预警' : '暂无排期预警';
+    const isExpired = buildMs - Date.parse(resetData.syncedAt) >= (resetData.staleExpireHours || 6) * 3600000;
+    const {tone:heroTone, heroText, heroNote} = deriveAlertState(prod, {isExpired}, buildMs);
 
     let factsHtml = `<div class="zone-facts"><div class="zone-fact-line zone-line-muted">上次：暂无公开记录</div></div>`;
     if (latest) {
@@ -136,10 +136,10 @@ function buildPrerenderedResetHtml(resetData, buildMs) {
         `</div>`;
     }
 
-    return `<section class="reset-zone is-${key}" aria-label="${escapeHtml(prod.name)} 重置监控">` +
+    return `<section class="reset-zone is-${key}" data-product="${key}" aria-label="${escapeHtml(prod.name)} 重置监控">` +
       `<div class="zone-main">` +
       `<div class="reset-zone-head"><span class="product-brand"><img class="product-brand-icon" src="/assets/brands/${key === 'agy' ? 'antigravity' : 'codex'}-crayon-v2.png" width="44" height="44" alt="" decoding="async"><span class="reset-product-name">${escapeHtml(prod.name)}</span></span></div>` +
-      `<div class="status-hero is-${heroTone}"><div class="status-hero-line"><span class="status-dot"></span><span class="status-hero-text">${escapeHtml(heroText)}</span></div></div>` +
+      `<div class="status-hero is-${heroTone}"><div class="status-hero-line"><span class="status-dot"></span><span class="status-hero-text">${escapeHtml(heroText)}</span></div><div class="status-hero-note"${heroNote ? '' : ' hidden'}>${escapeHtml(heroNote)}</div></div>` +
       `${factsHtml}</div></section>`;
   }).join('');
 
@@ -294,11 +294,14 @@ html = html.replace(
 );
 
 const immutableAssets = [];
-for (const file of ['app.css', 'app.js', 'analytics.js', 'traffic.js']) {
-  const content = await readFile(`public/${file}`);
+let resetStatusAsset;
+for (const file of ['reset-status.js', 'app.css', 'app.js', 'analytics.js', 'traffic.js']) {
+  let content = await readFile(`public/${file}`);
+  if (file === 'app.js') content = Buffer.from(content.toString().replace('./reset-status.js', `./${resetStatusAsset}`));
   const hash = createHash('sha256').update(content).digest('hex').slice(0, 12);
   const [name, extension] = file.split('.');
   const versioned = `${name}.${hash}.${extension}`;
+  if (file === 'reset-status.js') resetStatusAsset = versioned;
   await writeFile(`dist/${versioned}`, content);
   await rm(`dist/${file}`);
   html = html.replaceAll(`/${file}`, `/${versioned}`);

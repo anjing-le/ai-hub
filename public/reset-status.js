@@ -1,0 +1,31 @@
+const dateKey = value => new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(value));
+const clock = value => new Intl.DateTimeFormat('zh-CN', {timeZone:'Asia/Shanghai',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(value));
+const typeLabel = type => type === 'banked' ? '重置卡' : type === 'global_and_banked' ? '全局 + 重置卡' : '全局重置';
+export function formatCountdown(ms) {
+  const seconds = Math.max(0, Math.ceil(ms / 1000));
+  const hours = Math.floor(seconds / 3600);
+  return `${hours}小时${String(Math.floor(seconds % 3600 / 60)).padStart(2,'0')}分${String(seconds % 60).padStart(2,'0')}秒`;
+}
+export function deriveAlertState(prod, freshness, nowMs) {
+  const latest = prod.latestCompleted || prod.latestGlobal || prod.latestBanked;
+  const schedule = prod.nextScheduled;
+  const start = Date.parse(schedule?.scheduleWindow?.startAt || '');
+  const end = Date.parse(schedule?.scheduleWindow?.endAt || '');
+  const activePending = schedule && (!Number.isFinite(end) || nowMs < end) ? schedule : null;
+  const activeElapsed = schedule && Number.isFinite(end) && nowMs >= end ? schedule : prod.latestElapsedSchedule || null;
+  const base = {activePending,activeElapsed,latest};
+  const staleNote = freshness.isExpired ? ' · 数据待更新' : '';
+  if (activePending) {
+    if (!Number.isFinite(end)) return {...base,tone:'warn',heroText:'有排期预告',heroNote:`${typeLabel(schedule.resetType)}${staleNote}`};
+    const isWindow = Number.isFinite(start) && start < end;
+    const beforeWindow = isWindow && nowMs < start;
+    const target = beforeWindow ? start : end;
+    const prefix = beforeWindow ? '距预计时段开始' : isWindow ? '距预计时段结束' : schedule.scheduleConstraint === 'deadline' ? '距预计截止时间' : '距预计重置';
+    const timeText = isWindow ? `${clock(start)} ～ ${clock(end)}` : clock(end);
+    return {...base,tone:freshness.isExpired?'warn':'active',heroText:`${prefix} ${formatCountdown(target-nowMs)}`,heroNote:`预计 ${timeText}（北京时间） · ${typeLabel(schedule.resetType)}${staleNote}`};
+  }
+  if (activeElapsed) return {...base,tone:'warn',heroText:'预计时间已到，等待确认',heroNote:`到点不代表已完成重置${staleNote}`};
+  if (freshness.isExpired) return {...base,tone:'expired',heroText:'数据快照已过期',heroNote:''};
+  if (latest?.time && dateKey(latest.time) === dateKey(nowMs)) return {...base,tone:'active',heroText:latest.resetType === 'banked'?'今日已发放重置卡':'今日已完成重置',heroNote:''};
+  return {...base,tone:'idle',heroText:'暂无排期预警',heroNote:''};
+}
