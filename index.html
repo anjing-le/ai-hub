@@ -30,12 +30,15 @@
 
     <div class="bottom-bar">
   <aside class="contact-rail" aria-label="社交与交流群">
-    <div class="contact-item" data-contact="personal">
-      <button class="contact-trigger" type="button" aria-label="微信" title="微信" aria-expanded="false" aria-controls="contact-personal"><img src="/assets/social/wechat-icon.svg" alt="" width="22" height="22"></button>
-      <section id="contact-personal" class="contact-card" aria-label="微信" hidden>
-        <h2>微信</h2>
-        <div class="contact-value" data-slot="wechat-id"></div>
-        <div class="contact-qr" data-slot="wechat-qr" aria-label="微信二维码位置留空"></div>
+    <div class="contact-item" data-contact="personal" data-copy-id="daxingbomei">
+      <button class="contact-trigger" type="button" aria-label="微信：复制微信号 daxingbomei" title="复制微信号" aria-expanded="false" aria-controls="contact-personal"><img src="/assets/social/wechat-icon.svg" alt="" width="22" height="22"></button>
+      <section id="contact-personal" class="contact-card wechat-card" aria-label="安静的微信" hidden>
+        <div class="wechat-card-heading"><span class="wechat-avatar" aria-hidden="true"><img src="/assets/contact/wechat-original-v1.jpg" alt="" width="888" height="1131"></span><h2>安静</h2></div>
+        <div class="contact-value" data-slot="wechat-id">daxingbomei</div>
+        <button class="wechat-qr-copy" type="button" data-copy-contact aria-label="复制微信号 daxingbomei">
+          <span class="wechat-qr-window" data-slot="wechat-qr"><img src="/assets/contact/wechat-original-v1.jpg" alt="安静的微信二维码" width="888" height="1131"></span>
+        </button>
+        <p class="wechat-note">来意请备注</p>
       </section>
     </div>
     <div class="contact-item" data-contact="xiaohongshu">
@@ -79,6 +82,7 @@
       </aside>
     </div>
   </main>
+  <p class="contact-copy-status" role="status" aria-live="polite" aria-atomic="true"></p>
 
 </body>
 </html>

@@ -1039,6 +1039,21 @@ function showContact(item, visible) {
 function openContact(item) {
   contactItems.forEach(other => showContact(other, other === item));
 }
+let copyStatusTimer;
+async function copyContactId(item) {
+  const id = item.dataset.copyId;
+  if (!id) return;
+  const status = document.querySelector('.contact-copy-status');
+  clearTimeout(copyStatusTimer);
+  try {
+    await navigator.clipboard.writeText(id);
+    status.textContent = `已复制微信号：${id}`;
+  } catch {
+    status.textContent = `复制未成功，请长按或选中微信号复制：${id}`;
+  }
+  status.classList.add('visible');
+  copyStatusTimer = setTimeout(() => status.classList.remove('visible'), 3000);
+}
 contactItems.forEach(item => {
   const trigger = item.querySelector('.contact-trigger');
   item.addEventListener('pointerenter', event => {
@@ -1053,7 +1068,13 @@ contactItems.forEach(item => {
   item.addEventListener('focusout', event => {
     if (!item.contains(event.relatedTarget)) showContact(item, false);
   });
+  item.querySelector('[data-copy-contact]')?.addEventListener('click', () => { void copyContactId(item); });
   trigger.addEventListener('click', event => {
+    if (item.dataset.copyId) {
+      openContact(item);
+      void copyContactId(item);
+      return;
+    }
     const open = trigger.getAttribute('aria-expanded') === 'true';
     if (event.detail > 0 && matchMedia('(hover: hover)').matches) openContact(item);
     else if (open) showContact(item, false);
