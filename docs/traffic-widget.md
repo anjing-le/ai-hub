@@ -16,8 +16,9 @@
 2. scripts/sync-traffic.mjs 使用仓库 Secret CF_WEB_ANALYTICS_TOKEN 读取统计，生成 /tmp/ai-hub-traffic.json。
 3. scripts/publish-traffic.mjs 用本次 GITHUB_TOKEN 将汇总 JSON 发布到同仓库独立 traffic-data 分支，只包含 traffic.json。无强推。
 4. 数据提交使用 [CF-Pages-Skip] 前缀，避免每小时触发 Cloudflare Pages 构建。代码仍由 main 正常构建发布。
-5. 前端从 https://raw.githubusercontent.com/anjing-le/ai-hub/traffic-data/traffic.json 读取，失败时尝试公开 GitHub Contents API，不带凭据；每5分钟检查，后台页暂停请求。GitHub CDN可能有缓存延迟。
-6. 并行读取同源 /data/traffic.json 的最近真实备份；备份同样必须通过时效、主机名、24小时完整性和总和校验。
+5. 前端从 https://raw.githubusercontent.com/anjing-le/ai-hub/traffic-data/traffic.json 读取，失败时尝试公开 GitHub Contents API，不带凭据；每5分钟检查，卡片展开期间每分钟检查。展开卡片、切回网页、网络恢复时也后台检查；请求合并并限制最短间隔1分钟，网络恢复可立即重试。URL附带分钟版本，减少旧缓存影响；后台页暂停请求。
+6. 首次并行读取同源 /data/traffic.json 的最近真实备份；备份同样必须通过时效、主机名、24小时完整性和总和校验。之后不重复读取固定备份。
+7. 仅在收到更新快照或数据过期时重绘数字和曲线，刷新不关闭卡片、不显示加载占位、不刷新整页；失败保留有效旧数据，过期仍按下述规则处理。数据源依然每小时采集一次。
 
 数据有效期3小时，过期或读取失败且无有效备份时显示「—」，隐藏曲线，使用中性灰色火苗。不会用旧数字继续宣称当前热度。卡片不额外添加坐标文字、来源列表或在线人数。
 

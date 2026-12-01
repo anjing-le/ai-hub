@@ -24,9 +24,9 @@ function initTraffic() {
   const card = widget.querySelector('.traffic-card');
   const count = widget.querySelector('.traffic-count');
   const chart = widget.querySelector('.traffic-chart');
-  let snapshot = null, loading = false;
+  let snapshot = null, loading = false, lastAttempt = -Infinity, renderedKey;
   const close = ()=>{trigger.setAttribute('aria-expanded','false');card.hidden=true;};
-  const open = ()=>{trigger.setAttribute('aria-expanded','true');card.hidden=false;};
+  const open = ()=>{trigger.setAttribute('aria-expanded','true');card.hidden=false;void refresh();};
   widget.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')open();});
   widget.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!trigger.matches(':focus-visible'))close();});
   widget.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))open();});
@@ -36,6 +36,9 @@ function initTraffic() {
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!card.hidden){trigger.focus();close();}});
   function render() {
     const valid = validTraffic(snapshot);
+    const key = valid ? snapshot.generatedAt : 'unavailable';
+    if (key === renderedKey) return;
+    renderedKey = key;
     widget.dataset.heat = heatLevel(valid?snapshot.totalVisits:null);
     count.textContent = valid ? new Intl.NumberFormat('zh-CN').format(snapshot.totalVisits) : '—';
     trigger.setAttribute('aria-label',valid?`访问概况，近24小时${snapshot.totalVisits}次访问`:'访问概况，统计暂不可用或已过期');
@@ -49,8 +52,9 @@ function initTraffic() {
     chart.setAttribute('aria-label',`Cloudflare访问趋势，统计截至北京时间${until}，最近24个完整小时；每小时次数依次为${snapshot.hourly.map(h=>h.visits).join('、')}`);
   }
   async function refresh() {
-    if (loading || document.hidden) return;
+    if (loading || document.hidden || Date.now()-lastAttempt < 60000) return;
     loading = true;
+    lastAttempt = Date.now();
     async function read(url) {
       try {
         const response = await fetch(url,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(8000)});
@@ -65,10 +69,10 @@ function initTraffic() {
     }
     try {
       // A real same-origin backup paints quickly while the latest snapshot loads.
-      const backup = read('/data/traffic.json');
+      const backup = snapshot ? Promise.resolve(false) : read('/data/traffic.json');
       for (const url of [
-        'https://raw.githubusercontent.com/anjing-le/ai-hub/traffic-data/traffic.json',
-        'https://api.github.com/repos/anjing-le/ai-hub/contents/traffic.json?ref=traffic-data'
+        `https://raw.githubusercontent.com/anjing-le/ai-hub/traffic-data/traffic.json?t=${Math.floor(Date.now()/60000)}`,
+        `https://api.github.com/repos/anjing-le/ai-hub/contents/traffic.json?ref=traffic-data&t=${Math.floor(Date.now()/60000)}`
       ]) { if (await read(url)) break; }
       await backup;
       render();
@@ -77,8 +81,9 @@ function initTraffic() {
 
   render();
   void refresh();
-  setInterval(()=>{if(!document.hidden)render();},60000);
+  setInterval(()=>{if(!document.hidden){render();if(!card.hidden)void refresh();}},60000);
   setInterval(refresh,300000);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)void refresh();});
+  window.addEventListener('online',()=>{lastAttempt=-Infinity;void refresh();});
 }
 if (typeof document !== 'undefined') initTraffic();
