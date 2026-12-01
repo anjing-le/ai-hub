@@ -828,9 +828,6 @@ function buildRankingsZone(track, isOpen) {
   extra.inert = !isOpen;
   extra.setAttribute('aria-hidden', String(!isOpen));
 
-  const extraHead = el('div', 'zone-extra-head ranking-extra-head');
-  extraHead.append(el('span', 'zone-extra-hint', '评分 · 输入/输出单价'));
-
   const list = el('div', 'extra-list');
   const allScores = items.map(m => m.score || 0);
   const maxScore = Math.max(...allScores, 80);
@@ -861,7 +858,7 @@ function buildRankingsZone(track, isOpen) {
     list.append(row);
   });
 
-  extra.append(extraHead, list);
+  extra.append(list);
   zone.append(main, extra);
   return zone;
 }
