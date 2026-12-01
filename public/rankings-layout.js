@@ -14,7 +14,7 @@ export function rankingTracks(data, preview=RANKINGS_PREVIEW) {
   const assistant = tracks.find(t=>t.id==='assistant');
   return [
     {...coding,id:'coding',name:'编程开发',tone:'lavender',mock:preview,items:coding?.items || []},
-    {id:'creative',name:'内容创作',tone:'yolk',mock:preview,groups:['writing','image','video'].map((id,i)=>({id,name:['写作','生图','生视频'][i],items:tracks.find(t=>t.id===id)?.items || []}))},
-    {...assistant,id:'assistant',name:'通用助理',tone:'sage',mock:preview,items:assistant?.items || []}
+    {...assistant,id:'assistant',name:'通用助理',tone:'sage',mock:preview,items:assistant?.items || []},
+    {id:'creative',name:'内容创作',tone:'yolk',mock:preview,groups:['writing','image','video'].map((id,i)=>({id,name:['写作','生图','生视频'][i],items:tracks.find(t=>t.id===id)?.items || []}))}
   ];
 }
