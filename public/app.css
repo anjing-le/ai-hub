@@ -382,8 +382,7 @@ button.hm-cell.is-selected{box-shadow:0 0 0 2px var(--ink)}
 .podium-row .podium-score{font-size:clamp(12px,1.48vh,13.2px);font-weight:600}
 .podium-row .price-pair{font-size:clamp(12px,1.48vh,13.2px);font-weight:600}
 .podium-row.is-place-1{--rank-color:#b27c09}
-.podium-row.is-place-2{--rank-color:#626a75}
-.podium-row.is-place-3{--rank-color:#95613f}
+.podium-row.is-place-2,.podium-row.is-place-3{--rank-color:#575148}
 .podium-row .podium-name,.podium-row .podium-score,.podium-row .price-pair{color:var(--rank-color,var(--ink))}
 .podium-row .price-sep{opacity:1}
 @container(max-width:285px){.ranking-head{grid-template-columns:minmax(0,1fr)}.podium-row .podium-score{font-size:11.5px}}
