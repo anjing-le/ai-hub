@@ -39,7 +39,7 @@ function initTraffic() {
     widget.dataset.heat = heatLevel(valid?snapshot.totalVisits:null);
     count.textContent = valid ? new Intl.NumberFormat('zh-CN').format(snapshot.totalVisits) : '—';
     trigger.setAttribute('aria-label',valid?`访问概况，近24小时${snapshot.totalVisits}次访问`:'访问概况，统计暂不可用或已过期');
-    chart.hidden = !valid;
+    chart.toggleAttribute('hidden', !valid);
     if (!valid) return;
     const paths = trendPaths(snapshot.hourly.map(h=>h.visits));
     chart.querySelector('.traffic-trend-line').setAttribute('d',paths.line);
