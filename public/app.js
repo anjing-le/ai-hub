@@ -1158,8 +1158,8 @@ function updateWorldClocks(animate=true) {
     const date=`${parts.year}-${parts.month}-${parts.day}`;
     const dateNode=clock.row.querySelector('.clock-date');
     dateNode.textContent=`${parts.month}/${parts.day}`;dateNode.dateTime=date;dateNode.title=date;
-    clock.digits.dateTime=`${date}T${text}+08:00`;
-    clock.digits.setAttribute('aria-label',`北京时间 ${date} ${text}`);
+    clock.digits.dateTime=`${date}T${text}${clock.row.dataset.zone==='UTC'?'Z':'+08:00'}`;
+    clock.digits.setAttribute('aria-label',`${clock.row.dataset.zone==='UTC'?'UTC':'北京时间'} ${date} ${text}`);
     [...text].forEach((digit,i)=>{
       if(i===2||i===5||clock.previous[i]===digit)return;
       const slot=clock.digits.children[i];slot.replaceChildren();
