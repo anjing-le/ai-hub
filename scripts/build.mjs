@@ -162,7 +162,7 @@ function buildPrerenderedUpdatesHtml(updatesData, buildMs) {
     const heroTone = key === 'hot' ? (daily?.hasMajorNews || isFresh ? 'active' : 'idle') : (isFresh ? 'active' : 'idle');
 
     const heroInner = lead
-      ? `<span class="status-hero-text is-news">${escapeHtml(lead.title)}</span>`
+      ? `<span class="status-hero-text is-news" data-news-id="${escapeHtml(lead.id)}">${escapeHtml(lead.title)}</span>`
       : `<span class="status-hero-text is-news">暂无近期动态</span>`;
 
     let factsHtml = '';

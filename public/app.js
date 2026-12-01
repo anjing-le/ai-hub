@@ -636,6 +636,7 @@ function buildUpdatesZone(trackKey, track, daily, toneClass, nowMs, isOpen) {
   heroLine.append(el('span', 'status-dot'));
   if (lead) {
     const link = el('span', 'status-hero-text is-news', lead.title);
+    link.dataset.newsId = lead.id;
     heroLine.append(link);
   } else {
     heroLine.append(el('span', 'status-hero-text is-news', '暂无近期动态'));
@@ -668,11 +669,10 @@ function buildUpdatesZone(trackKey, track, daily, toneClass, nowMs, isOpen) {
   extraItems.forEach((item, idx) => {
     const rankNum = items.length > 1 ? idx + 2 : idx + 1;
     const row = el('div', 'extra-row');
+    row.dataset.newsId = item.id;
     const ts = item.latestAt || item.publishedAt;
     const ago = formatBriefAgo(ts, nowMs);
-    const metaText = trackKey === 'hot'
-      ? `${item.signalCount || 1} 信号${ago ? ` · ${ago}` : ''}`
-      : [item.sourceName, ago].filter(Boolean).join(' · ');
+    const metaText = ago || '时间未知';
     row.append(
       el('span', 'extra-rank', String(rankNum).padStart(2, '0')),
       el('span', 'extra-row-title', item.title),
