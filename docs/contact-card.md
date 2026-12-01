@@ -24,3 +24,7 @@ Use case: stylized-concept. Create a production web asset: a very quiet portrait
 | 抖音 | 49799361621 | https://anjing.cc/assets/social/douyin-qr.png | public/assets/contact/douyin-qr-v1.png |
 
 沿用已生成的 wechat-paper-v1.png 纸纹背景，统一标题、号码、二维码按钮布局。未使用生成模型重画二维码。图标和图片均复制各自 ID，成功/失败提示随对应平台变化。微信保留用户最新确认的 daxingbomei 和「来意请备注」，不采用主站旧号码。未找到微信群、QQ群资料，两入口继续空白。
+
+## 紧凑样式更新（2026-12-01）
+
+三张卡片统一缩至208px，内边距12px，缩小标题和微信头像。账号只保存在复制数据中，不显示在卡片、按钮可访问名称或提示里。二维码按钮去掉额外白底与内边距，使用 multiply 混合，让原图白色融入纸纹底色；保留原始图片与二维码完整区域。点击图标、图片复制不变，成功提示为「微信号已复制 / 小红书号已复制 / 抖音号已复制」；失败提示明确告知重试，不引导复制已隐藏的号码。

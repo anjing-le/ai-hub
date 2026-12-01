@@ -1048,9 +1048,9 @@ async function copyContactId(item) {
   clearTimeout(copyStatusTimer);
   try {
     await navigator.clipboard.writeText(id);
-    status.textContent = `已复制${label}：${id}`;
+    status.textContent = `${label}已复制`;
   } catch {
-    status.textContent = `复制未成功，请长按或选中${label}复制：${id}`;
+    status.textContent = `未能复制${label}，请再试一次`;
   }
   status.classList.add('visible');
   copyStatusTimer = setTimeout(() => status.classList.remove('visible'), 3000);
