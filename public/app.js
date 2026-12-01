@@ -86,14 +86,14 @@ function createRankIcon(rank) {
     // Hand-drawn Gold Crown (#1)
     svg.append(
       path('M3.0 16.8L2.1 6.8L7.9 11.3L12.0 3.8L16.2 11.2L21.9 6.6L20.8 16.8C15.1 17.6 8.8 17.6 3.0 16.8Z', {
-        fill: '#F6D665',
+        fill: '#FFDF55',
         stroke: '#302D29',
         'stroke-width': '1.8',
         'stroke-linecap': 'round',
         'stroke-linejoin': 'round'
       }),
       path('M3.5 16.8C9.1 17.5 14.9 17.5 20.5 16.8L20.1 19.6C14.7 20.3 9.3 20.3 3.9 19.6Z', {
-        fill: '#E5B544',
+        fill: '#F2BE32',
         stroke: '#302D29',
         'stroke-width': '1.7',
         'stroke-linejoin': 'round'
