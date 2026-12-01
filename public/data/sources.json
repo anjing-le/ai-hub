@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "status": "registered_not_monitoring",
+  "status": "partially_scheduled_local",
   "categories": [
     {
       "id": "news/reset",
@@ -91,9 +91,10 @@
       "method": "api",
       "updateUrl": "https://aihot.news/api/v1/items?mode=selected&window=7d&limit=20",
       "verification": "http_json_verified",
-      "limitations": "接口须开启 gzip/br 压缩，同一 IP 限 150 次/小时；已接入最小化静态快照，尚未启用定时自动采集。",
+      "limitations": "接口须开启 gzip/br 压缩，同一 IP 限 150 次/小时；已接入最小化静态快照，尚未启用定时自动采集。 2026-12-01已配置本机Codex每小时资讯维护；依赖本机可运行，尚未验证首次定时触发，不代表来源本身每小时更新。",
       "reusePolicy": "保留 attribution、canonical 与原文链接，仅提取标题、时间与信号计数，不搬运摘要正文；开启搜索收录、广告、赞助或导流前须联系 agent@virxact.com 取得书面授权。",
-      "monitoringEnabled": false
+      "monitoringEnabled": true,
+      "schedule": "Codex local heartbeat hourly; automation ai"
     },
     {
       "id": "aihot-leaderboard",
@@ -133,9 +134,10 @@
       "method": "web",
       "updateUrl": "https://tldr.tech/ai/archives",
       "verification": "http_page_verified",
-      "limitations": "已完成匿名单轮采集；刊载日不冒充事件发生时间。榜单方法不同，只综合位置参考，不展示或平均评分；尚未启用定时。",
+      "limitations": "已完成匿名单轮采集；刊载日不冒充事件发生时间。榜单方法不同，只综合位置参考，不展示或平均评分；尚未启用定时。 2026-12-01已配置本机Codex每小时资讯维护；依赖本机可运行，尚未验证首次定时触发，不代表来源本身每小时更新。",
       "reusePolicy": "只保存标题、日期、必要排名元数据与内部证据，不搬运摘要全文；原始出处单独核验，不回链聚合站。",
-      "monitoringEnabled": false
+      "monitoringEnabled": true,
+      "schedule": "Codex local heartbeat hourly; automation ai"
     },
     {
       "id": "aibase-daily",
@@ -147,9 +149,10 @@
       "method": "web",
       "updateUrl": "https://news.aibase.com/daily",
       "verification": "http_page_verified",
-      "limitations": "已完成匿名单轮采集；刊载日不冒充事件发生时间。榜单方法不同，只综合位置参考，不展示或平均评分；尚未启用定时。",
+      "limitations": "已完成匿名单轮采集；刊载日不冒充事件发生时间。榜单方法不同，只综合位置参考，不展示或平均评分；尚未启用定时。 2026-12-01已配置本机Codex每小时资讯维护；依赖本机可运行，尚未验证首次定时触发，不代表来源本身每小时更新。",
       "reusePolicy": "只保存标题、日期、必要排名元数据与内部证据，不搬运摘要全文；原始出处单独核验，不回链聚合站。",
-      "monitoringEnabled": false
+      "monitoringEnabled": true,
+      "schedule": "Codex local heartbeat hourly; automation ai"
     },
     {
       "id": "eqbench-writing",

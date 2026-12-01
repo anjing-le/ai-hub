@@ -627,7 +627,7 @@ function buildUpdatesZone(trackKey, track, daily, toneClass, nowMs, isOpen) {
 
   const items = track.items || [];
   const lead = items[0];
-  const leadTime = lead ? (lead.latestAt || lead.publishedAt) : null;
+  const leadTime = lead ? lead.publishedAt : null;
   const ageHrs = leadTime ? (nowMs - Date.parse(leadTime)) / 3600000 : Infinity;
   const isFresh = ageHrs >= 0 && ageHrs <= 24;
 
@@ -654,12 +654,10 @@ function buildUpdatesZone(trackKey, track, daily, toneClass, nowMs, isOpen) {
 
   const facts = el('div', 'zone-facts');
   if (lead) {
-    const brief = formatBriefAgo(leadTime, nowMs) || '近期';
+    const brief = formatBriefAgo(leadTime, nowMs) || (lead.timePrecision === 'original_day' ? '发布于' : '收录于');
     const timeLine = el('div', 'zone-fact-line news-time-line');
-    timeLine.append(
-      el('strong', 'news-time-relative', brief),
-      el('span', '', leadTime ? ` · ${formatMonthDayClock(leadTime)} (北京时间)` : (lead.dateLabel ? ` · ${lead.dateLabel.slice(5).replace('-', '/')} 刊载` : ''))
-    );
+    if (leadTime) timeLine.append(el('strong', 'news-time-relative', brief),el('span', '', ` · ${formatMonthDayClock(leadTime)} (北京时间)`));
+    else timeLine.append(el('strong', 'news-time-relative', lead.dateLabel ? `${lead.dateLabel.slice(5).replace('-', '/')} ${lead.timePrecision === 'original_day' ? '发布' : '收录'}` : '时间待核实'));
     facts.append(timeLine);
   }
   main.append(facts);
@@ -675,9 +673,9 @@ function buildUpdatesZone(trackKey, track, daily, toneClass, nowMs, isOpen) {
     const rankNum = items.length > 1 ? idx + 2 : idx + 1;
     const row = newsElement(item, 'extra-row', false);
     row.dataset.newsId = item.id;
-    const ts = item.latestAt || item.publishedAt;
+    const ts = item.publishedAt;
     const ago = formatBriefAgo(ts, nowMs);
-    const metaText = ago || (item.dateLabel ? `${item.dateLabel.slice(5).replace('-', '/')} 刊载` : '时间未知');
+    const metaText = ago || (item.dateLabel ? `${item.dateLabel.slice(5).replace('-', '/')} ${item.timePrecision === 'original_day' ? '发布' : '收录'}` : '时间未知');
     row.append(
       el('span', 'extra-rank', String(rankNum).padStart(2, '0')),
       el('span', 'extra-row-title', item.title),

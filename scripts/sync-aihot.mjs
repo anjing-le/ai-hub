@@ -53,7 +53,7 @@ function sanitizeNewsItem(item) {
     title: String(item.title || '').trim(),
     category: item.category || 'general',
     score: typeof item.score === 'number' ? item.score : null,
-    publishedAt: item.publishedAt || item.discoveredAt || null,
+    publishedAt: item.publishedAt || null,
     discoveredAt: item.discoveredAt || null,
     sourceName: cleanSourceName(item.source?.name || ''),
     originalUrl: item.links?.original || item.links?.aihot || 'https://aihot.news/',

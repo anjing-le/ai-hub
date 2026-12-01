@@ -1,0 +1,38 @@
+import {text} from './curation.mjs';
+const validDate=s=>s&&Number.isFinite(Date.parse(s));
+export function originalPublication(html) {
+  const meta=[...html.matchAll(/<meta\b[^>]*>/gi)].map(x=>x[0]);
+  let value=meta.find(x=>/(?:property|name)=["']article:published_time["']/i.test(x))?.match(/content=["']([^"']+)/i)?.[1];
+  value ||= html.match(/"datePublished"\s*:\s*"([^"<>]+)"/i)?.[1];
+  if(value&&validDate(value)){
+    if(/^\d{4}-\d{2}-\d{2}$/.test(value))return {publishedAt:null,dateLabel:value,timePrecision:'original_day'};
+    if(/T00:00:00(?:\.000)?Z$/.test(value))return {publishedAt:null,dateLabel:value.slice(0,10),timePrecision:'original_day'};
+    if(/T.*(?:Z|[+-]\d\d:\d\d)$/.test(value))return {publishedAt:new Date(value).toISOString(),dateLabel:null,timePrecision:'original_instant'};
+  }
+  const day=html.match(/<time[^>]*datetime=["'](\d{4}-\d{2}-\d{2})["']/i)?.[1];
+  if(day&&validDate(day))return {publishedAt:null,dateLabel:day,timePrecision:'original_day'};
+  const plain=text(html);
+  const cn=plain.match(/日期\s*(\d{4}-\d{2}-\d{2})/);
+  const en=plain.match(/\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2}),\s+(20\d{2})\b/);
+  const fallback=cn?.[1]||(en?new Date(`${en[1]} ${en[2]}, ${en[3]} GMT`).toISOString().slice(0,10):null);
+  return fallback?{publishedAt:null,dateLabel:fallback,timePrecision:'original_day'}:null;
+}
+export function selectRecent(items,nowMs=Date.now(),limit=6){
+ return items.map(item=>{
+  const exact=item.publishedAt&&Date.parse(item.publishedAt);
+  const day=item.dateLabel&&Date.parse(item.dateLabel+'T00:00:00+08:00');
+  const stamp=exact||day; const age=stamp?nowMs-stamp:Infinity;
+  const eligible=age>=-300000&&age<=48*3600000;
+  const verified=item.timePrecision?.startsWith('original_');
+  return {item,stamp,eligible,verified};
+ }).filter(x=>x.eligible).sort((a,b)=>{
+   // Known original publication within 24h comes first, then remaining 48h, then dated collection.
+   const bucket=x=>x.verified?(nowMs-x.stamp<=24*3600000?0:1):2;
+   return bucket(a)-bucket(b)||b.stamp-a.stamp||((a.item.sourceRank||99)-(b.item.sourceRank||99));
+ }).slice(0,limit).map(x=>x.item);
+}
+export function classifyHeadline(title){
+ if(/(?:release|launch|发布|推出|上线|open.?source|开源).*(?:model|模型)|(?:model|模型).*(?:release|launch|发布)|Nemotron|Seed TTS|Step\s?5|Sophon-Realtime/i.test(title))return 'models';
+ if(/GitHub|Copilot|Cursor|Grok Build|tool|工具|Agent|代码|实战|教程|How to|Auto Ontology|SDK|API|plugin|插件|workflow/i.test(title))return 'products';
+ return 'hot';
+}

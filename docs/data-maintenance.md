@@ -212,3 +212,15 @@ Cloudflare Web Analytics是单独链路，保持现有GitHub Secret和Actions，
 `npm run publish:rankings`按人工摘录重建`rankings-curated.json`，不重排、不投票加权、不按字母决定冠军；EQ使用最近已采集的记录。`collect:sources`也调用同一构建函数，未来刷新资讯/EQ时不能恢复旧的加权排序。重新构建只更新assembledAt，人工核对reviewedAt和原榜日期保持原值。
 
 编程与助理价格只从已有LLM Stats快照按显式型号映射取得，不作为排名依据；缺失则显示“—”，不从平均任务成本换算单价。不把同系列不同版本、Max/High等推理配置合并去重；AA不确定名次区间保留在rankRange中，页面仍只显示来源的点估计顺序，不承诺第一显著强于第二。写作名称只做明确可逆的排版规范化。
+
+## 最新覆盖：资讯按小时维护（2026-12-01）
+
+已通过Codex app工具创建当前会话本机heartbeat任务「AI小星站资讯维护」（id: ai），每小时执行，状态ACTIVE；创建成功不等于首次定时运行已验证。任务只维护AIHOT、TLDR AI、AIBase资讯，不自动抓取Arena/AA，不修改排行榜或访问统计。该调度保存在本机Codex配置中，不在Cloudflare执行，复制仓库到另一台24小时电脑后需要在那台电脑重新建立维护任务及推送授权，不能声称clone即自动运行。
+
+`npm run sync:news`刷新AIHOT后，以NEWS_ONLY=1生成资讯快照；不会重新采集EQ/SWE或改写rankings-curated.json。TLDR与AIBase分别抓取、分别容错，某来源失败保留上一轮该来源记录与原证据时间；失败记在source-collection.json.failures，不能把回退记录标为刚更新。AIHOT同步失败则本轮停止、保留已发布快照。
+
+新增未见标题有通用分类入口，不再只有历史关键词映射才允许入选；中文标题由Agent按原文核对维护，暂无翻译时保留原题，不生成虚构结论。广告/赞助继续过滤。移除来源硬配额，不能为了每源都有展示把旧项目挤进实时资讯。
+
+从可访问原始文章的article:published_time/datePublished/time提取发布日期；只有日粒度就显示日期，不推导精确小时。项目仓库/模型主页的提交或讨论日期不当作发布日。聚合latestAt、discoveredAt只保留为内部收录证据，不再用于“几小时前”的发布时间文案。无法确认原文日期时，仅显示“收录”日期。原始发布时间24小时内优先，48小时内补充；超过48小时不在当前实时列表凑数，可用条目不足就少显示。已存在项目且无法确认新发布事件的，只进内部证据池。
+
+验证用例：npm run test:news；另运行现有curation、rankings测试与build。Agent只在实际标题/条目/日期/跳转或规则变化时提交发布，不为抓取时间变化单独推送；来源无更新时保留真实日期。推送后核对正式build-info与资讯内容，失败不得报告线上已更新。

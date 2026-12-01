@@ -156,7 +156,7 @@ function buildPrerenderedUpdatesHtml(updatesData, buildMs) {
     if (!track) return '';
     const items = track.items || [];
     const lead = items[0];
-    const leadTime = lead ? (lead.latestAt || lead.publishedAt) : null;
+    const leadTime = lead ? lead.publishedAt : null;
     const ageHrs = leadTime ? (buildMs - Date.parse(leadTime)) / 3600000 : Infinity;
     const isFresh = ageHrs >= 0 && ageHrs <= 24;
     const heroTone = key === 'hot' ? (daily?.hasMajorNews || isFresh ? 'active' : 'idle') : (isFresh ? 'active' : 'idle');
@@ -171,8 +171,9 @@ function buildPrerenderedUpdatesHtml(updatesData, buildMs) {
 
     let factsHtml = '';
     if (lead) {
-      const brief = formatBriefAgo(leadTime, buildMs) || '近期';
-      factsHtml = `<div class="zone-facts"><div class="zone-fact-line news-time-line"><strong class="news-time-relative">${escapeHtml(brief)}</strong><span> · ${escapeHtml(leadTime ? `${formatMonthDayClock(leadTime)} (北京时间)` : (lead.dateLabel ? `${lead.dateLabel.slice(5).replace('-', '/')} 刊载` : '时间未知'))}</span></div></div>`;
+      const brief = formatBriefAgo(leadTime, buildMs) || (lead.timePrecision === 'original_day' ? '发布于' : '收录于');
+      const timeHtml = leadTime ? `<strong class="news-time-relative">${escapeHtml(brief)}</strong><span> · ${escapeHtml(formatMonthDayClock(leadTime))} (北京时间)</span>` : `<strong class="news-time-relative">${escapeHtml(lead.dateLabel ? `${lead.dateLabel.slice(5).replace('-', '/')} ${lead.timePrecision === 'original_day' ? '发布' : '收录'}` : '时间待核实')}</strong>`;
+      factsHtml = `<div class="zone-facts"><div class="zone-fact-line news-time-line">${timeHtml}</div></div>`;
     }
 
     return `<section class="reset-zone is-${tone}" aria-label="${escapeHtml(track.name)}">` +
