@@ -513,3 +513,12 @@ a.extra-row:hover,a.extra-row:focus-visible{background:rgba(48,45,41,.055)}
 /* Verified news originals retain the paper palette; hover/focus reveal clickability. */
 a.status-hero-text.is-news{text-decoration:none}
 a.status-hero-text.is-news:hover,a.status-hero-text.is-news:focus-visible{text-decoration:underline;text-decoration-color:#b99040;text-underline-offset:4px}
+
+/* Same-day plans take the purple cell; the popup preserves every record. */
+.heatmap-scroll{position:relative}
+.heatmap-tooltip{position:absolute;bottom:calc(100% + 7px);right:0;z-index:10;width:max-content;max-width:100%;padding:10px 12px;border:1.5px solid var(--ink);border-radius:12px;background:#fbf7ec;box-shadow:3px 3px 0 rgba(48,45,41,.2);font-size:12px;line-height:1.6;pointer-events:none}
+.heatmap-tooltip[hidden]{display:none}
+.heatmap-tooltip .zone-fact-line{white-space:normal;overflow:visible;text-overflow:clip;font-size:inherit}
+.zone-extra-foot{flex-direction:column;align-items:flex-start;justify-content:center}
+.zone-extra-foot>.zone-fact-line{white-space:normal;overflow:visible;text-overflow:clip}
+.heatmap-inspect-count{font-size:12px;line-height:1.5}

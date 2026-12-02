@@ -350,16 +350,16 @@ function buildHeatmapModel(prod, nowMs) {
       if (dayEvents.length) {
         const completed = dayEvents.filter(e => e.state === 'completed');
         const pending = dayEvents.filter(e => e.state !== 'completed');
-        if (completed.length) {
+        if (pending.length) {
+          cellKind = 'scheduled';
+          intensity = 1;
+        } else if (completed.length) {
           const hasGlobal = completed.some(e => e.resetType === 'global' || e.resetType === 'global_and_banked');
           const hasBanked = completed.some(e => e.resetType === 'banked' || e.resetType === 'global_and_banked');
           if (hasGlobal && hasBanked) cellKind = 'split';
           else if (hasBanked) cellKind = 'banked';
           else cellKind = 'global';
           intensity = completed.length >= 2 ? 2 : 1;
-        } else if (pending.length) {
-          cellKind = 'scheduled';
-          intensity = 1;
         }
       } else if (isFuture) {
         cellKind = 'future';
@@ -391,18 +391,16 @@ function renderExtraInspect(stripNode, prod, events, isComplementary, complement
     return;
   }
 
-  const modelLabel = prod.id === 'agy' ? formatModelScope(primary.modelScope, primary.modelIds) : '';
-  const planLabel = formatPlans(primary.plans);
-  const scopeParts = [formatResetType(primary.resetType), modelLabel, planLabel].filter(Boolean);
-  const extraCount = events.length > 1 ? `（当日 ${events.length} 次）` : '';
-
-  const line = el('div', 'zone-fact-line');
-  line.append(
-    el('span', 'zone-line-muted', '选中：'),
-    el('strong', 'zone-line-strong', `${formatSlashDateTime(primary.time)} (北京时间)`),
-    el('span', 'zone-line-muted', ` · ${scopeParts.join(' · ')}${extraCount}`)
-  );
-  stripNode.append(line);
+  stripNode.append(el('strong', 'heatmap-inspect-count', `${events.length} 条重置信号`));
+  for (const event of events) {
+    const stateLabel = event.state === 'completed' ? '已完成' : '已排期';
+    const line = el('div', 'zone-fact-line');
+    line.append(
+      el('span', 'zone-line-muted', `${formatResetType(event.resetType)} · ${stateLabel} · `),
+      el('strong', 'zone-line-strong', `${formatSlashDateTime(event.time)} (北京时间)`)
+    );
+    stripNode.append(line);
+  }
 }
 
 function buildZoneMain(key, prod, st, nowMs) {
@@ -493,6 +491,14 @@ function buildZoneExtra(key, prod, st, nowMs, isOpen) {
 
   const grid = el('div', 'heatmap-grid');
   const strip = el('div', 'zone-extra-foot');
+  const tooltip = el('div', 'heatmap-tooltip');
+  tooltip.id = `heatmap-tooltip-${prod.id}`;
+  tooltip.setAttribute('role', 'tooltip');
+  tooltip.hidden = true;
+  const showTooltip = events => {
+    renderExtraInspect(tooltip, prod, events, false, '', nowMs);
+    tooltip.hidden = false;
+  };
 
   let compRecord = null;
   let compLabel = '';
@@ -530,25 +536,29 @@ function buildZoneExtra(key, prod, st, nowMs, isOpen) {
     if (hasEvents) {
       node.type = 'button';
       node.setAttribute('aria-pressed', String(resetState.lockedDayByProduct[prod.id] === cell.key));
-      const kindText = formatResetType(cell.events[0].resetType);
-      node.title = `${cell.key} · ${kindText}`;
-      node.setAttribute('aria-label', `${cell.key} ${kindText}`);
+      const descriptions = cell.events.map(event => `${formatResetType(event.resetType)} · ${event.state === 'completed' ? '已完成' : '已排期'} · ${formatSlashDateTime(event.time)} (北京时间)`);
+      node.setAttribute('aria-label', `${cell.key}，${cell.events.length} 条重置信号：${descriptions.join('；')}`);
+      node.setAttribute('aria-describedby', tooltip.id);
       if (resetState.lockedDayByProduct[prod.id] === cell.key) {
         node.classList.add('is-selected');
         activeLockedNode = node;
       }
       node.addEventListener('pointerenter', () => {
+        showTooltip(cell.events);
         if (!resetState.lockedDayByProduct[prod.id]) {
           renderExtraInspect(strip, prod, cell.events, false, '', nowMs);
         }
       });
       node.addEventListener('pointerleave', () => {
+        tooltip.hidden = true;
         if (!resetState.lockedDayByProduct[prod.id]) refreshStrip();
       });
       node.addEventListener('focus', () => {
+        showTooltip(cell.events);
         renderExtraInspect(strip, prod, cell.events, false, '', nowMs);
       });
       node.addEventListener('blur', () => {
+        tooltip.hidden = true;
         refreshStrip();
       });
       node.addEventListener('click', () => {
@@ -573,7 +583,7 @@ function buildZoneExtra(key, prod, st, nowMs, isOpen) {
   refreshStrip();
   bodyRow.append(weekdays, grid);
   board.append(monthRow, bodyRow);
-  boardScroll.append(board);
+  boardScroll.append(board, tooltip);
   extra.append(extraHead, boardScroll, strip);
   return extra;
 }
