@@ -473,9 +473,8 @@ function buildZoneExtra(key, prod, st, nowMs, isOpen) {
 
   const model = buildHeatmapModel(prod, nowMs);
   const boardScroll = el('div', 'heatmap-scroll');
-  boardScroll.tabIndex = 0;
   boardScroll.setAttribute('role', 'region');
-  boardScroll.setAttribute('aria-label', `${prod.name} 近一年重置分布，可横向滚动`);
+  boardScroll.setAttribute('aria-label', `${prod.name} 近一年重置分布`);
   const board = el('div', 'heatmap-board');
 
   const monthRow = el('div', 'heatmap-months');
@@ -968,12 +967,6 @@ function render(animateSwitch = false) {
         column.querySelectorAll('.zone-extra').forEach(extraNode => {
           extraNode.inert = !open;
           extraNode.setAttribute('aria-hidden', String(!open));
-          if (open && colId === 'reset') {
-            const scroller = extraNode.querySelector('.heatmap-scroll');
-            if (scroller && scroller.scrollWidth > scroller.clientWidth) {
-              requestAnimationFrame(() => { scroller.scrollLeft = scroller.scrollWidth; });
-            }
-          }
         });
       } else {
         column.querySelector('.column-summary').hidden = open;
