@@ -545,17 +545,12 @@ function buildZoneExtra(key, prod, st, nowMs, isOpen) {
       }
       node.addEventListener('pointerenter', () => {
         showTooltip(cell.events);
-        if (!resetState.lockedDayByProduct[prod.id]) {
-          renderExtraInspect(strip, prod, cell.events, false, '', nowMs);
-        }
       });
       node.addEventListener('pointerleave', () => {
         tooltip.hidden = true;
-        if (!resetState.lockedDayByProduct[prod.id]) refreshStrip();
       });
       node.addEventListener('focus', () => {
         showTooltip(cell.events);
-        renderExtraInspect(strip, prod, cell.events, false, '', nowMs);
       });
       node.addEventListener('blur', () => {
         tooltip.hidden = true;
