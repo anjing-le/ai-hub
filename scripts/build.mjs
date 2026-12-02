@@ -258,7 +258,7 @@ function buildPrerenderedNewsHtml(bundle, buildMs) {
     const ctrlId = `summary-news-${id}`;
     return `<section class="module-column" data-column="${id}" style="--accent:${accent}">` +
       `<div class="overview-card">` +
-      `<h2><button class="column-toggle" id="column-news-${id}" aria-controls="${ctrlId}" aria-expanded="false"><span class="card-title">${escapeHtml(name)}</span><span class="column-rule" aria-hidden="true"></span></button></h2>` +
+      `<h2><button class="column-toggle" id="column-news-${id}" aria-controls="${ctrlId}" aria-expanded="false"><span class="column-toggle-row"><span class="card-title">${escapeHtml(name)}</span><span class="column-toggle-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 5.5v13M5.5 12h13"/></svg></span></span><span class="column-rule" aria-hidden="true"></span></button></h2>` +
       `<div class="column-summary" id="summary-news-${id}" role="region" aria-label="${escapeHtml(name)}简况" data-summary-slot="news/${id}">${summaryBody}</div>` +
       `<div class="column-detail" id="detail-news-${id}" role="region" aria-label="${escapeHtml(name)}详情" data-content-slot="news/${id}" hidden></div>` +
       `</div></section>`;
