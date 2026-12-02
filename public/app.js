@@ -473,6 +473,9 @@ function buildZoneExtra(key, prod, st, nowMs, isOpen) {
 
   const model = buildHeatmapModel(prod, nowMs);
   const boardScroll = el('div', 'heatmap-scroll');
+  boardScroll.tabIndex = 0;
+  boardScroll.setAttribute('role', 'region');
+  boardScroll.setAttribute('aria-label', `${prod.name} 近一年重置分布，可横向滚动`);
   const board = el('div', 'heatmap-board');
 
   const monthRow = el('div', 'heatmap-months');
@@ -524,8 +527,10 @@ function buildZoneExtra(key, prod, st, nowMs, isOpen) {
       hasEvents ? 'button' : 'span',
       `hm-cell is-${cell.cellKind}${cell.intensity === 2 ? ' is-strong' : ''}`
     );
+    node.dataset.date = cell.key;
     if (hasEvents) {
       node.type = 'button';
+      node.setAttribute('aria-pressed', String(resetState.lockedDayByProduct[prod.id] === cell.key));
       const kindText = formatResetType(cell.events[0].resetType);
       node.title = `${cell.key} · ${kindText}`;
       node.setAttribute('aria-label', `${cell.key} ${kindText}`);
@@ -551,11 +556,13 @@ function buildZoneExtra(key, prod, st, nowMs, isOpen) {
         if (resetState.lockedDayByProduct[prod.id] === cell.key) {
           resetState.lockedDayByProduct[prod.id] = null;
           node.classList.remove('is-selected');
+          node.setAttribute('aria-pressed', 'false');
           activeLockedNode = null;
         } else {
-          if (activeLockedNode) activeLockedNode.classList.remove('is-selected');
+          if (activeLockedNode) { activeLockedNode.classList.remove('is-selected'); activeLockedNode.setAttribute('aria-pressed', 'false'); }
           resetState.lockedDayByProduct[prod.id] = cell.key;
           node.classList.add('is-selected');
+          node.setAttribute('aria-pressed', 'true');
           activeLockedNode = node;
         }
         refreshStrip();
