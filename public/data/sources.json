@@ -28,7 +28,8 @@
         "eqbench-writing",
         "swebench",
         "arena",
-        "artificial-analysis"
+        "artificial-analysis",
+        "megaton-video"
       ]
     },
     {
@@ -188,7 +189,7 @@
       "category": "news/rankings",
       "url": "https://arena.ai/leaderboard/chat/text",
       "publisherType": "专项评测与偏好榜",
-      "provides": "编程代理Coding Index与日常对话Text Overall人工核对快照",
+      "provides": "编程Coding Index、通用Text Overall、写作Writing Literature & Language人工核对快照",
       "method": "web",
       "updateUrl": "https://arena.ai/leaderboard/chat/text",
       "verification": "web_read_verified",
@@ -209,9 +210,23 @@
       "limitations": "仅当前人工核对快照，未启用自动抓取或定时更新；采集核对时间不代表原榜更新时间。",
       "reusePolicy": "保留榜单口径与内部溯源，仅最小排名元数据；Arena自动访问受条款限制，AA免费API不含公开再分发权，持续商业接入另行确认。",
       "monitoringEnabled": false
+    },
+    {
+      "id": "megaton-video",
+      "name": "Megaton V-Benchmark",
+      "category": "news/rankings",
+      "url": "https://megaton.ai/leaderboard/best-models-2025",
+      "publisherType": "生成视频专项评测",
+      "provides": "Video Index专业评审参考顺序，当前视频主榜",
+      "method": "web",
+      "updateUrl": "https://megaton.ai/leaderboard/best-models-2025",
+      "verification": "web_read_verified",
+      "limitations": "2026-12-02人工核对；榜单标注2026-11-03更新。路径年份2025不替代正文日期。固定提示词、专业评审和技术检查，不代表全部任务偏好；只收公开最小排名元数据，不读取付费报告，未启用自动采集。",
+      "reusePolicy": "保留原始榜单与方法出处，仅记录模型名称和名次等最小事实；不复制报告、评语、图片或视频，不宣称商业授权。",
+      "monitoringEnabled": false
     }
   ],
   "evidenceFiles": [],
   "resetOn": "2026-11-30",
-  "updatedOn": "2026-12-01"
+  "updatedOn": "2026-12-02"
 }

@@ -1,5 +1,14 @@
 # 数据源积累与最新进度
 
+## 2026-12-02 当前完整清单（12入口，以本节为准）
+
+- 重置监控2：Did Codex Reset、Agy Reset。
+- AI资讯3：AIHOT资讯、TLDR AI、AIBase日报。
+- 排行榜7：AIHOT榜单、LLM Stats、EQ-Bench Creative Writing、SWE-bench、Artificial Analysis、Arena、Megaton V-Benchmark。
+- 经验库：提示词0、Skill 0、工具0、开源项目0。
+
+本轮新增Megaton人工核对快照，已用于正式视频展示；写作切换到已有Arena的写作/文学/语言分榜，不重复计数。AA/Arena/Megaton自动采集未启用。EQ/AA视频留作交叉参考，不覆盖新主榜。最新规则与比较依据见source-review-2026-12-02.md，下文为历史进度。
+
 更新时间：2026-11-30。当前累计 **4 个来源**：涵盖「重置监控」（2 个）、「AI 资讯」（1 个）与「LLM 排行榜」（1 个），均已完成公开入口核验并接入同源最小化静态快照（保留 `attribution` / `canonical` 与原文入口，不搬运原文、摘要正文或整份榜单，尚未启用后台定时采集）。「经验库」下四个栏目仍保持清空。
 
 ## 栏目进度

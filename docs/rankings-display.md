@@ -13,3 +13,7 @@
 ## 当前数据规则（2026-12-01更新）
 
 当前改为专项主榜：Arena Coding / Arena Text / EQ Creative Writing / AA文生图 / AA含音频文生视频。不再加权混榜，保持版本与推理档位。编程和助理保留已知API价格，未知为“—”；写作/生图/视频不显示价格。整体布局、收起只显创作各方向冠军、展开显第二第三的规则不变。数据维护步骤见data-maintenance.md最新覆盖段落。
+
+## 2026-12-02 最新覆盖
+
+写作主榜改为Arena Writing, Literature, & Language，视频改为Megaton Video Index；EQ写作与AA视频保留参考。编程、助理、生图与页面布局保持原样。独立保留各方向源榜日期、人工核验日期，禁止按预期冠军改顺序；完整依据与局限见source-review-2026-12-02.md。

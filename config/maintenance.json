@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revision": "2026-12-01.1",
+  "revision": "2026-12-02.1",
   "enabled": true,
   "tickMinutes": 5,
   "timeZone": "Asia/Shanghai",
@@ -69,7 +69,7 @@
         "public/data/updates-curated.json",
         "public/data/news-destinations.json"
       ],
-      "notes": "刷新可采集的参考、EQ写作与价格；不擅自改AA/Arena人工摘录，不恢复跨来源加权"
+      "notes": "Refresh enabled references and prices only. EQ is a writing cross-reference; preserve reviewed Arena/AA/Megaton primary orders from ranking-primary-sources.json."
     },
     {
       "id": "restricted-leaderboards",
@@ -78,7 +78,7 @@
       "commands": [],
       "checks": [],
       "outputs": [],
-      "notes": "AA/Arena当前为人工核对参考，持续自动采集及公开再分发接入未解决；禁止把本地重建当成原榜已更新"
+      "notes": "AA/Arena/Megaton are manually reviewed snapshots; automatic collection remains disabled. Rebuilding does not establish a new source update."
     }
   ],
   "healthPublishMinutes": 180

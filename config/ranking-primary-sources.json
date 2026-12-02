@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "reviewedAt": "2026-12-01T14:02:01.309561Z",
+  "reviewedAt": "2026-12-02T07:28:57.946497Z",
   "mode": "reviewed_public_pages",
   "note": "User requested one reviewed update. No scheduled scraping or API redistribution integration has been enabled. Page dates and review dates are separate.",
   "tracks": [
@@ -45,7 +45,8 @@
           "name": "GPT-6 Astra (Max)",
           "priceModel": "GPT-6 Astra"
         }
-      ]
+      ],
+      "checkedAt": "2026-12-01T14:02:01.309561Z"
     },
     {
       "id": "assistant",
@@ -87,16 +88,43 @@
           "name": "Claude Fable 5.2 (Max)",
           "priceModel": "Claude Fable 5.2"
         }
-      ]
+      ],
+      "checkedAt": "2026-12-01T14:02:01.309561Z"
     },
     {
       "id": "writing",
       "name": "写作",
-      "sourceId": "eqbench-writing",
-      "sourceUrl": "https://eqbench.com/creative_writing",
-      "sourceUpdatedOn": null,
-      "scope": "EQ-Bench Creative Writing v3 Elo顺序：LLM裁判的创意写作专项，不代表中文通用写作。",
-      "snapshot": "eq"
+      "sourceId": "arena",
+      "sourceUrl": "https://arena.ai/leaderboard/chat/text/industry-writing-and-literature-and-language",
+      "sourceUpdatedOn": "2026-11-22",
+      "scope": "Arena Writing, Literature, & Language：写作、文学与语言请求的人类偏好分榜；不是纯创意写作、中文专项或客观正确率总榜。",
+      "checkedAt": "2026-12-02T07:28:57.946497Z",
+      "items": [
+        {
+          "name": "Gemini 4 Carbon (High)"
+        },
+        {
+          "name": "Gemini 4 Argon (High)"
+        },
+        {
+          "name": "Claude Opus 5.5 (High)"
+        },
+        {
+          "name": "Claude Fable 5.2 (Max)"
+        },
+        {
+          "name": "Claude Fable 5 (High)"
+        },
+        {
+          "name": "Gemini 4 Neon (xHigh)"
+        },
+        {
+          "name": "Claude Opus 4.6 (High)"
+        },
+        {
+          "name": "Muse Wonder (Max)"
+        }
+      ]
     },
     {
       "id": "image",
@@ -162,73 +190,43 @@
             10
           ]
         }
-      ]
+      ],
+      "checkedAt": "2026-12-01T14:02:01.309561Z"
     },
     {
       "id": "video",
       "name": "生视频",
-      "sourceId": "artificial-analysis",
-      "sourceUrl": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
-      "sourceUpdatedOn": null,
-      "scope": "AA-Video-T2V v2.1 Overall / With Audio：文生视频偏好，不能当图生视频总榜。名次置信区间重叠时不能声称确定胜出。",
+      "sourceId": "megaton-video",
+      "sourceUrl": "https://megaton.ai/leaderboard/best-models-2025",
+      "sourceUpdatedOn": "2026-11-03",
+      "scope": "Megaton V-Benchmark Video Index：固定提示词下的专业评审与技术检查，侧重遵循指令、物理、场景一致性等；与AA/Arena偏好票选口径不同，不是所有视频任务的统一冠军。页面路径仍含2025，采用页面明示的2026-11-03更新时间。",
       "items": [
         {
-          "name": "Wan 3.0",
-          "rankRange": [
-            1,
-            3
-          ]
+          "name": "Seedance 2.5"
         },
         {
-          "name": "Utopai X",
-          "rankRange": [
-            1,
-            3
-          ]
+          "name": "Kling 4.0"
         },
         {
-          "name": "MiniMax H3 (768p)",
-          "rankRange": [
-            2,
-            5
-          ]
+          "name": "Wan 3.0"
         },
         {
-          "name": "Hyperflow H3",
-          "rankRange": [
-            3,
-            9
-          ]
+          "name": "Seedance 2.0"
         },
         {
-          "name": "Dreamina Seedance 2.5",
-          "rankRange": [
-            3,
-            10
-          ]
+          "name": "P-Video 2 Pro"
         },
         {
-          "name": "Gemini Omni Flash 1.2",
-          "rankRange": [
-            4,
-            11
-          ]
+          "name": "FLUX 3"
         },
         {
-          "name": "FLUX 3 Max",
-          "rankRange": [
-            4,
-            12
-          ]
+          "name": "Gemini Omni 1.1 Flash"
         },
         {
-          "name": "MAGI-2",
-          "rankRange": [
-            4,
-            12
-          ]
+          "name": "Kling 3 Pro"
         }
-      ]
+      ],
+      "checkedAt": "2026-12-02T07:28:57.946497Z"
     }
   ]
 }
