@@ -27,3 +27,12 @@ test('expired snapshots retain known schedule with a clear freshness warning',()
  assert.match(deriveAlertState(prod,{isExpired:true},target).heroText,/等待确认/);
  assert.equal(deriveAlertState({},fresh,target).heroText,'暂无排期预警');
 });
+
+test('elapsed schedules show the Beijing target and time since due without asserting completion',()=>{
+ const p={nextScheduled:null,latestElapsedSchedule:schedule};
+ const state=deriveAlertState(p,fresh,target+(2*3600+39*60+49)*1000);
+ assert.equal(state.heroText,'预计时间已到，等待确认');
+ assert.match(state.heroNote,/12\/02 08:00/);assert.match(state.heroNote,/已过 2小时39分49秒/);assert.match(state.heroNote,/尚无完成确认/);
+ assert.doesNotMatch(state.heroNote,/已完成重置/);
+ assert.match(deriveAlertState(p,{isExpired:true},target+1000).heroNote,/数据待更新/);
+});
