@@ -66,20 +66,20 @@ button{font:inherit;color:inherit}button:focus-visible,a:focus-visible,[tabindex
 .column-toggle-row::before{content:""}
 .column-toggle .card-title{display:inline-block;position:relative;isolation:isolate;max-width:100%;padding:1px 16px;font-size:clamp(18px,2.4vh,22px);line-height:1.35;font-weight:400;letter-spacing:.05em;overflow-wrap:anywhere;transition:transform .22s cubic-bezier(.34,1.56,.64,1)}
 .column-toggle .card-title::before{display:block;content:"";position:absolute;z-index:-1;inset:4px -7px 1px;background-color:var(--accent);background-image:repeating-linear-gradient(-6deg,transparent 0 3px,#fff6 3px 4px,transparent 4px 6px);opacity:.54;transform:rotate(-1.5deg);transition:opacity .22s ease,transform .24s cubic-bezier(.34,1.56,.64,1);border-radius:36% 28% 38% 24% / 24% 38% 24% 40%;clip-path:polygon(2% 12%,18% 5%,37% 9%,55% 2%,77% 7%,96% 4%,99% 24%,97% 44%,100% 66%,96% 88%,79% 95%,58% 91%,40% 98%,22% 92%,3% 96%,0 75%,3% 55%,0 34%)}
-.column-toggle-icon{justify-self:end;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:52% 48% 54% 46% / 48% 54% 46% 52%;border:1.5px solid rgba(48,45,41,.32);background:rgba(255,253,250,.72);color:var(--ink);opacity:.78;transition:background .22s ease,border-color .22s ease,opacity .22s ease,transform .24s cubic-bezier(.34,1.56,.64,1);animation:column-hint-nudge .65s cubic-bezier(.34,1.56,.64,1) var(--hint-delay,.45s) 1 both}
-.module-column:nth-child(2) .column-toggle-icon{--hint-delay:.62s}
-.module-column:nth-child(3) .column-toggle-icon{--hint-delay:.79s}
-.module-column:nth-child(4) .column-toggle-icon{--hint-delay:.96s}
+.column-toggle-icon{justify-self:end;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:52% 48% 54% 46% / 48% 54% 46% 52%;border:1.5px solid rgba(48,45,41,.32);background:rgba(255,253,250,.72);color:var(--ink);opacity:.78;transition:background .22s ease,border-color .22s ease,opacity .22s ease,transform .24s cubic-bezier(.34,1.56,.64,1);animation:column-hint-nudge 6.6s ease-in-out var(--hint-delay,.6s) infinite}
+.module-column:nth-child(2) .column-toggle-icon{--hint-delay:1s}
+.module-column:nth-child(3) .column-toggle-icon{--hint-delay:1.4s}
+.module-column:nth-child(4) .column-toggle-icon{--hint-delay:1.8s}
 .column-toggle-icon svg{width:12px;height:12px;display:block;transition:transform .28s cubic-bezier(.34,1.56,.64,1)}
-@keyframes column-hint-nudge{0%{transform:scale(1)}40%{transform:scale(1.18) rotate(12deg);border-color:var(--ink);opacity:1}100%{transform:scale(1)}}
+@keyframes column-hint-nudge{0%,15%,100%{transform:scale(1) rotate(0deg);border-color:rgba(48,45,41,.32);background:rgba(255,253,250,.72);opacity:.78}5%{transform:scale(1.18) rotate(14deg);border-color:var(--ink);background:color-mix(in srgb,var(--accent) 44%,var(--paper));opacity:1}10%{transform:scale(.96) rotate(-4deg);border-color:rgba(48,45,41,.46);background:color-mix(in srgb,var(--accent) 22%,var(--paper));opacity:.92}}
 .column-rule{display:block;width:100%;height:1px;margin-top:clamp(4px,.8vh,8px);background:var(--ink);opacity:.2;transition:opacity .2s,background .2s}
 .column-toggle:hover .column-rule{opacity:.5}
 .column-toggle:hover .card-title{transform:translateY(-1px)}
 .column-toggle:hover .card-title::before{opacity:.74;transform:rotate(-.6deg) scale(1.03)}
-.column-toggle:hover .column-toggle-icon{opacity:1;border-color:var(--ink);background:color-mix(in srgb,var(--accent) 44%,var(--paper));transform:scale(1.08)}
+.column-toggle:hover .column-toggle-icon{animation:none;opacity:1;border-color:var(--ink);background:color-mix(in srgb,var(--accent) 44%,var(--paper));transform:scale(1.08)}
 .column-toggle:hover .column-toggle-icon svg{transform:rotate(90deg)}
 .column-toggle[aria-expanded="true"] .card-title::before{opacity:.74;transform:rotate(-.8deg)}
-.column-toggle[aria-expanded="true"] .column-toggle-icon{opacity:1;border-color:var(--ink);background:color-mix(in srgb,var(--accent) 58%,var(--paper))}
+.column-toggle[aria-expanded="true"] .column-toggle-icon{animation:none;opacity:1;border-color:var(--ink);background:color-mix(in srgb,var(--accent) 58%,var(--paper))}
 .column-toggle[aria-expanded="true"] .column-toggle-icon svg{transform:rotate(45deg)}
 .column-toggle[aria-expanded="true"]:hover .column-toggle-icon svg{transform:rotate(135deg)}
 .column-toggle[aria-expanded="true"] .column-rule{background:var(--accent);opacity:1}
