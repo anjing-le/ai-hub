@@ -11,7 +11,10 @@ export function originalPublication(html) {
   }
   const day=html.match(/<time[^>]*datetime=["'](\d{4}-\d{2}-\d{2})["']/i)?.[1];
   if(day&&validDate(day))return {publishedAt:null,dateLabel:day,timePrecision:'original_day'};
-  const plain=text(html);
+  // Ignore navigation, scripts and unrelated recommended-post dates when reading visible dates.
+  const visible=html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'').replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi,'');
+  const heading=visible.search(/<\/h1>/i);
+  const plain=heading>=0?text(visible.slice(heading+5)).slice(0,700):'';
   const cn=plain.match(/日期\s*(\d{4}-\d{2}-\d{2})/);
   const en=plain.match(/\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2}),\s+(20\d{2})\b/);
   const fallback=cn?.[1]||(en?new Date(`${en[1]} ${en[2]}, ${en[3]} GMT`).toISOString().slice(0,10):null);

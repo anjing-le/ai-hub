@@ -32,6 +32,10 @@ if(!newsOnly){const [eqJs,sweRaw]=await Promise.all([get('eqbench-writing','http
 const base=await read('public/data/updates.json');const llm=newsOnly?null:await read('public/data/rankings-llmstats.json');
 // Editorial metadata only. Chinese headings are our own concise descriptions, keyed by the observed event.
 const headings=[
+ [/Project C2:/i,'AWS 介绍 Project C2：发现先进模型容易漏掉的罕见软件缺陷','hot'],
+ [/OpenRouter users spent more/i,'OpenRouter：Google 模型单日支出年内首次超过 Anthropic','hot'],
+ [/Safety-case-based pacing/i,'观点：当前不宜以安全论证机制主导前沿 AI 的放缓节奏','hot'],
+ [/Inside GitHub Copilot Code Review/i,'GitHub 介绍 Copilot 代码审查机制','products'],
  [/Yaowenjiaozi/i,'《咬文嚼字》发布2026年十大流行语，AI相关词语占半数','hot'],
  [/Bilibili Launches AI Open Source/i,'哔哩哔哩推出AI开源先锋计划，支持AI开发者','products'],
  [/Sophon-Realtime/i,'Sophon-Realtime v1 开源全双工语音模型','models'],
@@ -50,7 +54,8 @@ const headings=[
 const additions=[...tldr,...aibase].flatMap(item=>{const h=headings.find(([r])=>r.test(item.title));return [{...item,title:h?h[1]:item.title,track:h?h[2]:classifyHeadline(item.title)}];});
 const all=[];
 for(const [track,group]of Object.entries(base.tracks))for(const [i,item]of group.items.entries()) {
- const key=cleanUrl(item.originalUrl);if(key&&all.some(x=>cleanUrl(x.originalUrl)===key))continue;
+ const key=cleanUrl(item.originalUrl);const duplicate=key&&all.find(x=>cleanUrl(x.originalUrl)===key);
+ if(duplicate){if(track==='models')duplicate.track='models';continue;}
  const audio=track==='models'&&/Seed Audio 1\.5/i.test(item.title)&&all.find(x=>x.track==='models'&&/Seed Audio 1\.5/i.test(x.title));
  if(audio){
   // The same release may be featured via a secondary tutorial and its official announcement.

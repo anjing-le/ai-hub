@@ -16,3 +16,9 @@ test('new unseen headlines can be categorized without adding a historic keyword 
  assert.equal(classifyHeadline('A new SDK for building your workflow'),'products');
  assert.equal(classifyHeadline('Policy debate continues'),'hot');
 });
+
+test('visible publication date comes from article header rather than navigation or recommended stories',()=>{
+ const html='<nav>January 1, 2027</nav><h1>New research</h1><p>December 1, 2026</p><article>Body</article>';
+ assert.equal(originalPublication(html).dateLabel,'2026-12-01');
+ assert.equal(originalPublication('<nav>December 1, 2026</nav><h1>Undated post</h1><p>No publication date</p>'),null);
+});
