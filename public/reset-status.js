@@ -16,22 +16,22 @@ export function deriveAlertState(prod, freshness, nowMs) {
   const base = {activePending,activeElapsed,latest};
   const staleNote = freshness.isExpired ? ' · 数据待更新' : '';
   if (activePending) {
-    if (!Number.isFinite(end)) return {...base,tone:'warn',heroText:'有排期预告',heroNote:`${typeLabel(schedule.resetType)}${staleNote}`};
+    if (!Number.isFinite(end)) return {...base,tone:'warn',heroText:'有重置计划，时间待定',heroNote:`${typeLabel(schedule.resetType)}${staleNote}`};
     const isWindow = Number.isFinite(start) && start < end;
     const beforeWindow = isWindow && nowMs < start;
     const target = beforeWindow ? start : end;
     const prefix = beforeWindow ? '距预计时段开始' : isWindow ? '距预计时段结束' : schedule.scheduleConstraint === 'deadline' ? '距预计截止时间' : '距预计重置';
     const timeText = isWindow ? `${clock(start)} ～ ${clock(end)}` : clock(end);
-    return {...base,tone:freshness.isExpired?'warn':'active',heroText:`${prefix} ${formatCountdown(target-nowMs)}`,heroNote:`预计 ${timeText}（北京时间） · ${typeLabel(schedule.resetType)}${staleNote}`};
+    return {...base,tone:'warn',heroText:beforeWindow ? '有重置计划，尚未到预计时段' : isWindow ? '预计时段内，尚未确认重置' : '有重置计划，尚未确认',heroNote:`${prefix} ${formatCountdown(target-nowMs)} · 预计 ${timeText}（北京时间） · ${typeLabel(schedule.resetType)}${staleNote}`};
   }
   if (activeElapsed) {
     const elapsedTarget = Date.parse(activeElapsed.scheduleWindow?.endAt || '');
     const elapsedNote = Number.isFinite(elapsedTarget) && nowMs >= elapsedTarget
       ? `预计 ${clock(elapsedTarget)}（北京时间） · 已过 ${formatCountdown(Math.floor((nowMs-elapsedTarget)/1000)*1000)} · 尚无完成确认`
       : '尚无完成确认，到点不代表已完成重置';
-    return {...base,tone:'warn',heroText:'预计时间已到，等待确认',heroNote:`${elapsedNote}${staleNote}`};
+    return {...base,tone:'warn',heroText:'预计时间已过，尚未确认重置',heroNote:`${elapsedNote}${staleNote}`};
   }
-  if (freshness.isExpired) return {...base,tone:'expired',heroText:'数据快照已过期',heroNote:''};
-  if (latest?.time && dateKey(latest.time) === dateKey(nowMs)) return {...base,tone:'active',heroText:latest.resetType === 'banked'?'今日已发放重置卡':'今日已完成重置',heroNote:''};
-  return {...base,tone:'idle',heroText:'暂无排期预警',heroNote:''};
+  if (freshness.isExpired) return {...base,tone:'expired',heroText:'数据已过期，重置状态待核实',heroNote:''};
+  if (latest?.time && dateKey(latest.time) === dateKey(nowMs)) return {...base,tone:'active',heroText:latest.resetType === 'banked'?'今日已确认发放重置卡':'今日已确认重置',heroNote:''};
+  return {...base,tone:'idle',heroText:'今日暂无重置确认',heroNote:'暂无新的重置计划'};
 }
