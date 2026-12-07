@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "newsMaxAgeHours": 48,
+  "modelsMaxAgeDays": 14,
+  "itemsPerTrack": 6,
+  "modelChannels": [
+    {"id":"minimax-releases","name":"MiniMax 官方发布","url":"https://ir.minimax.io/news-events/new-releases","format":"minimax-index"},
+    {"id":"huggingface-model-blog","name":"Hugging Face 模型发布博客","url":"https://huggingface.co/blog/feed.xml","format":"rss"},
+    {"id":"vercel-model-changelog","name":"Vercel AI Gateway 模型上架","url":"https://vercel.com/atom","format":"atom"}
+  ]
+}

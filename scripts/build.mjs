@@ -167,7 +167,7 @@ function buildPrerenderedUpdatesHtml(updatesData, buildMs) {
     const linkAttrs = destination ? ` href="${escapeHtml(destination)}" target="_blank" rel="noopener noreferrer"` : '';
     const heroInner = lead
       ? `<${tag} class="status-hero-text is-news" data-news-id="${escapeHtml(lead.id)}"${linkAttrs}>${escapeHtml(lead.title)}</${tag}>`
-      : `<span class="status-hero-text is-news">暂无近期动态</span>`;
+      : `<span class="status-hero-text is-news">暂未收录近期动态</span>`;
 
     let factsHtml = '';
     if (lead) {

@@ -1,5 +1,16 @@
 # 数据源积累与最新进度
 
+## 2026-12-07 模型发布补充后最新清单（15入口，以本节为准）
+
+本轮新增3个公开渠道，已完成单轮采集并接入news任务，随配置周期更新；不新增另一套定时器。
+
+- 重置2：Did Codex Reset、Agy Reset。
+- 资讯与模型发布6：AIHOT资讯、TLDR AI、AIBase日报、MiniMax官方发布、Hugging Face模型发布博客、Vercel AI Gateway模型上架。
+- 排行榜7：AIHOT榜单、LLM Stats、EQ-Bench、SWE-bench、Artificial Analysis、Arena、Megaton。
+- 经验库：提示词0、Skill 0、工具0、开源项目0。
+
+入口：MiniMax https://ir.minimax.io/news-events/new-releases ，HF https://huggingface.co/blog/feed.xml ，Vercel https://vercel.com/atom 。MiniMax为官方发布索引；HF含官方编辑和发布者/社区作者文章，不统称HF官方模型；Vercel是平台接入公告。只有Vercel原帖才是其上架事件原始出处，不当作模型首次发布。模型保留14天，其他资讯48小时，参数见config/news-policy.json。以下为历史进度。
+
 ## 2026-12-02 当前完整清单（12入口，以本节为准）
 
 - 重置监控2：Did Codex Reset、Agy Reset。

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revision": "2026-12-07.1",
+  "revision": "2026-12-07.2",
   "enabled": true,
   "tickMinutes": 5,
   "timeZone": "Asia/Shanghai",
@@ -30,7 +30,7 @@
         "public/data/source-collection.json",
         "public/data/rankings.json"
       ],
-      "notes": "只维护已登记资讯源；原文24小时优先、48小时补充；信号时间不冒充发布时间"
+      "notes": "资讯正常48小时；模型发布按config/news-policy.json保留近14天，首发公告优先，平台上架明确标识；新增公开发布渠道随news任务采集，原始日期不改成抓取时间。"
     },
     {
       "id": "reset",

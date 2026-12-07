@@ -16,7 +16,10 @@
       "sourceIds": [
         "aihot-updates",
         "tldr-ai",
-        "aibase-daily"
+        "aibase-daily",
+        "minimax-releases",
+        "huggingface-model-blog",
+        "vercel-model-changelog"
       ]
     },
     {
@@ -224,6 +227,48 @@
       "limitations": "2026-12-02人工核对；榜单标注2026-11-03更新。路径年份2025不替代正文日期。固定提示词、专业评审和技术检查，不代表全部任务偏好；只收公开最小排名元数据，不读取付费报告，未启用自动采集。",
       "reusePolicy": "保留原始榜单与方法出处，仅记录模型名称和名次等最小事实；不复制报告、评语、图片或视频，不宣称商业授权。",
       "monitoringEnabled": false
+    },
+    {
+      "id": "minimax-releases",
+      "name": "MiniMax 官方发布",
+      "category": "news/updates",
+      "url": "https://ir.minimax.io/news-events/new-releases",
+      "publisherType": "公开模型发布渠道",
+      "provides": "MiniMax 官方发布索引和对应官方模型公告，保留公告真实日期。",
+      "method": "web",
+      "updateUrl": "https://ir.minimax.io/news-events/new-releases",
+      "verification": "http_page_verified",
+      "limitations": "本轮已完成匿名公开页面/Feed采集并接入news任务；真实发布日期与抓取时间分开。访问失败保留旧证据并报告。",
+      "reusePolicy": "仅保存标题、自写短标题、日期与原始链接；不镜像正文、媒体或整份文章。",
+      "monitoringEnabled": true
+    },
+    {
+      "id": "huggingface-model-blog",
+      "name": "Hugging Face 模型发布博客",
+      "category": "news/updates",
+      "url": "https://huggingface.co/blog/feed.xml",
+      "publisherType": "公开模型发布渠道",
+      "provides": "Hugging Face 博客RSS，包含官方编辑与模型发布者文章；不等于所有文章均为Hugging Face官方模型。",
+      "method": "rss",
+      "updateUrl": "https://huggingface.co/blog/feed.xml",
+      "verification": "http_page_verified",
+      "limitations": "本轮已完成匿名公开页面/Feed采集并接入news任务；真实发布日期与抓取时间分开。访问失败保留旧证据并报告。",
+      "reusePolicy": "仅保存标题、自写短标题、日期与原始链接；不镜像正文、媒体或整份文章。",
+      "monitoringEnabled": true
+    },
+    {
+      "id": "vercel-model-changelog",
+      "name": "Vercel AI Gateway 模型上架",
+      "category": "news/updates",
+      "url": "https://vercel.com/atom",
+      "publisherType": "公开模型发布渠道",
+      "provides": "Vercel官方平台接入公告，属于模型上架动态，不冒充模型全球首发。",
+      "method": "rss",
+      "updateUrl": "https://vercel.com/atom",
+      "verification": "http_page_verified",
+      "limitations": "本轮已完成匿名公开页面/Feed采集并接入news任务；真实发布日期与抓取时间分开。访问失败保留旧证据并报告。",
+      "reusePolicy": "仅保存标题、自写短标题、日期与原始链接；不镜像正文、媒体或整份文章。",
+      "monitoringEnabled": true
     }
   ],
   "evidenceFiles": [],

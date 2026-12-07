@@ -658,7 +658,7 @@ function buildUpdatesZone(trackKey, track, daily, toneClass, nowMs, isOpen) {
     link.dataset.newsId = lead.id;
     heroLine.append(link);
   } else {
-    heroLine.append(el('span', 'status-hero-text is-news', '暂无近期动态'));
+    heroLine.append(el('span', 'status-hero-text is-news', '暂未收录近期动态'));
   }
   hero.append(heroLine);
   main.append(hero);
