@@ -1,5 +1,7 @@
 # AI Hub
 
+- 2026-12-07 执行端最新入口：按config/maintenance.json定时调用 `npm run maintenance:run`，不要手工重写采集/发布流水线。每轮必须留下.maintenance/runs/<runId>/report.json、report.md及命令日志，并更新latest-run；包括无变化、无到期任务、失败、脏工作区、锁冲突。自动任务每轮都回复结果，覆盖“无变化不刷屏”的旧规则。只时间戳变化而不发布时要还原本轮产物，不留下自己制造的脏工作区。待线上验收不得先记成功或重复提交。另一台机器的运行事实只能根据其真实日志确认。
+
 - GitHub 仓库：anjing-le/ai-hub；本地目录：ai-hub.anjing.cc；域名：ai-hub.anjing.cc。
 - 纯前端静态门户。内容和栏目规划由用户逐步提供，未确认前不要擅自扩展。
 - 当前交付双模块 Tab、简况卡片与空白详情框架。重置监控是第一个候选模块，尚未接入；不显示虚构数据或假装监控已运行。

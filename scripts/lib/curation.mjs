@@ -27,6 +27,22 @@ export function parseAibase(html, issueUrl) {
   const body=arr[obj.summary], day=String(arr[obj.createTime]).slice(0,10);
   return [...body.matchAll(/<strong>(\d+)\.\s*([\s\S]*?)<\/strong>/gi)].map(([,rank,title])=>({id:`aibase-${idFor(issueUrl+'#'+rank)}`,title:text(title),originalUrl:null,canonicalUrl:issueUrl,sourceId:'aibase-daily',sourceRank:Number(rank),publishedAt:null,dateLabel:day,timePrecision:'issue_day'}));
 }
+// Current public index exposes issue titles/dates even when article payloads fail.
+export function parseAibaseIndex(html) {
+  const raw=html.match(/<script[^>]*id="__NUXT_DATA__"[^>]*>([\s\S]*?)<\/script>/i)?.[1];
+  if(!raw)throw Error('AIBase: missing public index data');
+  const data=JSON.parse(raw);
+  const issues=data.filter(x=>x&&typeof x==='object'&&!Array.isArray(x)&&'oid'in x&&'timestamp'in x&&'title'in x)
+    .map(x=>({id:String(data[x.oid]),title:data[x.title],date:String(data[x.timestamp]).slice(0,10)}))
+    .filter(x=>/^\d+$/.test(x.id)&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&typeof x.title==='string'&&/^AI日报/.test(x.title))
+    .sort((a,b)=>b.date.localeCompare(a.date)||Number(b.id)-Number(a.id));
+  const issue=issues[0];if(!issue)throw Error('AIBase: no dated public issues');
+  const url=`https://news.aibase.com/zh/daily/${issue.id}`;
+  return {url,items:issue.title.replace(/^AI日报\s*[:：]\s*/,'').split(/[;；]/).map((title,i)=>({
+    id:`aibase-${idFor(url+'#title-'+i)}`,title:text(title),originalUrl:null,canonicalUrl:url,
+    sourceId:'aibase-daily',sourceRank:i+1,publishedAt:null,dateLabel:issue.date,timePrecision:'issue_day',collectionMode:'issue_title_only'
+  })).filter(x=>x.title)};
+}
 export function parseEq(js) {
   const m=js.match(/let leaderboardDataCreativeWritingV3\s*=\s*`([\s\S]*?)`/);if(!m)throw Error('EQ-Bench: CSV missing');
   return m[1].trim().split('\n').slice(1).map(row=>{const [name,elo]=row.split(',');return {name:name.replace(/^\*/,''),sourceMetric:Number(elo)};}).filter(x=>x.name&&Number.isFinite(x.sourceMetric)).sort((a,b)=>b.sourceMetric-a.sourceMetric).slice(0,12).map((x,i)=>({...x,rank:i+1,sourceId:'eqbench-writing'}));

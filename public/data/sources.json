@@ -144,13 +144,13 @@
       "id": "aibase-daily",
       "name": "AIBase日报",
       "category": "news/updates",
-      "url": "https://news.aibase.com/daily",
+      "url": "https://news.aibase.com/zh/daily",
       "publisherType": "公开精选与评测参考",
       "provides": "中文AI热点与产品动态",
       "method": "web",
-      "updateUrl": "https://news.aibase.com/daily",
+      "updateUrl": "https://news.aibase.com/zh/daily",
       "verification": "http_page_verified",
-      "limitations": "已完成匿名单轮采集；刊载日不冒充事件发生时间。榜单方法不同，只综合位置参考，不展示或平均评分；尚未启用定时。 开发机旧小时任务已暂停；目标机按config/maintenance.json配置后才启用，首次自动触发尚未验证。",
+      "limitations": "旧英文日报入口无法加载。中文公开列表提供带日期的期刊标题；详情结构不可用时只采集标题分项，不伪造原文链接或发布时间，标记issue_title_only。",
       "reusePolicy": "只保存标题、日期、必要排名元数据与内部证据，不搬运摘要全文；原始出处单独核验，不回链聚合站。",
       "monitoringEnabled": false,
       "plannedSchedule": "config/maintenance.json; waiting for new executor setup"
@@ -228,5 +228,5 @@
   ],
   "evidenceFiles": [],
   "resetOn": "2026-11-30",
-  "updatedOn": "2026-12-02"
+  "updatedOn": "2026-12-07"
 }

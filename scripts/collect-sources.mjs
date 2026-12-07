@@ -4,7 +4,7 @@ import { readFile,writeFile,mkdir,rename } from 'node:fs/promises';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { createHash } from 'node:crypto';
-import { text,cleanUrl,primaryUrl,parseTldr,parseAibase,parseEq,parseSwe } from './lib/curation.mjs';
+import { text,cleanUrl,primaryUrl,parseTldr,parseAibase,parseAibaseIndex,parseEq,parseSwe } from './lib/curation.mjs';
 const exec=promisify(execFile),now=new Date().toISOString();
 const newsOnly=process.env.NEWS_ONLY==='1';
 const previous=await JSON.parse(await readFile('public/data/source-collection.json','utf8'));
@@ -21,8 +21,10 @@ async function collectTldr(){
  }catch(err){failures.push({sourceId:'tldr-ai',error:String(err.message).slice(0,180)});evidence['tldr-ai']=previous.evidence['tldr-ai'];return previous.records.tldr;}
 }
 async function collectAibase(){
- try{const list=await get('aibase-list','https://news.aibase.com/daily');const path=list.match(/href="(?:https:\/\/news.aibase.com)?(\/daily\/\d+)"/)?.[1];
- if(!path)throw Error('No issues');const url='https://news.aibase.com'+path;const rows=parseAibase(await get('aibase-daily',url),url);if(!rows.length)throw Error('No headlines');return rows;
+ try{const list=await get('aibase-list','https://news.aibase.com/zh/daily');const issue=parseAibaseIndex(list);
+ try{const rows=parseAibase(await get('aibase-daily',issue.url),issue.url);if(rows.length)return rows;}catch{/* Use only verified index headings, never invent article contents. */}
+ evidence['aibase-daily']={...evidence['aibase-list'],url:'https://news.aibase.com/zh/daily',issueUrl:issue.url,collectionMode:'issue_title_only',note:'Detail unavailable; only dated public issue title headings collected'};
+ return issue.items;
  }catch(err){failures.push({sourceId:'aibase-daily',error:String(err.message).slice(0,180)});evidence['aibase-daily']=previous.evidence['aibase-daily'];return previous.records.aibase;}
 }
 const [tldr,aibase]=await Promise.all([collectTldr(),collectAibase()]);
