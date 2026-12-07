@@ -2,8 +2,8 @@ import {readFile,writeFile,mkdir,rename,unlink} from 'node:fs/promises';
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import {randomUUID} from 'node:crypto';
-import {validateMaintenance,dueJobs,recordResult} from './lib/maintenance.mjs';
-import {sameBusiness,reportMarkdown} from './lib/maintenance-run.mjs';
+import {validateMaintenance,dueJobs} from './lib/maintenance.mjs';
+import {sameBusiness,reportMarkdown,applyRunResults} from './lib/maintenance-run.mjs';
 const exec=promisify(execFile),stamp=()=>new Date().toISOString();
 const runId=stamp().replace(/[:.]/g,'-')+'-'+process.pid;
 const root='.maintenance',folder=`${root}/runs/${runId}`;
@@ -24,7 +24,7 @@ const git=(...args)=>command('git',args);
 let token=null,config,state,committed=false,oursStaged=false,baseline=new Map();
 async function capture(paths){const out=new Map();for(const p of paths){try{out.set(p,await readFile(p,'utf8'));}catch(e){if(e.code!=='ENOENT')throw e;out.set(p,null);}}return out;}
 async function restore(snapshot){for(const [p,body]of snapshot)if(body===null)await unlink(p).catch(e=>{if(e.code!=='ENOENT')throw e;});else await writeFile(p,body);}
-async function recordJobs(jobs){for(const j of jobs)state=recordResult(config,state,j.id,j.outcome==='success'?'success':'failure');await atomic(root+'/state.json',state);}
+async function recordJobs(jobs){state=applyRunResults(config,state,jobs);await atomic(root+'/state.json',state);}
 async function verify(pending){
  const deadline=Date.now()+60000;
  while(Date.now()<deadline){
