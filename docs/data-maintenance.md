@@ -264,3 +264,5 @@ Codex排期目标为北京时间12月2日08:00。源站到期后尚无X/运营�
 本机重新采集AIHOT与重置源成功。AIBase旧英文日报入口返回Unable to load，中文列表迁移到/zh/daily，详情载荷不可用时降级读取有日期的公开期刊标题分项，原始链接保持null，标记issue_title_only；来源期刊日期仍按真实日期，不能用检查日期冒充新资讯。48小时之外不凑满栏目。
 
 新增maintenance:run统一执行、业务内容比较、未发布时间戳还原、任务结果记录、发布待验收恢复和每轮总结。详细入口与文件见executor-handoff.md。用户要求每轮都留下回复和报告，覆盖此前无变化静默规则。频次仍从maintenance.json读取，调度器必须在运行机器实际创建。
+
+新入口第一次实跑还确认LLM Stats图像榜的topModels改为React Flight数据引用，旧parseMedia将字符串当模型行而触发Invalid media row。已改为只解析公开JSON记录并解析其initialModels引用，不执行网页脚本；缺少引用或不认识的结构仍失败并保留旧快照，不能编造名次。AIBase源站空载荷仍可能间歇发生，增加一次有界重试，持续失败须报告而非掩盖。第一次运行日志如实记为published_partial，健康源已发布，失败源未标成功。

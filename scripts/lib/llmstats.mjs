@@ -43,7 +43,19 @@ export function parseMedia(html) {
     if(c==='"')quoted=true;else if(c==='[')depth++;else if(c===']'&&--depth===0){end=i+1;break;}
   }
   assert.ok(end>start,'Incomplete media ranking data');
-  const items=JSON.parse(flight.slice(start,end));assert.ok(Array.isArray(items)&&items.length,'Empty media ranking');
+  const rawItems=JSON.parse(flight.slice(start,end));assert.ok(Array.isArray(rawItems)&&rawItems.length,'Empty media ranking');
+  const items=rawItems.map(item=>{
+    if(typeof item!=='string')return item;
+    const ref=item.match(/^\$([0-9a-f]+):props:children:props:initialModels:(\d+)$/i);
+    assert.ok(ref,'Unsupported media data reference');
+    const row=flight.split('\n').find(line=>line.startsWith(ref[1]+':'));
+    assert.ok(row,'Missing media reference record');
+    const node=JSON.parse(row.slice(row.indexOf(':')+1));
+    assert.ok(Array.isArray(node)&&Array.isArray(node[3]?.children),'Invalid media reference component');
+    const models=node[3].children[3]?.initialModels;
+    assert.ok(Array.isArray(models)&&models[Number(ref[2])],'Missing referenced media model');
+    return models[Number(ref[2])];
+  });
   return items.sort((a,b)=>a.rank-b.rank).slice(0,8).map((item,i)=>{
     assert.ok(typeof item.name==='string'&&item.name.length>0&&Number.isSafeInteger(item.rank)&&item.rank>0,'Invalid media row');
     return {name:item.name,modelId:item.model_id,rank:i+1,sourceRank:item.rank,apiPrice:null};

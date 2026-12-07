@@ -17,6 +17,14 @@ test('media parser reads JSON only, preserving true order rather than capsule or
  assert.deepEqual(parseMedia(html).map(m=>m.name),['First','Second']);
  assert.throws(()=>parseMedia('<script>alert("not data")</script>'));
 });
+test('media parser resolves public Flight model references without executing page scripts',()=>{
+ const models=[{name:'Second',rank:2,model_id:'b'},{name:'First',rank:1,model_id:'a'}];
+ const record=['$','$component',null,{children:['$','$table',null,{initialModels:models}]}];
+ const flight='36:'+JSON.stringify(record)+'\n37:'+JSON.stringify({topModels:['$36:props:children:props:initialModels:0','$36:props:children:props:initialModels:1']});
+ const html=`<script>self.__next_f.push(${JSON.stringify([1,flight])})</script>`;
+ assert.deepEqual(parseMedia(html).map(x=>x.name),['First','Second']);
+ assert.throws(()=>parseMedia(html.replace('36:', '99:')));
+});
 test('writing uses declared source rank and retains verification flags, without public scores',()=>{
  const out=parseWriting({schemaVersion:1,records:[{rank:2,model:'B',modelId:'b',verifiedByLlmStats:false},{rank:1,model:'A',modelId:'a',verifiedByLlmStats:true}]});
  assert.equal(out[0].name,'A');assert.equal(out[1].verifiedBySource,false);assert.ok(!('score' in out[0]));assert.throws(()=>parseWriting({schemaVersion:2,records:[]}));

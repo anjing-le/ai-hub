@@ -62,7 +62,9 @@ try{
   }else{report.status='pending_verification';report.reason='上一轮仍待线上验收；未重复提交、未标记成功';}
  }else if(!config.enabled){report.status='disabled';report.reason='配置已关闭';}
  else{
-  const jobs=dueJobs(config,state);
+  const forced=process.argv.includes('--force');
+  report.forced=forced;
+  const jobs=forced?config.jobs.filter(j=>j.enabled):dueJobs(config,state);
   report.due=jobs.map(j=>j.id);report.disabled=config.jobs.filter(j=>!j.enabled).map(j=>({id:j.id,reason:j.notes}));
   const paths=[...new Set(jobs.flatMap(j=>j.outputs))];
   baseline=await capture(paths);await atomic(folder+'/before.json',Object.fromEntries(baseline));

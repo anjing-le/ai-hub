@@ -6,6 +6,8 @@
 
 每轮（包括没有到期任务、无变化、失败、已有锁、脏工作区）均生成 `.maintenance/runs/<runId>/report.json`、`report.md`、`commands.log`，并更新 `.maintenance/latest-run.json`、`latest-run.md`。这些记录只在本机，不提交Git。每次自动任务必须在回复中给出北京时间、本轮任务结果、变化、是否发布、线上验收、失败/降级与报告路径；无变化也回复，不再执行“无变化不刷屏”的旧规则。
 
+维护端修复解析后可手动执行一次 `npm run maintenance:run -- --force` 验证修复；它只运行enabled任务，不启用禁用主榜，也不修改周期。定时任务禁止使用--force，必须遵循到期与失败退避。
+
 发布等待超过本轮验收时间时，保存 `.maintenance/pending-publication.json`；下轮先验证该提交，不重复采集、重复提交，也不能先记success。来源部分失败必须在报告标failure，不能被其他健康来源掩盖。来源降级到公开标题也要列出collectionMode。意外退出留下的锁不能按年龄直接删除，核验持锁进程后处理。
 
 当前仅可确认GitHub上最后一次旧执行提交为2026-12-03；无法由仓库反推出另一台机器未触发、离线、脏工作区、推送失败等具体原因。之后用逐轮日志区分这些情况。调度配置与采集内容相互独立，克隆不会自动创建Codex任务。

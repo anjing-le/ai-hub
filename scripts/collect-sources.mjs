@@ -21,7 +21,11 @@ async function collectTldr(){
  }catch(err){failures.push({sourceId:'tldr-ai',error:String(err.message).slice(0,180)});evidence['tldr-ai']=previous.evidence['tldr-ai'];return previous.records.tldr;}
 }
 async function collectAibase(){
- try{const list=await get('aibase-list','https://news.aibase.com/zh/daily');const issue=parseAibaseIndex(list);
+ try{let issue;
+ for(let attempt=0;attempt<2;attempt++){
+  try{issue=parseAibaseIndex(await get('aibase-list','https://news.aibase.com/zh/daily'));break;}
+  catch(err){if(attempt===1)throw err;await new Promise(resolve=>setTimeout(resolve,1000));}
+ }
  try{const rows=parseAibase(await get('aibase-daily',issue.url),issue.url);if(rows.length)return rows;}catch{/* Use only verified index headings, never invent article contents. */}
  evidence['aibase-daily']={...evidence['aibase-list'],url:'https://news.aibase.com/zh/daily',issueUrl:issue.url,collectionMode:'issue_title_only',note:'Detail unavailable; only dated public issue title headings collected'};
  return issue.items;
