@@ -19,7 +19,7 @@
     "publish:rankings": "node scripts/publish-primary-rankings.mjs",
     "test:rankings": "node --test tests/primary-rankings.test.mjs",
     "sync:news": "npm run sync:aihot && NEWS_ONLY=1 npm run collect:sources",
-    "test:news": "node --test tests/news-freshness.test.mjs",
+    "test:news": "node --test tests/news-freshness.test.mjs tests/news-refresh.test.mjs",
     "maintenance:run": "node scripts/maintenance-run.mjs",
     "maintenance:plan": "node scripts/maintenance.mjs plan",
     "maintenance:lock": "node scripts/maintenance.mjs lock",

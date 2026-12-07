@@ -1224,3 +1224,27 @@ async function refreshResetSnapshot() {
 }
 setInterval(refreshResetSnapshot, 300000);
 document.addEventListener('visibilitychange', () => {if (!document.hidden) void refreshResetSnapshot();});
+
+let updatesRefreshing = false;
+async function refreshUpdatesSnapshot() {
+  if (document.hidden || updatesRefreshing) return;
+  updatesRefreshing = true;
+  try {
+    const response = await fetch('/data/updates-curated.json', {cache:'no-store',signal:AbortSignal.timeout(8000)});
+    if (!response.ok) return;
+    const data = await response.json();
+    if (!['hot','models','products'].every(key => Array.isArray(data?.tracks?.[key]?.items))) return;
+    const nextTime = Date.parse(data.syncedAt);
+    const previousTime = Date.parse(updatesState.data?.syncedAt);
+    if (!Number.isFinite(nextTime) || (Number.isFinite(previousTime) && nextTime < previousTime)) return;
+    if (JSON.stringify(data) === JSON.stringify(updatesState.data)) return;
+    updatesState.data = data;
+    updatesState.status = 'ready';
+    const slot = panel.querySelector('[data-summary-slot="news/updates"]');
+    if (slot) renderUpdatesUnified(slot, expandedColumns.get('news') === 'updates');
+  } catch { /* Retain the last valid news snapshot on network or parsing failure. */ }
+  finally { updatesRefreshing = false; }
+}
+void refreshUpdatesSnapshot();
+setInterval(refreshUpdatesSnapshot, 300000);
+document.addEventListener('visibilitychange', () => {if (!document.hidden) void refreshUpdatesSnapshot();});
