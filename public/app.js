@@ -945,6 +945,44 @@ function navigate(module) {
   render(true);
   window.scrollTo(0, 0);
 }
+// Layout preview only: popularity is editorial mock data, not measured usage.
+const PROMPT_MOCK_ITEMS = [
+  {title:'把复杂知识讲成人话',intro:'用生活里的例子，讲清楚一个难懂的概念。',heat:3,prompt:'请向一个没有相关背景的人解释【概念】。先用一句话说明它解决什么问题，再用一个贴近生活的类比解释原理，并说明类比的边界。最后给一个具体例子。使用自然、简洁的中文，不堆术语；不确定的地方明确说明。'},
+  {title:'让 AI 先问清楚再动手',intro:'先补齐关键条件，减少来回返工。',heat:3,prompt:'我想完成【任务】。请先检查目标、输入、限制与交付形式是否清楚。只问会真正影响结果的问题，每次最多三个；不要重复询问已提供的信息。条件明确后，先复述你的理解，再执行。无法确认的信息请标明，不要猜成事实。'},
+  {title:'把零散想法整理成方案',intro:'从一堆想法里，理出目标和下一步。',heat:2,prompt:'下面是我的零散想法：【粘贴内容】。请保留原意，整理成目标、已知条件、待确认问题和下一步行动。区分我明确说过的内容与合理推测，不擅自添加需求。用简洁中文，让每个行动都有明确的产出。'},
+  {title:'文章精读与行动清单',intro:'抓住观点和证据，留下能实践的收获。',heat:2,prompt:'请精读这篇文章：【文章】。概括作者的核心问题、主要结论和支撑证据，区分事实与观点；指出证据不足或值得质疑的地方。最后整理三条可执行的实践建议，不为了凑数编造内容。'},
+  {title:'给文案减掉 AI 味',intro:'保留自己的语气，删掉套话和空泛表达。',heat:1,prompt:'请修改以下文案：【文案】。保留原意和我的语气，删除套话、重复和空泛形容，用具体、自然的中文表达。不要增加未经证实的事实、数字或承诺。先给修改后的版本，再简短说明关键修改。'},
+  {title:'帮我找出方案的漏洞',intro:'从反例和失败场景，检查遗漏的条件。',heat:1,prompt:'请审查我的方案：【方案】。不要默认认同。找出错误前提、逻辑跳跃、缺失条件和可能失败的场景。每个问题都给出理由、具体反例和可行修改；明确区分已确认的问题与仍需验证的风险。'}
+];
+function renderPromptLibrary(container) {
+  container.classList.add('prompt-library');
+  container.append(el('p', 'prompt-preview-note', 'Mock · 热度为演示'));
+  const list = el('div', 'prompt-list');
+  [...PROMPT_MOCK_ITEMS].sort((a,b)=>b.heat-a.heat).forEach(item => {
+    const card = el('button', 'prompt-card');
+    card.type = 'button';
+    card.setAttribute('aria-label', `${item.title}，复制完整提示词`);
+    const head = el('span', 'prompt-card-head');
+    const heat = el('span', `prompt-heat is-level-${item.heat}`);
+    const heatLabel = ['','一般','较热','特别热'][item.heat];
+    heat.title = `演示热度：${heatLabel}`;
+    heat.setAttribute('aria-label', `演示热度：${heatLabel}`);
+    heat.innerHTML = Array.from({length:item.heat},()=>'<svg viewBox="0 0 24 28" aria-hidden="true"><path d="M13 2c2 7 8 9 8 15a9 9 0 0 1-18 0c0-3 1-6 4-9 0 4 2 5 3 3 2-3 2-6 3-9Z" fill="currentColor" stroke="#72543c" stroke-width="1.6" stroke-linejoin="round"/></svg>').join('');
+    head.append(el('span','prompt-card-title',item.title),heat);
+    card.append(head,el('span','prompt-card-intro',item.intro));
+    card.addEventListener('click',async()=>{
+      const status = document.querySelector('.contact-copy-status');
+      clearTimeout(copyStatusTimer);
+      try {await navigator.clipboard.writeText(item.prompt);status.textContent='提示词已复制';}
+      catch {status.textContent='未能复制提示词，请再试一次';}
+      status.classList.add('visible');
+      copyStatusTimer=setTimeout(()=>status.classList.remove('visible'),2500);
+    });
+    list.append(card);
+  });
+  container.append(list);
+}
+
 function render(animateSwitch = false) {
   document.querySelector('.hub').dataset.module = currentModule;
   tabs.forEach(tab => {
@@ -997,6 +1035,7 @@ function render(animateSwitch = false) {
       content.setAttribute('role', 'region');
       content.setAttribute('aria-labelledby', heading.id);
       content.dataset.contentSlot = `library/${id}`;
+      if (id === 'prompts') renderPromptLibrary(content);
       const card = el('div', 'overview-card');
       card.append(heading, content);
       column.append(card);
