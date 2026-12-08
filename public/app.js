@@ -1266,3 +1266,17 @@ async function refreshUpdatesSnapshot() {
 void refreshUpdatesSnapshot();
 setInterval(refreshUpdatesSnapshot, 300000);
 document.addEventListener('visibilitychange', () => {if (!document.hidden) void refreshUpdatesSnapshot();});
+
+// Align newly rendered icons with the existing page-wide beat, rather than
+// restarting their animation when a tab, snapshot or expansion changes.
+function syncIconMotion() {
+  for (const animation of document.getAnimations()) {
+    if (animation.animationName === 'column-hint-nudge' || animation.animationName === 'hub-icon-nudge') {
+      if (animation.startTime !== 0) animation.startTime = 0;
+    }
+  }
+}
+syncIconMotion();
+new MutationObserver(syncIconMotion).observe(panel, {
+  childList:true,subtree:true,attributes:true,attributeFilter:['aria-expanded']
+});

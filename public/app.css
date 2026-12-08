@@ -538,3 +538,17 @@ a.status-hero-text.is-news:hover,a.status-hero-text.is-news:focus-visible{text-d
 /* Manually curated library: independent columns with static headings. */
 .library-heading{text-align:center;padding-top:2px}
 .library-content{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden}
+
+/* Shared, quiet icon motion: same six-second beat as the expand hint. */
+.rank-medal-icon,.product-brand-icon,.contact-trigger img,.contact-trigger svg,.traffic-trigger svg{
+  transform-box:fill-box;transform-origin:50% 60%;
+  animation:hub-icon-nudge 6s ease-in-out 1s infinite;
+}
+@keyframes hub-icon-nudge{
+  0%,16%,100%{transform:scale(1) rotate(0deg)}
+  6%{transform:scale(1.18) rotate(14deg)}
+  11%{transform:scale(.96) rotate(-4deg)}
+}
+@media(prefers-reduced-motion:reduce){
+  .rank-medal-icon,.product-brand-icon,.contact-trigger img,.contact-trigger svg,.traffic-trigger svg{animation:none}
+}
