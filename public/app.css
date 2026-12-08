@@ -409,16 +409,47 @@ a.extra-row:hover,a.extra-row:focus-visible{background:rgba(48,45,41,.055)}
 .traffic-widget{position:relative;--flame-fill:#dc9a50;--flame-stroke:#805432;flex:none}
 .traffic-trigger{display:grid;place-items:center;width:30px;height:34px;padding:3px;border:0;background:transparent;border-radius:8px;transition:transform .18s}
 .traffic-trigger:hover{transform:translateY(-1px)}
-.traffic-flame{display:block;width:21px;height:25px}
+.traffic-flame{display:block;width:21px;height:25px;overflow:visible;transform-origin:50% 88%}
 .flame-body{fill:var(--flame-fill);stroke:var(--flame-stroke);stroke-width:1.6}
-.flame-core{fill:#f3d187;opacity:0}
-.flame-sheen{stroke:#fff3d4;stroke-width:1.3;opacity:0}
+.flame-core{fill:#f3d187;opacity:0;transform-box:fill-box;transform-origin:50% 86%}
+.flame-sheen{stroke:#fff3d4;stroke-width:1.3;opacity:0;transform-box:fill-box;transform-origin:50% 82%}
 [data-heat="quiet"]{--flame-fill:#ddcfad;--flame-stroke:#9c8e73}
+[data-heat="low"] .traffic-flame{animation:flame-burn-low 2.4s ease-in-out infinite}
 [data-heat="warm"]{--flame-fill:#df9642;--flame-stroke:#80512a}
-[data-heat="warm"] .flame-core{opacity:.85}
+[data-heat="warm"] .traffic-flame{animation:flame-burn-warm 1.45s ease-in-out infinite}
+[data-heat="warm"] .flame-core{opacity:.88;animation:flame-core-dance 1.05s ease-in-out infinite}
 [data-heat="high"]{--flame-fill:#e3a130;--flame-stroke:#865827}
-[data-heat="high"] .flame-core,[data-heat="high"] .flame-sheen{opacity:1}
+[data-heat="high"] .traffic-flame{animation:flame-burn-high .92s ease-in-out infinite}
+[data-heat="high"] .flame-core{opacity:1;animation:flame-core-dance .68s ease-in-out infinite}
+[data-heat="high"] .flame-sheen{opacity:1;animation:flame-sheen-glint .75s ease-in-out infinite}
 [data-heat="unavailable"]{--flame-fill:#ddd8ca;--flame-stroke:#a49b8b}
+[data-heat="unavailable"] .traffic-flame,[data-heat="quiet"] .traffic-flame{animation:none}
+@keyframes flame-burn-low{
+  0%,100%{transform:scale(1,1) rotate(0deg);filter:drop-shadow(0 0 1.5px rgba(220,154,80,.22))}
+  28%{transform:scale(.97,1.05) rotate(-2.5deg) skewX(1.5deg);filter:drop-shadow(0 -1px 3px rgba(220,154,80,.36))}
+  58%{transform:scale(1.03,.97) rotate(2deg) skewX(-1.5deg);filter:drop-shadow(0 0 2px rgba(220,154,80,.26))}
+  80%{transform:scale(.99,1.03) rotate(-1.5deg);filter:drop-shadow(0 -1px 2.5px rgba(220,154,80,.32))}
+}
+@keyframes flame-burn-warm{
+  0%,100%{transform:scale(1,1) rotate(0deg);filter:drop-shadow(0 -1px 3.5px rgba(223,150,66,.38))}
+  22%{transform:scale(.95,1.09) rotate(-4.5deg) skewX(3deg);filter:drop-shadow(0 -2px 5.5px rgba(223,150,66,.54))}
+  48%{transform:scale(1.05,.94) rotate(4deg) skewX(-2.5deg);filter:drop-shadow(0 -1px 4px rgba(223,150,66,.42))}
+  74%{transform:scale(.96,1.07) rotate(-3deg) skewX(2deg);filter:drop-shadow(0 -2px 5px rgba(223,150,66,.5))}
+}
+@keyframes flame-burn-high{
+  0%,100%{transform:scale(1,1.02) rotate(0deg);filter:drop-shadow(0 -1px 5px rgba(227,161,48,.52))}
+  20%{transform:scale(.92,1.15) rotate(-7deg) skewX(4.5deg);filter:drop-shadow(0 -3px 8px rgba(235,156,36,.75))}
+  45%{transform:scale(1.07,.92) rotate(6.5deg) skewX(-4.5deg);filter:drop-shadow(0 -1px 5.5px rgba(227,161,48,.56))}
+  70%{transform:scale(.94,1.12) rotate(-5deg) skewX(3.5deg);filter:drop-shadow(0 -2.5px 7.5px rgba(235,156,36,.72))}
+}
+@keyframes flame-core-dance{
+  0%,100%{transform:scale(1,1);opacity:.82}
+  50%{transform:scale(.9,1.14) translateY(-.4px);opacity:1}
+}
+@keyframes flame-sheen-glint{
+  0%,100%{transform:translateY(0) scaleY(1);opacity:.78}
+  50%{transform:translateY(-.7px) scaleY(1.12);opacity:1}
+}
 .traffic-widget:has(.traffic-trigger[aria-expanded="true"])::after{content:"";position:absolute;top:100%;left:0;width:100%;height:14px}
 .traffic-card{position:absolute;right:0;top:calc(100% + 10px);z-index:50;width:min(230px,calc(100vw - 24px));padding:15px 14px 10px;border:1.5px solid #4d473b;border-radius:15px 18px 14px 17px;background:#fbfaf6 url('/assets/contact/wechat-paper-v1.png') center/cover;box-shadow:2px 3px 0 #4d473b}
 .traffic-card h2{font:400 14px/1.5 var(--font-hand);color:#514d40;white-space:nowrap}
@@ -541,7 +572,7 @@ a.status-hero-text.is-news:hover,a.status-hero-text.is-news:focus-visible{text-d
 .library-content{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden}
 
 /* Shared, quiet icon motion: same six-second beat as the expand hint. */
-.rank-medal-icon,.product-brand-icon,.contact-trigger img,.contact-trigger svg,.traffic-trigger svg{
+.rank-medal-icon,.product-brand-icon,.contact-trigger img,.contact-trigger svg{
   transform-box:fill-box;transform-origin:50% 60%;
   animation:hub-icon-nudge 6s ease-in-out 1s infinite;
 }
@@ -551,7 +582,7 @@ a.status-hero-text.is-news:hover,a.status-hero-text.is-news:focus-visible{text-d
   11%{transform:scale(.96) rotate(-4deg)}
 }
 @media(prefers-reduced-motion:reduce){
-  .rank-medal-icon,.product-brand-icon,.contact-trigger img,.contact-trigger svg,.traffic-trigger svg{animation:none}
+  .rank-medal-icon,.product-brand-icon,.contact-trigger img,.contact-trigger svg,.traffic-flame,.flame-core,.flame-sheen{animation:none!important}
 }
 
 /* Library icon + title rows: full-height even distribution, larger centered icon+title, smooth hover drawer with zero horizontal shift. */
