@@ -1456,3 +1456,34 @@ syncIconMotion();
 new MutationObserver(syncIconMotion).observe(panel, {
   childList:true,subtree:true,attributes:true,attributeFilter:['aria-expanded']
 });
+
+// GPU-composited custom cursor on fine-pointer desktops to avoid macOS CSS cursor:url() flicker during animations.
+(function initCustomCursor() {
+  if (!window.matchMedia?.('(hover: hover) and (pointer: fine)').matches) return;
+  const cursor = el('div', 'site-cursor');
+  cursor.setAttribute('aria-hidden', 'true');
+  const defaultImg = document.createElement('img');
+  defaultImg.src = '/assets/cursors/richfree-cursor-20.png';
+  defaultImg.alt = '';
+  const pointerImg = document.createElement('img');
+  pointerImg.className = 'is-pointer';
+  pointerImg.src = '/assets/cursors/richfree-pointer-20.png';
+  pointerImg.alt = '';
+  cursor.append(defaultImg, pointerImg);
+  document.body.append(cursor);
+
+  const interactiveSel = 'a[href],button,[role="button"],[role="tab"],summary';
+  const hide = () => cursor.classList.remove('is-visible');
+  window.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    if (!(defaultImg.complete && defaultImg.naturalWidth > 0)) return;
+    document.documentElement.classList.add('has-custom-cursor');
+    cursor.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+    const hit = e.target?.closest?.(interactiveSel);
+    const isPointer = Boolean(hit && !hit.disabled && hit.getAttribute('aria-disabled') !== 'true');
+    cursor.classList.toggle('is-pointer', isPointer);
+    cursor.classList.add('is-visible');
+  }, { passive: true });
+  document.addEventListener('pointerleave', hide);
+  window.addEventListener('blur', hide);
+})();
