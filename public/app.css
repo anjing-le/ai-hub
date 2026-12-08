@@ -553,15 +553,27 @@ a.status-hero-text.is-news:hover,a.status-hero-text.is-news:focus-visible{text-d
   .rank-medal-icon,.product-brand-icon,.contact-trigger img,.contact-trigger svg,.traffic-trigger svg{animation:none}
 }
 
-.prompt-list{display:flex;flex-direction:column;gap:clamp(7px,1.2vh,12px);padding:2px 3px 8px}
-.prompt-card{display:flex;flex-direction:column;gap:7px;flex:none;width:100%;min-width:0;text-align:left;padding:clamp(10px,1.6vh,15px) 12px;border:0;border-radius:6px;background:transparent;color:var(--ink);cursor:pointer;transition:transform .22s ease}
+.prompt-list{display:flex;flex-direction:column;gap:0;padding:2px 3px 8px}
+.prompt-card{display:flex;flex-direction:column;gap:7px;flex:none;width:100%;min-width:0;text-align:left;padding:clamp(10px,1.6vh,15px) 12px;border:0;border-radius:6px;background:transparent;color:var(--ink);cursor:pointer;position:relative}
 .prompt-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
 .prompt-card-title{font-family:inherit;font-size:clamp(13px,1.9vh,16px);font-weight:600;line-height:1.45;overflow-wrap:anywhere}
 .prompt-card-intro{font-family:system-ui,sans-serif;font-size:12px;line-height:1.65;color:#797569;overflow-wrap:anywhere}
 .prompt-heat{display:inline-flex;flex:none;gap:1px;align-items:center;color:#c9bb96}
 .prompt-heat.is-level-2{color:#dfb16e}.prompt-heat.is-level-3{color:#edaa59}
 .prompt-heat svg{width:11px;height:15px;display:block}
-@media(hover:hover){.prompt-card:hover{transform:translateY(-2px)}}
+/* Open text rows; separators provide structure without bringing back card boxes. */
+.prompt-card:not(:last-child)::after{content:"";position:absolute;left:12px;right:12px;bottom:0;height:1px;background:linear-gradient(90deg,#a2aa8b38,#a2aa8b16 85%,transparent)}
+.prompt-card-intro{min-height:2lh}
+.prompt-card-head{transition:transform .22s ease}
+@media(hover:hover) and (pointer:fine){
+  .prompt-card-head{transform:translateY(12px)}
+  .prompt-card-intro{opacity:0;transform:translateY(4px);transition:opacity .22s ease,transform .22s ease}
+  .prompt-card:hover .prompt-card-head,.prompt-card:focus-visible .prompt-card-head{transform:none}
+  .prompt-card:hover .prompt-card-intro,.prompt-card:focus-visible .prompt-card-intro{opacity:1;transform:none}
+  .prompt-card:hover .prompt-card-title,.prompt-card:focus-visible .prompt-card-title{color:#536347}
+}
 .prompt-card:focus-visible{outline:2px solid #738663;outline-offset:2px}
 .prompt-card:active{transform:translateY(0)}
 @media(prefers-reduced-motion:reduce){.prompt-card{transition:none}.prompt-card:hover{transform:none}}
+
+@media(prefers-reduced-motion:reduce){.prompt-card-head,.prompt-card-intro{transition:none}}
