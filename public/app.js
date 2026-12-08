@@ -1108,11 +1108,10 @@ function renderLibraryColumn(colId, container) {
     titleWrap.append(el('span', 'library-row-title', item.title));
     main.append(buildLibraryIcon(colId, item), titleWrap);
     if (item.meta) main.append(el('span', 'library-meta is-stars', item.meta));
-    main.append(cueEl);
 
     const drawer = el('span', 'library-row-drawer');
     const drawerInner = el('span', 'library-row-drawer-inner');
-    drawerInner.append(el('span', 'library-row-intro', item.intro));
+    drawerInner.append(el('span', 'library-row-intro', item.intro), cueEl);
     drawer.append(drawerInner);
 
     row.append(main, drawer);
