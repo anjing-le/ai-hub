@@ -956,7 +956,6 @@ const PROMPT_MOCK_ITEMS = [
 ];
 function renderPromptLibrary(container) {
   container.classList.add('prompt-library');
-  container.append(el('p', 'prompt-preview-note', 'Mock · 热度为演示'));
   const list = el('div', 'prompt-list');
   [...PROMPT_MOCK_ITEMS].sort((a,b)=>b.heat-a.heat).forEach(item => {
     const card = el('button', 'prompt-card');

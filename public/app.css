@@ -553,16 +553,15 @@ a.status-hero-text.is-news:hover,a.status-hero-text.is-news:focus-visible{text-d
   .rank-medal-icon,.product-brand-icon,.contact-trigger img,.contact-trigger svg,.traffic-trigger svg{animation:none}
 }
 
-.prompt-preview-note{margin:0 0 8px;text-align:right;color:#8a8379;font-size:11px;line-height:1.5}
 .prompt-list{display:flex;flex-direction:column;gap:clamp(7px,1.2vh,12px);padding:2px 3px 8px}
-.prompt-card{display:flex;flex-direction:column;gap:7px;flex:none;width:100%;min-width:0;text-align:left;padding:clamp(10px,1.6vh,15px) 12px;border:1px solid #d8dbcba3;border-radius:13px 16px 12px 15px;background:#edf0e45e;color:var(--ink);cursor:pointer;transition:transform .22s ease,background .22s ease,box-shadow .22s ease}
+.prompt-card{display:flex;flex-direction:column;gap:7px;flex:none;width:100%;min-width:0;text-align:left;padding:clamp(10px,1.6vh,15px) 12px;border:0;border-radius:6px;background:transparent;color:var(--ink);cursor:pointer;transition:transform .22s ease}
 .prompt-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
 .prompt-card-title{font-family:inherit;font-size:clamp(13px,1.9vh,16px);font-weight:600;line-height:1.45;overflow-wrap:anywhere}
 .prompt-card-intro{font-family:system-ui,sans-serif;font-size:12px;line-height:1.65;color:#797569;overflow-wrap:anywhere}
 .prompt-heat{display:inline-flex;flex:none;gap:1px;align-items:center;color:#c9bb96}
 .prompt-heat.is-level-2{color:#dfb16e}.prompt-heat.is-level-3{color:#edaa59}
 .prompt-heat svg{width:11px;height:15px;display:block}
-@media(hover:hover){.prompt-card:hover{transform:translateY(-2px);background:#e8eddbad;box-shadow:0 4px 10px #39382d0a}}
+@media(hover:hover){.prompt-card:hover{transform:translateY(-2px)}}
 .prompt-card:focus-visible{outline:2px solid #738663;outline-offset:2px}
 .prompt-card:active{transform:translateY(0)}
 @media(prefers-reduced-motion:reduce){.prompt-card{transition:none}.prompt-card:hover{transform:none}}
