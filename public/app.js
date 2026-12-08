@@ -948,39 +948,175 @@ function navigate(module) {
   render(true);
   window.scrollTo(0, 0);
 }
-// Layout preview only: popularity is editorial mock data, not measured usage.
-const PROMPT_MOCK_ITEMS = [
-  {title:'把复杂知识讲成人话',intro:'用生活里的例子，讲清楚一个难懂的概念。',heat:3,prompt:'请向一个没有相关背景的人解释【概念】。先用一句话说明它解决什么问题，再用一个贴近生活的类比解释原理，并说明类比的边界。最后给一个具体例子。使用自然、简洁的中文，不堆术语；不确定的地方明确说明。'},
-  {title:'让 AI 先问清楚再动手',intro:'先补齐关键条件，减少来回返工。',heat:3,prompt:'我想完成【任务】。请先检查目标、输入、限制与交付形式是否清楚。只问会真正影响结果的问题，每次最多三个；不要重复询问已提供的信息。条件明确后，先复述你的理解，再执行。无法确认的信息请标明，不要猜成事实。'},
-  {title:'把零散想法整理成方案',intro:'从一堆想法里，理出目标和下一步。',heat:2,prompt:'下面是我的零散想法：【粘贴内容】。请保留原意，整理成目标、已知条件、待确认问题和下一步行动。区分我明确说过的内容与合理推测，不擅自添加需求。用简洁中文，让每个行动都有明确的产出。'},
-  {title:'文章精读与行动清单',intro:'抓住观点和证据，留下能实践的收获。',heat:2,prompt:'请精读这篇文章：【文章】。概括作者的核心问题、主要结论和支撑证据，区分事实与观点；指出证据不足或值得质疑的地方。最后整理三条可执行的实践建议，不为了凑数编造内容。'},
-  {title:'给文案减掉 AI 味',intro:'保留自己的语气，删掉套话和空泛表达。',heat:1,prompt:'请修改以下文案：【文案】。保留原意和我的语气，删除套话、重复和空泛形容，用具体、自然的中文表达。不要增加未经证实的事实、数字或承诺。先给修改后的版本，再简短说明关键修改。'},
-  {title:'帮我找出方案的漏洞',intro:'从反例和失败场景，检查遗漏的条件。',heat:1,prompt:'请审查我的方案：【方案】。不要默认认同。找出错误前提、逻辑跳跃、缺失条件和可能失败的场景。每个问题都给出理由、具体反例和可行修改；明确区分已确认的问题与仍需验证的风险。'}
-];
-function renderPromptLibrary(container) {
-  container.classList.add('prompt-library');
-  const list = el('div', 'prompt-list');
-  [...PROMPT_MOCK_ITEMS].sort((a,b)=>b.heat-a.heat).forEach(item => {
-    const card = el('button', 'prompt-card');
-    card.type = 'button';
-    card.setAttribute('aria-label', `${item.title}，复制完整提示词`);
-    const head = el('span', 'prompt-card-head');
-    const heat = el('span', `prompt-heat is-level-${item.heat}`);
-    const heatLabel = ['','一般','较热','特别热'][item.heat];
-    heat.title = `演示热度：${heatLabel}`;
-    heat.setAttribute('aria-label', `演示热度：${heatLabel}`);
-    heat.innerHTML = Array.from({length:item.heat},()=>'<svg viewBox="0 0 24 28" aria-hidden="true"><path d="M13 2c2 7 8 9 8 15a9 9 0 0 1-18 0c0-3 1-6 4-9 0 4 2 5 3 3 2-3 2-6 3-9Z" fill="currentColor" stroke="#72543c" stroke-width="1.6" stroke-linejoin="round"/></svg>').join('');
-    head.append(el('span','prompt-card-title',item.title),heat);
-    card.append(head,el('span','prompt-card-intro',item.intro));
-    card.addEventListener('click',async()=>{
-      const status = document.querySelector('.contact-copy-status');
-      clearTimeout(copyStatusTimer);
-      try {await navigator.clipboard.writeText(item.prompt);status.textContent='提示词已复制';}
-      catch {status.textContent='未能复制提示词，请再试一次';}
+// Layout preview only: popularity, tags and star labels are editorial mock data, not measured usage.
+const LIBRARY_MOCK_DATA = {
+  prompts: [
+    {title:'把复杂知识讲成人话',intro:'用生活里的例子，讲清楚一个难懂的概念。',heat:3,content:'请向一个没有相关背景的人解释【概念】。先用一句话说明它解决什么问题，再用一个贴近生活的类比解释原理，并说明类比的边界。最后给一个具体例子。使用自然、简洁的中文，不堆术语；不确定的地方明确说明。'},
+    {title:'让 AI 先问清楚再动手',intro:'先补齐关键条件，减少来回返工。',heat:3,content:'我想完成【任务】。请先检查目标、输入、限制与交付形式是否清楚。只问会真正影响结果的问题，每次最多三个；不要重复询问已提供的信息。条件明确后，先复述你的理解，再执行。无法确认的信息请标明，不要猜成事实。'},
+    {title:'把零散想法整理成方案',intro:'从一堆想法里，理出目标和下一步。',heat:2,content:'下面是我的零散想法：【粘贴内容】。请保留原意，整理成目标、已知条件、待确认问题和下一步行动。区分我明确说过的内容与合理推测，不擅自添加需求。用简洁中文，让每个行动都有明确的产出。'},
+    {title:'文章精读与行动清单',intro:'抓住观点和证据，留下能实践的收获。',heat:2,content:'请精读这篇文章：【文章】。概括作者的核心问题、主要结论和支撑证据，区分事实与观点；指出证据不足或值得质疑的地方。最后整理三条可执行的实践建议，不为了凑数编造内容。'},
+    {title:'给文案减掉 AI 味',intro:'保留自己的语气，删掉套话和空泛表达。',heat:1,content:'请修改以下文案：【文案】。保留原意和我的语气，删除套话、重复和空泛形容，用具体、自然的中文表达。不要增加未经证实的事实、数字或承诺。先给修改后的版本，再简短说明关键修改。'},
+    {title:'帮我找出方案的漏洞',intro:'从反例和失败场景，检查遗漏的条件。',heat:1,content:'请审查我的方案：【方案】。不要默认认同。找出错误前提、逻辑跳跃、缺失条件和可能失败的场景。每个问题都给出理由、具体反例和可行修改；明确区分已确认的问题与仍需验证的风险。'}
+  ],
+  skills: [
+    {title:'项目冷启动摸底',intro:'快速盘清仓库目录、构建命令与规范，生成项目说明书。',heat:3,content:'# project-bootstrap（演示 Skill）\n\n适用场景：刚接手新仓库或切换设备，想让 Agent 先摸清项目全貌再动手。\n\n触发方式：\n「用 project-bootstrap 分析当前仓库结构，整理构建、测试命令与关键约束，输出一份简洁的 AGENTS.md。」'},
+    {title:'周报与文档润色',intro:'把零散流水账改写成重点突出、无黑话的汇报与邮件。',heat:3,content:'# doc-polish（演示 Skill）\n\n适用场景：写周报、会议纪要、方案说明或对外沟通邮件。\n\n触发方式：\n「用 doc-polish 润色下面这段草稿：先给结论再分点，删掉套话和重复表达，保留我的原意。」'},
+    {title:'需求拆解与反问',intro:'先查证现状再追问关键边界，避免需求模糊就盲目开工。',heat:2,content:'# grilling（演示 Skill）\n\n适用场景：想落地一个新想法或复杂改造前，先做一轮压力测试。\n\n触发方式：\n「用 grilling 针对我的这个方案逐项追问，找出我忽略的边界条件、隐含假设和返工风险。」'},
+    {title:'前端视觉走查',intro:'自动检查桌面与手机视口截断、重叠与留白，留存截图证据。',heat:2,content:'# ui-visual-qa（演示 Skill）\n\n适用场景：完成页面改版后，验证多尺寸屏幕下的对齐与滚动表现。\n\n触发方式：\n「用 ui-visual-qa 检查当前页面在 1440×900 和 390×844 下的排版，排查截断、溢出并截图复核。」'},
+    {title:'结构化竞品调研',intro:'按统一维度横向对比工具与方案，区分已证实与待验证信息。',heat:1,content:'# structured-research（演示 Skill）\n\n适用场景：技术选型、工具对比或采购决策前的信息收敛。\n\n触发方式：\n「用 structured-research 对比这三个方案的适用场景、维护成本与风险，给出明确选型建议。」'},
+    {title:'提交记录整理',intro:'按改动语义梳理变更摘要与验证范围，方便协作回溯。',heat:1,content:'# commit-review（演示 Skill）\n\n适用场景：一轮迭代收尾前，自查改动范围并写清楚提交信息。\n\n触发方式：\n「检查当前工作区 diff，按功能归类改动，列出已验证和未验证项，再生成简洁的提交说明。」'}
+  ],
+  tools: [
+    {title:'Cursor',intro:'深度集成大模型的 AI 代码编辑器，擅长跨文件理解与重构。',tag:'IDE',url:'https://www.cursor.com/'},
+    {title:'NotebookLM',intro:'把文档、网页和音视频变成个人知识库，支持带引用的问答。',tag:'免费',url:'https://notebooklm.google.com/'},
+    {title:'Excalidraw',intro:'手绘风格在线白板，画架构图、草图和流程图极快且耐看。',tag:'开源',url:'https://excalidraw.com/'},
+    {title:'Perplexity',intro:'带实时引用来源的 AI 搜索引擎，适合快速查证事实与资料。',tag:'搜索',url:'https://www.perplexity.ai/'},
+    {title:'Raycast',intro:'快捷键驱动的效率启动器，可把常用 AI 指令放进全局呼出。',tag:'Mac',url:'https://www.raycast.com/'},
+    {title:'Cherry Studio',intro:'支持多模型切换与本地知识库的跨平台桌面 AI 客户端。',tag:'桌面端',url:'https://cherry-ai.com/'}
+  ],
+  opensource: [
+    {title:'Dify',intro:'可视化 LLM 应用与 Agent 工作流编排平台，适合快速搭原型。',stars:'90k+',url:'https://github.com/langgenius/dify'},
+    {title:'Open WebUI',intro:'界面清爽的自托管大模型对话前端，兼容 Ollama 与各类 API。',stars:'85k+',url:'https://github.com/open-webui/open-webui'},
+    {title:'n8n',intro:'可自部署的自动化工作流引擎，内置丰富的 AI Agent 节点。',stars:'75k+',url:'https://github.com/n8n-io/n8n'},
+    {title:'Browser Use',intro:'让大模型像人一样操作真实浏览器完成网页任务的开源框架。',stars:'55k+',url:'https://github.com/browser-use/browser-use'},
+    {title:'MarkItDown',intro:'微软开源的多格式文档转 Markdown 工具，适合喂给大模型。',stars:'45k+',url:'https://github.com/microsoft/markitdown'},
+    {title:'Repomix',intro:'一键把整个代码仓库打包成对 AI 友好的单文件上下文。',stars:'15k+',url:'https://github.com/yamadashy/repomix'}
+  ]
+};
+
+const LIBRARY_META = {
+  prompts: { label: '提示词', accent: 'var(--sage)', copyBtn: '一键复制提示词', copiedText: '提示词已复制' },
+  skills: { label: 'Skill', accent: 'var(--peach)', copyBtn: '复制使用说明', copiedText: 'Skill 说明已复制' }
+};
+
+let activeLibraryModal = null;
+let libraryModalTrigger = null;
+
+function closeLibraryModal() {
+  if (!activeLibraryModal) return;
+  activeLibraryModal.remove();
+  activeLibraryModal = null;
+  document.removeEventListener('keydown', onLibraryModalKeydown);
+  if (libraryModalTrigger && document.contains(libraryModalTrigger)) libraryModalTrigger.focus();
+  libraryModalTrigger = null;
+}
+
+function onLibraryModalKeydown(e) {
+  if (e.key === 'Escape') {
+    e.preventDefault();
+    closeLibraryModal();
+  }
+}
+
+function openLibraryModal(colId, item, triggerEl) {
+  closeLibraryModal();
+  libraryModalTrigger = triggerEl;
+  const meta = LIBRARY_META[colId] || LIBRARY_META.prompts;
+  const backdrop = el('div', 'library-modal-backdrop');
+  backdrop.style.setProperty('--accent', meta.accent);
+  const dialog = el('div', 'library-modal');
+  dialog.setAttribute('role', 'dialog');
+  dialog.setAttribute('aria-modal', 'true');
+  dialog.setAttribute('aria-labelledby', 'library-modal-title');
+
+  const top = el('div', 'library-modal-top');
+  const pill = el('span', 'library-modal-pill', meta.label);
+  const closeBtn = el('button', 'library-modal-close', '×');
+  closeBtn.type = 'button';
+  closeBtn.setAttribute('aria-label', '关闭预览');
+  closeBtn.addEventListener('click', closeLibraryModal);
+  top.append(pill, closeBtn);
+
+  const title = el('h3', 'library-modal-title', item.title);
+  title.id = 'library-modal-title';
+  const intro = el('p', 'library-modal-intro', item.intro);
+  const pre = el('pre', 'library-modal-body', item.content);
+
+  const foot = el('div', 'library-modal-foot');
+  const note = el('span', 'library-modal-note', 'Mock 演示内容 · 点击可直接复制');
+  const copyBtn = el('button', 'library-modal-copy', meta.copyBtn);
+  copyBtn.type = 'button';
+  let btnResetTimer = null;
+  copyBtn.addEventListener('click', async () => {
+    const status = document.querySelector('.contact-copy-status');
+    clearTimeout(copyStatusTimer);
+    clearTimeout(btnResetTimer);
+    try {
+      await navigator.clipboard.writeText(item.content);
+      copyBtn.textContent = '✓ 已复制';
+      copyBtn.classList.add('is-copied');
+      if (status) status.textContent = meta.copiedText;
+      btnResetTimer = setTimeout(() => {
+        copyBtn.textContent = meta.copyBtn;
+        copyBtn.classList.remove('is-copied');
+      }, 1800);
+    } catch {
+      if (status) status.textContent = '未能复制内容，请手动选中复制';
+    }
+    if (status) {
       status.classList.add('visible');
-      copyStatusTimer=setTimeout(()=>status.classList.remove('visible'),2500);
-    });
-    list.append(card);
+      copyStatusTimer = setTimeout(() => status.classList.remove('visible'), 2500);
+    }
+  });
+  foot.append(note, copyBtn);
+
+  dialog.append(top, title, intro, pre, foot);
+  backdrop.append(dialog);
+  backdrop.addEventListener('click', e => { if (e.target === backdrop) closeLibraryModal(); });
+  document.body.append(backdrop);
+  document.addEventListener('keydown', onLibraryModalKeydown);
+  activeLibraryModal = backdrop;
+  copyBtn.focus();
+}
+
+function buildHeatBadge(level) {
+  const heat = el('span', `prompt-heat is-level-${level}`);
+  const heatLabel = ['', '一般', '较热', '特别热'][level] || '一般';
+  heat.title = `演示热度：${heatLabel}`;
+  heat.setAttribute('aria-label', `演示热度：${heatLabel}`);
+  heat.innerHTML = Array.from({length: level}, () => '<svg viewBox="0 0 24 28" aria-hidden="true"><path d="M13 2c2 7 8 9 8 15a9 9 0 0 1-18 0c0-3 1-6 4-9 0 4 2 5 3 3 2-3 2-6 3-9Z" fill="currentColor" stroke="#72543c" stroke-width="1.6" stroke-linejoin="round"/></svg>').join('');
+  return heat;
+}
+
+function renderLibraryColumn(colId, container) {
+  const raw = LIBRARY_MOCK_DATA[colId];
+  if (!Array.isArray(raw) || !raw.length) return;
+  container.classList.add('library-column-body', `is-${colId}`);
+  const list = el('div', 'library-list');
+  const isModalType = colId === 'prompts' || colId === 'skills';
+  const items = isModalType ? [...raw].sort((a, b) => (b.heat || 0) - (a.heat || 0)) : raw;
+
+  items.forEach(item => {
+    const row = el(isModalType ? 'button' : 'a', 'library-row');
+    if (isModalType) {
+      row.type = 'button';
+      row.setAttribute('aria-label', `${item.title}，查看详情并复制`);
+      row.addEventListener('click', () => openLibraryModal(colId, item, row));
+    } else {
+      row.href = item.url;
+      row.target = '_blank';
+      row.rel = 'noopener noreferrer';
+      row.setAttribute('aria-label', `${item.title}，新标签打开官网`);
+    }
+
+    const head = el('span', 'library-row-head');
+    head.append(el('span', 'library-row-title', item.title));
+    if (isModalType) {
+      head.append(buildHeatBadge(item.heat || 1));
+    } else if (colId === 'tools' && item.tag) {
+      head.append(el('span', 'library-tag', item.tag));
+    } else if (colId === 'opensource' && item.stars) {
+      head.append(el('span', 'library-stars', `★ ${item.stars}`));
+    }
+
+    const foot = el('span', 'library-row-foot');
+    foot.append(
+      el('span', 'library-row-intro', item.intro),
+      el('span', 'library-row-cue', isModalType ? '查看' : '↗')
+    );
+
+    row.append(head, foot);
+    list.append(row);
   });
   container.append(list);
 }
@@ -1037,7 +1173,7 @@ function render(animateSwitch = false) {
       content.setAttribute('role', 'region');
       content.setAttribute('aria-labelledby', heading.id);
       content.dataset.contentSlot = `library/${id}`;
-      if (id === 'prompts') renderPromptLibrary(content);
+      renderLibraryColumn(id, content);
       const card = el('div', 'overview-card');
       card.append(heading, content);
       column.append(card);
