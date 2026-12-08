@@ -967,20 +967,20 @@ const LIBRARY_MOCK_DATA = {
     {title:'提交记录整理',intro:'按改动语义梳理变更摘要与验证范围，方便协作回溯。',heat:1,content:'# commit-review（演示 Skill）\n\n适用场景：一轮迭代收尾前，自查改动范围并写清楚提交信息。\n\n触发方式：\n「检查当前工作区 diff，按功能归类改动，列出已验证和未验证项，再生成简洁的提交说明。」'}
   ],
   tools: [
-    {title:'Cursor',intro:'深度集成大模型的 AI 代码编辑器，擅长跨文件理解与重构。',tag:'IDE',url:'https://www.cursor.com/'},
-    {title:'NotebookLM',intro:'把文档、网页和音视频变成个人知识库，支持带引用的问答。',tag:'免费',url:'https://notebooklm.google.com/'},
-    {title:'Excalidraw',intro:'手绘风格在线白板，画架构图、草图和流程图极快且耐看。',tag:'开源',url:'https://excalidraw.com/'},
-    {title:'Perplexity',intro:'带实时引用来源的 AI 搜索引擎，适合快速查证事实与资料。',tag:'搜索',url:'https://www.perplexity.ai/'},
-    {title:'Raycast',intro:'快捷键驱动的效率启动器，可把常用 AI 指令放进全局呼出。',tag:'Mac',url:'https://www.raycast.com/'},
-    {title:'Cherry Studio',intro:'支持多模型切换与本地知识库的跨平台桌面 AI 客户端。',tag:'桌面端',url:'https://cherry-ai.com/'}
+    {title:'Cursor',intro:'深度集成大模型的 AI 代码编辑器，擅长跨文件理解与重构。',heat:3,tag:'IDE',url:'https://www.cursor.com/'},
+    {title:'NotebookLM',intro:'把文档、网页和音视频变成个人知识库，支持带引用的问答。',heat:3,tag:'免费',url:'https://notebooklm.google.com/'},
+    {title:'Excalidraw',intro:'手绘风格在线白板，画架构图、草图和流程图极快且耐看。',heat:2,tag:'开源',url:'https://excalidraw.com/'},
+    {title:'Perplexity',intro:'带实时引用来源的 AI 搜索引擎，适合快速查证事实与资料。',heat:2,tag:'搜索',url:'https://www.perplexity.ai/'},
+    {title:'Raycast',intro:'快捷键驱动的效率启动器，可把常用 AI 指令放进全局呼出。',heat:1,tag:'Mac',url:'https://www.raycast.com/'},
+    {title:'Cherry Studio',intro:'支持多模型切换与本地知识库的跨平台桌面 AI 客户端。',heat:1,tag:'桌面端',url:'https://cherry-ai.com/'}
   ],
   opensource: [
-    {title:'Dify',intro:'可视化 LLM 应用与 Agent 工作流编排平台，适合快速搭原型。',stars:'90k+',url:'https://github.com/langgenius/dify'},
-    {title:'Open WebUI',intro:'界面清爽的自托管大模型对话前端，兼容 Ollama 与各类 API。',stars:'85k+',url:'https://github.com/open-webui/open-webui'},
-    {title:'n8n',intro:'可自部署的自动化工作流引擎，内置丰富的 AI Agent 节点。',stars:'75k+',url:'https://github.com/n8n-io/n8n'},
-    {title:'Browser Use',intro:'让大模型像人一样操作真实浏览器完成网页任务的开源框架。',stars:'55k+',url:'https://github.com/browser-use/browser-use'},
-    {title:'MarkItDown',intro:'微软开源的多格式文档转 Markdown 工具，适合喂给大模型。',stars:'45k+',url:'https://github.com/microsoft/markitdown'},
-    {title:'Repomix',intro:'一键把整个代码仓库打包成对 AI 友好的单文件上下文。',stars:'15k+',url:'https://github.com/yamadashy/repomix'}
+    {title:'Dify',intro:'可视化 LLM 应用与 Agent 工作流编排平台，适合快速搭原型。',heat:3,stars:'90k+',url:'https://github.com/langgenius/dify'},
+    {title:'Open WebUI',intro:'界面清爽的自托管大模型对话前端，兼容 Ollama 与各类 API。',heat:3,stars:'85k+',url:'https://github.com/open-webui/open-webui'},
+    {title:'n8n',intro:'可自部署的自动化工作流引擎，内置丰富的 AI Agent 节点。',heat:2,stars:'75k+',url:'https://github.com/n8n-io/n8n'},
+    {title:'Browser Use',intro:'让大模型像人一样操作真实浏览器完成网页任务的开源框架。',heat:2,stars:'55k+',url:'https://github.com/browser-use/browser-use'},
+    {title:'MarkItDown',intro:'微软开源的多格式文档转 Markdown 工具，适合喂给大模型。',heat:1,stars:'45k+',url:'https://github.com/microsoft/markitdown'},
+    {title:'Repomix',intro:'一键把整个代码仓库打包成对 AI 友好的单文件上下文。',heat:1,stars:'15k+',url:'https://github.com/yamadashy/repomix'}
   ]
 };
 
@@ -1069,25 +1069,17 @@ function openLibraryModal(colId, item, triggerEl) {
   copyBtn.focus();
 }
 
-function buildHeatBadge(level) {
-  const heat = el('span', `prompt-heat is-level-${level}`);
-  const heatLabel = ['', '一般', '较热', '特别热'][level] || '一般';
-  heat.title = `演示热度：${heatLabel}`;
-  heat.setAttribute('aria-label', `演示热度：${heatLabel}`);
-  heat.innerHTML = Array.from({length: level}, () => '<svg viewBox="0 0 24 28" aria-hidden="true"><path d="M13 2c2 7 8 9 8 15a9 9 0 0 1-18 0c0-3 1-6 4-9 0 4 2 5 3 3 2-3 2-6 3-9Z" fill="currentColor" stroke="#72543c" stroke-width="1.6" stroke-linejoin="round"/></svg>').join('');
-  return heat;
-}
-
 function renderLibraryColumn(colId, container) {
   const raw = LIBRARY_MOCK_DATA[colId];
   if (!Array.isArray(raw) || !raw.length) return;
   container.classList.add('library-column-body', `is-${colId}`);
   const list = el('div', 'library-list');
   const isModalType = colId === 'prompts' || colId === 'skills';
-  const items = isModalType ? [...raw].sort((a, b) => (b.heat || 0) - (a.heat || 0)) : raw;
+  const items = [...raw].sort((a, b) => (b.heat || 0) - (a.heat || 0));
 
   items.forEach(item => {
-    const row = el(isModalType ? 'button' : 'a', 'library-row');
+    const level = Math.min(3, Math.max(1, item.heat || 1));
+    const row = el(isModalType ? 'button' : 'a', `library-row is-heat-${level}`);
     if (isModalType) {
       row.type = 'button';
       row.setAttribute('aria-label', `${item.title}，查看详情并复制`);
@@ -1101,12 +1093,10 @@ function renderLibraryColumn(colId, container) {
 
     const head = el('span', 'library-row-head');
     head.append(el('span', 'library-row-title', item.title));
-    if (isModalType) {
-      head.append(buildHeatBadge(item.heat || 1));
-    } else if (colId === 'tools' && item.tag) {
-      head.append(el('span', 'library-tag', item.tag));
+    if (colId === 'tools' && item.tag) {
+      head.append(el('span', 'library-meta', item.tag));
     } else if (colId === 'opensource' && item.stars) {
-      head.append(el('span', 'library-stars', `★ ${item.stars}`));
+      head.append(el('span', 'library-meta is-stars', `★ ${item.stars}`));
     }
 
     const foot = el('span', 'library-row-foot');
