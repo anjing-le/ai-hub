@@ -948,125 +948,102 @@ function navigate(module) {
   render(true);
   window.scrollTo(0, 0);
 }
-// Layout preview only: popularity, tags and star labels are editorial mock data, not measured usage.
+// Layout preview only: entries, icons and prominence tiers are editorial mock data.
+const LIBRARY_ICON_SVGS = {
+  bulb: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.8 10.6c.7.6 1.3 1.4 1.5 2.4h4.6c.2-1 .8-1.8 1.5-2.4A6 6 0 0 0 12 3Z"/></svg>',
+  ask: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 0 1-11.2 6.5L4 19l1.2-4.2A7.5 7.5 0 1 1 20 11.5Z"/><path d="M10.2 9.5a2 2 0 1 1 2.9 1.8c-.7.4-1.1.9-1.1 1.7M12 15.8h.01"/></svg>',
+  plan: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="7" r="2.2"/><circle cx="18" cy="17" r="2.2"/><path d="M8.2 6.5h7.6M7.5 7.7l8.7 8"/></svg>',
+  book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H12v16H6.5A2.5 2.5 0 0 0 4 22V6.5ZM20 6.5A2.5 2.5 0 0 0 17.5 4H12v16h5.5a2.5 2.5 0 0 1 2.5 2V6.5Z"/></svg>',
+  pen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 4.5a2.8 2.8 0 0 1 0 4L9 18l-4.5 1.2L5.7 14.7 15.2 5.2a2.8 2.8 0 0 1 3.3-.7Z"/><path d="M13.5 6.8l3.7 3.7"/></svg>',
+  search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4M11 8.2v3.3M11 14h.01"/></svg>',
+  compass: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><polygon points="15.2 8.8 13.4 13.4 8.8 15.2 10.6 10.6 15.2 8.8" fill="currentColor" fill-opacity=".2"/></svg>',
+  sparkle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6-5.6-1.9 5.6-1.9L12 3Z"/><path d="M18.5 16.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z"/></svg>',
+  puzzle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4h4v2.2a1.8 1.8 0 1 0 0 3.6V12h2.2a1.8 1.8 0 1 1 3.6 0V14h-2.2a1.8 1.8 0 1 0 0 3.6V20h-4v-2.2a1.8 1.8 0 1 0-3.6 0V20H6v-4h2.2a1.8 1.8 0 1 0 0-3.6H6V8h4V4Z"/></svg>',
+  eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.6"/></svg>',
+  scales: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M5 8h14M8 20h8M5 8l-2.5 5h5L5 8ZM19 8l-2.5 5h5L19 8Z"/></svg>',
+  git: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="6" r="2.2"/><circle cx="7" cy="18" r="2.2"/><circle cx="17" cy="10" r="2.2"/><path d="M7 8.2v7.6M17 12.2a4.5 4.5 0 0 1-4.5 4.5H9.2"/></svg>',
+  cursor: '<svg viewBox="0 0 24 24" fill="none"><polygon points="12,3 20,7.6 20,16.4 12,21 4,16.4 4,7.6" fill="#2b2b2b"/><polygon points="12,3 20,7.6 12,12.2 4,7.6" fill="#4f4f4f"/><polygon points="12,12.2 20,7.6 20,16.4 12,21" fill="#181818"/><polygon points="12,6.4 16.6,9.2 12,17.2 11.4,12.4 7.4,9.2" fill="#f7f5ef"/></svg>',
+  notebooklm: '<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" fill="#e8f0fe"/><path d="M6.5 15.5a5.5 5.5 0 0 1 11 0M8.8 15.5a3.2 3.2 0 0 1 6.4 0M11 15.5a1 1 0 0 1 2 0" stroke="#2f5bea" stroke-width="1.9" stroke-linecap="round"/></svg>',
+  excalidraw: '<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" fill="#edeaff"/><path d="M8 16.2 15.6 7.8M13.5 7.5l2.8 2.5M7.2 16.8l2.5-.6-1.9-1.8-.6 2.4Z" stroke="#6965db" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  raycast: '<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" fill="#ffeceb"/><path d="M7.5 16.5 16.5 7.5M10.8 7.5h5.7v5.7M7.5 11.8v4.7h4.7" stroke="#ff6363" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  dify: '<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" fill="#e7f0ff"/><path d="M8.5 7.5h3.8a4.5 4.5 0 0 1 0 9H8.5v-9Z" stroke="#155eef" stroke-width="2" stroke-linejoin="round"/><circle cx="11.2" cy="12" r="1.4" fill="#155eef"/></svg>',
+  openwebui: '<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" fill="#eceae4"/><circle cx="10" cy="12" r="3.6" stroke="#2c2a26" stroke-width="1.9"/><path d="M16.2 8.4v7.2" stroke="#2c2a26" stroke-width="2.1" stroke-linecap="round"/></svg>',
+  n8n: '<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" fill="#ffecee"/><circle cx="7.5" cy="12" r="2" fill="#ea4b71"/><circle cx="16.5" cy="8.5" r="2" fill="#ea4b71"/><circle cx="16.5" cy="15.5" r="2" fill="#ea4b71"/><path d="M9.4 11.4 14.6 9.1M9.4 12.6l5.2 2.3" stroke="#ea4b71" stroke-width="1.7"/></svg>',
+  browseruse: '<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" fill="#e6f5f0"/><rect x="6" y="7" width="12" height="10" rx="2" stroke="#1b8a6b" stroke-width="1.7"/><path d="M6 10h12M12.5 12.2l3.8 2.2-1.7.7-.7 1.7-1.4-4.6Z" stroke="#1b8a6b" stroke-width="1.5" stroke-linejoin="round"/></svg>',
+  markitdown: '<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" fill="#eaf1f8"/><path d="M6.5 15.5v-7l3.2 3.8 3.2-3.8v7M16.8 8.8v6.4m0 0-2-2m2 2 2-2" stroke="#31689e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  repomix: '<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" fill="#f1ebfa"/><path d="M12 6.5 17.5 9.5v5L12 17.5 6.5 14.5v-5L12 6.5Z" stroke="#7552b5" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 12v5.5M12 12l5.5-2.5M12 12 6.5 9.5" stroke="#7552b5" stroke-width="1.5"/></svg>'
+};
+
 const LIBRARY_MOCK_DATA = {
   prompts: [
-    {title:'把复杂知识讲成人话',intro:'用生活里的例子，讲清楚一个难懂的概念。',heat:3,content:'请向一个没有相关背景的人解释【概念】。先用一句话说明它解决什么问题，再用一个贴近生活的类比解释原理，并说明类比的边界。最后给一个具体例子。使用自然、简洁的中文，不堆术语；不确定的地方明确说明。'},
-    {title:'让 AI 先问清楚再动手',intro:'先补齐关键条件，减少来回返工。',heat:3,content:'我想完成【任务】。请先检查目标、输入、限制与交付形式是否清楚。只问会真正影响结果的问题，每次最多三个；不要重复询问已提供的信息。条件明确后，先复述你的理解，再执行。无法确认的信息请标明，不要猜成事实。'},
-    {title:'把零散想法整理成方案',intro:'从一堆想法里，理出目标和下一步。',heat:2,content:'下面是我的零散想法：【粘贴内容】。请保留原意，整理成目标、已知条件、待确认问题和下一步行动。区分我明确说过的内容与合理推测，不擅自添加需求。用简洁中文，让每个行动都有明确的产出。'},
-    {title:'文章精读与行动清单',intro:'抓住观点和证据，留下能实践的收获。',heat:2,content:'请精读这篇文章：【文章】。概括作者的核心问题、主要结论和支撑证据，区分事实与观点；指出证据不足或值得质疑的地方。最后整理三条可执行的实践建议，不为了凑数编造内容。'},
-    {title:'给文案减掉 AI 味',intro:'保留自己的语气，删掉套话和空泛表达。',heat:1,content:'请修改以下文案：【文案】。保留原意和我的语气，删除套话、重复和空泛形容，用具体、自然的中文表达。不要增加未经证实的事实、数字或承诺。先给修改后的版本，再简短说明关键修改。'},
-    {title:'帮我找出方案的漏洞',intro:'从反例和失败场景，检查遗漏的条件。',heat:1,content:'请审查我的方案：【方案】。不要默认认同。找出错误前提、逻辑跳跃、缺失条件和可能失败的场景。每个问题都给出理由、具体反例和可行修改；明确区分已确认的问题与仍需验证的风险。'}
+    {title:'把复杂知识讲成人话',intro:'用生活例子讲清难懂概念，不堆术语。',heat:3,icon:'bulb',content:'请向一个没有相关背景的人解释【概念】。先用一句话说明它解决什么问题，再用一个贴近生活的类比解释原理，并说明类比的边界。最后给一个具体例子。使用自然、简洁的中文，不堆术语；不确定的地方明确说明。'},
+    {title:'让 AI 先问清楚再动手',intro:'先补齐目标和限制条件，减少来回返工。',heat:3,icon:'ask',content:'我想完成【任务】。请先检查目标、输入、限制与交付形式是否清楚。只问会真正影响结果的问题，每次最多三个；不要重复询问已提供的信息。条件明确后，先复述你的理解，再执行。无法确认的信息请标明，不要猜成事实。'},
+    {title:'把零散想法整理成方案',intro:'从一堆碎念里理出目标、边界和下一步。',heat:2,icon:'plan',content:'下面是我的零散想法：【粘贴内容】。请保留原意，整理成目标、已知条件、待确认问题和下一步行动。区分我明确说过的内容与合理推测，不擅自添加需求。用简洁中文，让每个行动都有明确的产出。'},
+    {title:'文章精读与行动清单',intro:'拆出观点与证据，留下三条可落地的动作。',heat:2,icon:'book',content:'请精读这篇文章：【文章】。概括作者的核心问题、主要结论和支撑证据，区分事实与观点；指出证据不足或值得质疑的地方。最后整理三条可执行的实践建议，不为了凑数编造内容。'},
+    {title:'给文案减掉 AI 味',intro:'删掉套话与空泛形容，保留原本的语气。',heat:1,icon:'pen',content:'请修改以下文案：【文案】。保留原意和我的语气，删除套话、重复和空泛形容，用具体、自然的中文表达。不要增加未经证实的事实、数字或承诺。先给修改后的版本，再简短说明关键修改。'},
+    {title:'帮我找出方案的漏洞',intro:'从反例和失败场景切入，提前排查隐患。',heat:1,icon:'search',content:'请审查我的方案：【方案】。不要默认认同。找出错误前提、逻辑跳跃、缺失条件和可能失败的场景。每个问题都给出理由、具体反例和可行修改；明确区分已确认的问题与仍需验证的风险。'}
   ],
   skills: [
-    {title:'项目冷启动摸底',intro:'快速盘清仓库目录、构建命令与规范，生成项目说明书。',heat:3,content:'# project-bootstrap（演示 Skill）\n\n适用场景：刚接手新仓库或切换设备，想让 Agent 先摸清项目全貌再动手。\n\n触发方式：\n「用 project-bootstrap 分析当前仓库结构，整理构建、测试命令与关键约束，输出一份简洁的 AGENTS.md。」'},
-    {title:'周报与文档润色',intro:'把零散流水账改写成重点突出、无黑话的汇报与邮件。',heat:3,content:'# doc-polish（演示 Skill）\n\n适用场景：写周报、会议纪要、方案说明或对外沟通邮件。\n\n触发方式：\n「用 doc-polish 润色下面这段草稿：先给结论再分点，删掉套话和重复表达，保留我的原意。」'},
-    {title:'需求拆解与反问',intro:'先查证现状再追问关键边界，避免需求模糊就盲目开工。',heat:2,content:'# grilling（演示 Skill）\n\n适用场景：想落地一个新想法或复杂改造前，先做一轮压力测试。\n\n触发方式：\n「用 grilling 针对我的这个方案逐项追问，找出我忽略的边界条件、隐含假设和返工风险。」'},
-    {title:'前端视觉走查',intro:'自动检查桌面与手机视口截断、重叠与留白，留存截图证据。',heat:2,content:'# ui-visual-qa（演示 Skill）\n\n适用场景：完成页面改版后，验证多尺寸屏幕下的对齐与滚动表现。\n\n触发方式：\n「用 ui-visual-qa 检查当前页面在 1440×900 和 390×844 下的排版，排查截断、溢出并截图复核。」'},
-    {title:'结构化竞品调研',intro:'按统一维度横向对比工具与方案，区分已证实与待验证信息。',heat:1,content:'# structured-research（演示 Skill）\n\n适用场景：技术选型、工具对比或采购决策前的信息收敛。\n\n触发方式：\n「用 structured-research 对比这三个方案的适用场景、维护成本与风险，给出明确选型建议。」'},
-    {title:'提交记录整理',intro:'按改动语义梳理变更摘要与验证范围，方便协作回溯。',heat:1,content:'# commit-review（演示 Skill）\n\n适用场景：一轮迭代收尾前，自查改动范围并写清楚提交信息。\n\n触发方式：\n「检查当前工作区 diff，按功能归类改动，列出已验证和未验证项，再生成简洁的提交说明。」'}
+    {title:'项目冷启动摸底',intro:'盘清仓库结构、命令与规范，生成项目手册。',heat:3,icon:'compass',filename:'project-bootstrap-SKILL.md',content:'---\nname: project-bootstrap\ndescription: 快速盘清仓库目录、构建测试命令与核心约束，输出项目 AGENTS.md。\n---\n\n1. 先检查目录结构、package.json / Makefile 与最近提交记录。\n2. 列出构建、测试、运行方式及关键目录职责。\n3. 输出简洁的项目规范文件，不猜测未验证的命令。'},
+    {title:'周报与文档润色',intro:'把零散流水账改写成重点清晰、无黑话的汇报。',heat:3,icon:'sparkle',filename:'doc-polish-SKILL.md',content:'---\nname: doc-polish\ndescription: 润色中文周报、会议纪要、方案说明或邮件。\n---\n\n1. 先说结论，再按逻辑分点说明。\n2. 删除空话、套话与重复表达，保留原意和语气。\n3. 不编造未经提供的数字、进度或承诺。'},
+    {title:'需求拆解与反问',intro:'先查现状再追问关键边界，避免需求模糊返工。',heat:2,icon:'puzzle',filename:'grilling-SKILL.md',content:'---\nname: grilling\ndescription: 在动手前对方案和需求做压力测试，暴露隐含假设与边界。\n---\n\n1. 先调查现有代码和文档事实，不问可自行查到的问题。\n2. 每次聚焦真正影响架构或返工的 1-3 个决策点。\n3. 达成一致后再给精简执行方案。'},
+    {title:'前端视觉走查',intro:'自动检查桌面与手机视口截断、重叠与留白。',heat:2,icon:'eye',filename:'ui-visual-qa-SKILL.md',content:'---\nname: ui-visual-qa\ndescription: 在多视口下检查页面溢出、截断、对比度并留存截图。\n---\n\n1. 覆盖 1440x900 桌面端与 390x844 移动端视口。\n2. 验证零横向溢出、交互状态切换与控制台零报错。\n3. 发现视觉问题直接定位样式并复测截图。'},
+    {title:'结构化竞品调研',intro:'按统一维度横向对比工具与方案，区分事实与推测。',heat:1,icon:'scales',filename:'structured-research-SKILL.md',content:'---\nname: structured-research\ndescription: 系统调研并对比技术框架、工具或产品方案。\n---\n\n1. 明确评估维度：能力、成本、风险、迁移代价。\n2. 严格区分已验证事实与合理推测，附来源链接。\n3. 给出面向当前场景的推荐结论。'},
+    {title:'提交记录整理',intro:'按改动语义梳理变更摘要与验证范围。',heat:1,icon:'git',filename:'commit-review-SKILL.md',content:'---\nname: commit-review\ndescription: 提交前自查 diff，整理清晰提交信息与验证范围。\n---\n\n1. 检查工作区 diff，确认无遗漏调试代码或误改文件。\n2. 列出已运行的构建与测试结果，诚实说明未验证范围。\n3. 生成简洁、准确的提交说明。'}
   ],
   tools: [
-    {title:'Cursor',intro:'深度集成大模型的 AI 代码编辑器，擅长跨文件理解与重构。',heat:3,tag:'IDE',url:'https://www.cursor.com/'},
-    {title:'NotebookLM',intro:'把文档、网页和音视频变成个人知识库，支持带引用的问答。',heat:3,tag:'免费',url:'https://notebooklm.google.com/'},
-    {title:'Excalidraw',intro:'手绘风格在线白板，画架构图、草图和流程图极快且耐看。',heat:2,tag:'开源',url:'https://excalidraw.com/'},
-    {title:'Perplexity',intro:'带实时引用来源的 AI 搜索引擎，适合快速查证事实与资料。',heat:2,tag:'搜索',url:'https://www.perplexity.ai/'},
-    {title:'Raycast',intro:'快捷键驱动的效率启动器，可把常用 AI 指令放进全局呼出。',heat:1,tag:'Mac',url:'https://www.raycast.com/'},
-    {title:'Cherry Studio',intro:'支持多模型切换与本地知识库的跨平台桌面 AI 客户端。',heat:1,tag:'桌面端',url:'https://cherry-ai.com/'}
+    {title:'Codex',intro:'OpenAI 编程智能体，擅长多文件代码理解与自动化任务。',heat:3,img:'/assets/brands/codex-crayon-v2.png',url:'https://openai.com/codex/'},
+    {title:'Antigravity',intro:'Google 推出的智能体协同开发环境，内置浏览器与工作流。',heat:3,img:'/assets/brands/antigravity-crayon-v2.png',url:'https://antigravity.google/'},
+    {title:'Cursor',intro:'深度集成大模型的 AI 代码编辑器，跨文件重构流畅。',heat:2,icon:'cursor',url:'https://www.cursor.com/'},
+    {title:'NotebookLM',intro:'把文档和视频变成可溯源问答的个人知识库。',heat:2,icon:'notebooklm',url:'https://notebooklm.google.com/'},
+    {title:'Excalidraw',intro:'手绘风格在线白板，画架构图和草图极快且耐看。',heat:1,icon:'excalidraw',url:'https://excalidraw.com/'},
+    {title:'Raycast',intro:'快捷键驱动的 Mac 效率启动器，随时呼出常用 AI 指令。',heat:1,icon:'raycast',url:'https://www.raycast.com/'}
   ],
   opensource: [
-    {title:'Dify',intro:'可视化 LLM 应用与 Agent 工作流编排平台，适合快速搭原型。',heat:3,stars:'90k+',url:'https://github.com/langgenius/dify'},
-    {title:'Open WebUI',intro:'界面清爽的自托管大模型对话前端，兼容 Ollama 与各类 API。',heat:3,stars:'85k+',url:'https://github.com/open-webui/open-webui'},
-    {title:'n8n',intro:'可自部署的自动化工作流引擎，内置丰富的 AI Agent 节点。',heat:2,stars:'75k+',url:'https://github.com/n8n-io/n8n'},
-    {title:'Browser Use',intro:'让大模型像人一样操作真实浏览器完成网页任务的开源框架。',heat:2,stars:'55k+',url:'https://github.com/browser-use/browser-use'},
-    {title:'MarkItDown',intro:'微软开源的多格式文档转 Markdown 工具，适合喂给大模型。',heat:1,stars:'45k+',url:'https://github.com/microsoft/markitdown'},
-    {title:'Repomix',intro:'一键把整个代码仓库打包成对 AI 友好的单文件上下文。',heat:1,stars:'15k+',url:'https://github.com/yamadashy/repomix'}
+    {title:'Dify',intro:'可视化 LLM 应用与 Agent 工作流编排平台。',heat:3,icon:'dify',meta:'★ 90k+',url:'https://github.com/langgenius/dify'},
+    {title:'Open WebUI',intro:'界面清爽的自托管大模型对话前端，兼容 Ollama。',heat:3,icon:'openwebui',meta:'★ 85k+',url:'https://github.com/open-webui/open-webui'},
+    {title:'n8n',intro:'可自部署的自动化工作流引擎，内置丰富 AI 节点。',heat:2,icon:'n8n',meta:'★ 75k+',url:'https://github.com/n8n-io/n8n'},
+    {title:'Browser Use',intro:'让大模型像人一样操作真实浏览器完成任务。',heat:2,icon:'browseruse',meta:'★ 55k+',url:'https://github.com/browser-use/browser-use'},
+    {title:'MarkItDown',intro:'微软开源的多格式文档转 Markdown 预处理工具。',heat:1,icon:'markitdown',meta:'★ 45k+',url:'https://github.com/microsoft/markitdown'},
+    {title:'Repomix',intro:'一键把代码仓库打包成对 AI 友好的单文件上下文。',heat:1,icon:'repomix',meta:'★ 15k+',url:'https://github.com/yamadashy/repomix'}
   ]
 };
 
-const LIBRARY_META = {
-  prompts: { label: '提示词', accent: 'var(--sage)', copyBtn: '一键复制提示词', copiedText: '提示词已复制' },
-  skills: { label: 'Skill', accent: 'var(--peach)', copyBtn: '复制使用说明', copiedText: 'Skill 说明已复制' }
-};
-
-let activeLibraryModal = null;
-let libraryModalTrigger = null;
-
-function closeLibraryModal() {
-  if (!activeLibraryModal) return;
-  activeLibraryModal.remove();
-  activeLibraryModal = null;
-  document.removeEventListener('keydown', onLibraryModalKeydown);
-  if (libraryModalTrigger && document.contains(libraryModalTrigger)) libraryModalTrigger.focus();
-  libraryModalTrigger = null;
+function showLibraryToast(message) {
+  const status = document.querySelector('.contact-copy-status');
+  if (!status) return;
+  clearTimeout(copyStatusTimer);
+  status.textContent = message;
+  status.classList.add('visible');
+  copyStatusTimer = setTimeout(() => status.classList.remove('visible'), 2500);
 }
 
-function onLibraryModalKeydown(e) {
-  if (e.key === 'Escape') {
-    e.preventDefault();
-    closeLibraryModal();
+function triggerSkillDownload(filename, content) {
+  const blob = new Blob([content], { type: 'text/markdown;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function buildLibraryIcon(colId, item) {
+  const wrap = el('span', `library-icon is-${colId}${item.img ? ' is-img' : ''}`);
+  wrap.setAttribute('aria-hidden', 'true');
+  if (item.img) {
+    const img = document.createElement('img');
+    img.src = item.img;
+    img.alt = '';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    wrap.append(img);
+  } else if (item.icon && LIBRARY_ICON_SVGS[item.icon]) {
+    wrap.innerHTML = LIBRARY_ICON_SVGS[item.icon];
   }
-}
-
-function openLibraryModal(colId, item, triggerEl) {
-  closeLibraryModal();
-  libraryModalTrigger = triggerEl;
-  const meta = LIBRARY_META[colId] || LIBRARY_META.prompts;
-  const backdrop = el('div', 'library-modal-backdrop');
-  backdrop.style.setProperty('--accent', meta.accent);
-  const dialog = el('div', 'library-modal');
-  dialog.setAttribute('role', 'dialog');
-  dialog.setAttribute('aria-modal', 'true');
-  dialog.setAttribute('aria-labelledby', 'library-modal-title');
-
-  const top = el('div', 'library-modal-top');
-  const pill = el('span', 'library-modal-pill', meta.label);
-  const closeBtn = el('button', 'library-modal-close', '×');
-  closeBtn.type = 'button';
-  closeBtn.setAttribute('aria-label', '关闭预览');
-  closeBtn.addEventListener('click', closeLibraryModal);
-  top.append(pill, closeBtn);
-
-  const title = el('h3', 'library-modal-title', item.title);
-  title.id = 'library-modal-title';
-  const intro = el('p', 'library-modal-intro', item.intro);
-  const pre = el('pre', 'library-modal-body', item.content);
-
-  const foot = el('div', 'library-modal-foot');
-  const note = el('span', 'library-modal-note', 'Mock 演示内容 · 点击可直接复制');
-  const copyBtn = el('button', 'library-modal-copy', meta.copyBtn);
-  copyBtn.type = 'button';
-  let btnResetTimer = null;
-  copyBtn.addEventListener('click', async () => {
-    const status = document.querySelector('.contact-copy-status');
-    clearTimeout(copyStatusTimer);
-    clearTimeout(btnResetTimer);
-    try {
-      await navigator.clipboard.writeText(item.content);
-      copyBtn.textContent = '✓ 已复制';
-      copyBtn.classList.add('is-copied');
-      if (status) status.textContent = meta.copiedText;
-      btnResetTimer = setTimeout(() => {
-        copyBtn.textContent = meta.copyBtn;
-        copyBtn.classList.remove('is-copied');
-      }, 1800);
-    } catch {
-      if (status) status.textContent = '未能复制内容，请手动选中复制';
-    }
-    if (status) {
-      status.classList.add('visible');
-      copyStatusTimer = setTimeout(() => status.classList.remove('visible'), 2500);
-    }
-  });
-  foot.append(note, copyBtn);
-
-  dialog.append(top, title, intro, pre, foot);
-  backdrop.append(dialog);
-  backdrop.addEventListener('click', e => { if (e.target === backdrop) closeLibraryModal(); });
-  document.body.append(backdrop);
-  document.addEventListener('keydown', onLibraryModalKeydown);
-  activeLibraryModal = backdrop;
-  copyBtn.focus();
+  return wrap;
 }
 
 function renderLibraryColumn(colId, container) {
@@ -1074,38 +1051,71 @@ function renderLibraryColumn(colId, container) {
   if (!Array.isArray(raw) || !raw.length) return;
   container.classList.add('library-column-body', `is-${colId}`);
   const list = el('div', 'library-list');
-  const isModalType = colId === 'prompts' || colId === 'skills';
+  const isPrompt = colId === 'prompts';
+  const isSkill = colId === 'skills';
+  const isButton = isPrompt || isSkill;
   const items = [...raw].sort((a, b) => (b.heat || 0) - (a.heat || 0));
 
   items.forEach(item => {
     const level = Math.min(3, Math.max(1, item.heat || 1));
-    const row = el(isModalType ? 'button' : 'a', `library-row is-heat-${level}`);
-    if (isModalType) {
+    const row = el(isButton ? 'button' : 'a', `library-row is-heat-${level}`);
+    const cueDefault = isPrompt ? '点击复制' : isSkill ? '下载 MD' : '前往 ↗';
+    const cueEl = el('span', 'library-row-cue', cueDefault);
+
+    if (isPrompt) {
       row.type = 'button';
-      row.setAttribute('aria-label', `${item.title}，查看详情并复制`);
-      row.addEventListener('click', () => openLibraryModal(colId, item, row));
+      row.setAttribute('aria-label', `${item.title}，点击复制提示词`);
+      let resetTimer = null;
+      row.addEventListener('click', async () => {
+        clearTimeout(resetTimer);
+        try {
+          await navigator.clipboard.writeText(item.content);
+          cueEl.textContent = '✓ 已复制';
+          row.classList.add('is-done');
+          showLibraryToast(`已复制提示词：${item.title}`);
+        } catch {
+          showLibraryToast('未能复制提示词，请再试一次');
+        }
+        resetTimer = setTimeout(() => {
+          cueEl.textContent = cueDefault;
+          row.classList.remove('is-done');
+        }, 1800);
+      });
+    } else if (isSkill) {
+      row.type = 'button';
+      row.setAttribute('aria-label', `${item.title}，点击下载 Skill 文件`);
+      let resetTimer = null;
+      row.addEventListener('click', () => {
+        clearTimeout(resetTimer);
+        triggerSkillDownload(item.filename || `${item.title}.md`, item.content);
+        cueEl.textContent = '✓ 已下载';
+        row.classList.add('is-done');
+        showLibraryToast(`已下载 ${item.filename || 'SKILL.md'}`);
+        resetTimer = setTimeout(() => {
+          cueEl.textContent = cueDefault;
+          row.classList.remove('is-done');
+        }, 1800);
+      });
     } else {
       row.href = item.url;
       row.target = '_blank';
       row.rel = 'noopener noreferrer';
-      row.setAttribute('aria-label', `${item.title}，新标签打开官网`);
+      row.setAttribute('aria-label', `${item.title}，新标签跳转`);
     }
 
-    const head = el('span', 'library-row-head');
-    head.append(el('span', 'library-row-title', item.title));
-    if (colId === 'tools' && item.tag) {
-      head.append(el('span', 'library-meta', item.tag));
-    } else if (colId === 'opensource' && item.stars) {
-      head.append(el('span', 'library-meta is-stars', `★ ${item.stars}`));
-    }
+    const main = el('span', 'library-row-main');
+    const titleWrap = el('span', 'library-row-title-wrap');
+    titleWrap.append(el('span', 'library-row-title', item.title));
+    main.append(buildLibraryIcon(colId, item), titleWrap);
+    if (item.meta) main.append(el('span', 'library-meta is-stars', item.meta));
+    main.append(cueEl);
 
-    const foot = el('span', 'library-row-foot');
-    foot.append(
-      el('span', 'library-row-intro', item.intro),
-      el('span', 'library-row-cue', isModalType ? '查看' : '↗')
-    );
+    const drawer = el('span', 'library-row-drawer');
+    const drawerInner = el('span', 'library-row-drawer-inner');
+    drawerInner.append(el('span', 'library-row-intro', item.intro));
+    drawer.append(drawerInner);
 
-    row.append(head, foot);
+    row.append(main, drawer);
     list.append(row);
   });
   container.append(list);
