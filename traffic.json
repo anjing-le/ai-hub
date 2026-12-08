@@ -6,12 +6,12 @@
   "excludeBots": true,
   "windowStart": "2026-12-07T20:00:00.000Z",
   "windowEnd": "2026-12-08T20:00:00.000Z",
-  "generatedAt": "2026-12-08T20:00:13.173Z",
-  "expiresAt": "2026-12-08T23:00:13.173Z",
+  "generatedAt": "2026-12-08T20:20:13.764Z",
+  "expiresAt": "2026-12-08T23:20:13.764Z",
   "bucketMinutes": 60,
   "completeHours": true,
-  "sampled": true,
-  "totalVisits": 30,
+  "sampled": false,
+  "totalVisits": 29,
   "hourly": [
     {
       "at": "2026-12-07T20:00:00.000Z",
@@ -63,15 +63,15 @@
     },
     {
       "at": "2026-12-08T08:00:00.000Z",
-      "visits": 10
+      "visits": 4
     },
     {
       "at": "2026-12-08T09:00:00.000Z",
-      "visits": 0
+      "visits": 16
     },
     {
       "at": "2026-12-08T10:00:00.000Z",
-      "visits": 20
+      "visits": 7
     },
     {
       "at": "2026-12-08T11:00:00.000Z",
@@ -95,7 +95,7 @@
     },
     {
       "at": "2026-12-08T16:00:00.000Z",
-      "visits": 0
+      "visits": 2
     },
     {
       "at": "2026-12-08T17:00:00.000Z",
