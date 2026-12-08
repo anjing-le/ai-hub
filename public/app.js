@@ -957,6 +957,7 @@ function render(animateSwitch = false) {
   columns.className = `cards ${currentModule}`;
   const module = currentModule;
   function updateExpansion() {
+    if (module !== 'news') return;
     const active = expandedColumns.get(module);
     columns.style.setProperty('--column-tracks', modules[module].items.map(([id]) =>
       active ? (id === active ? 'minmax(0, 3.6fr)' : 'minmax(150px, 1fr)') : 'minmax(0, 1fr)'
@@ -985,6 +986,23 @@ function render(animateSwitch = false) {
     column.dataset.column = id;
     column.style.setProperty('--accent', accent);
     const heading = document.createElement('h2');
+    if (module === 'library') {
+      heading.id = `heading-library-${id}`;
+      heading.className = 'library-heading';
+      const title = el('span', 'card-title', name);
+      const line = el('span', 'column-rule');
+      line.setAttribute('aria-hidden', 'true');
+      heading.append(title, line);
+      const content = el('div', 'library-content');
+      content.setAttribute('role', 'region');
+      content.setAttribute('aria-labelledby', heading.id);
+      content.dataset.contentSlot = `library/${id}`;
+      const card = el('div', 'overview-card');
+      card.append(heading, content);
+      column.append(card);
+      columns.append(column);
+      return;
+    }
     const toggle = document.createElement('button');
     toggle.className = 'column-toggle';
     toggle.id = `column-${currentModule}-${id}`;

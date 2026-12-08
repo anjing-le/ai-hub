@@ -52,7 +52,7 @@ button{font:inherit;color:inherit}button:focus-visible,a:focus-visible,[tabindex
 
 .cards{flex:1;display:grid;gap:var(--cards-gap);align-items:stretch;height:100%;min-height:0;transition:grid-template-columns .36s cubic-bezier(.4,0,.2,1)}
 .cards.news{grid-template-columns:var(--column-tracks,repeat(3,minmax(0,1fr)))}
-.cards.library{grid-template-columns:var(--column-tracks,repeat(4,minmax(0,1fr)))}
+.cards.library{grid-template-columns:repeat(4,minmax(0,1fr))}
 
 .module-column{min-width:0;min-height:0;height:100%}
 .overview-card{height:100%;min-width:0;min-height:0;position:relative;display:flex;flex-direction:column;align-items:stretch;text-align:left;padding:clamp(8px,1.3vh,12px) var(--card-px) clamp(9px,1.5vh,15px);background:rgba(255,253,250,.76);border:2px solid var(--ink);border-radius:19px 23px 17px 21px;box-shadow:3px 4px 0 var(--ink);transition:background .28s;overflow:hidden}
@@ -64,8 +64,8 @@ button{font:inherit;color:inherit}button:focus-visible,a:focus-visible,[tabindex
 .column-toggle{display:block;width:100%;min-height:clamp(32px,4.5vh,44px);padding:0;border:0;border-radius:8px;background:transparent;text-align:center}
 .column-toggle-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(26px,1fr);align-items:center;gap:6px;width:100%}
 .column-toggle-row::before{content:""}
-.column-toggle .card-title{display:inline-block;position:relative;isolation:isolate;max-width:100%;padding:1px 16px;font-size:clamp(18px,2.4vh,22px);line-height:1.35;font-weight:400;letter-spacing:.05em;overflow-wrap:anywhere;transition:transform .22s cubic-bezier(.34,1.56,.64,1)}
-.column-toggle .card-title::before{display:block;content:"";position:absolute;z-index:-1;inset:4px -7px 1px;background-color:var(--accent);background-image:repeating-linear-gradient(-6deg,transparent 0 3px,#fff6 3px 4px,transparent 4px 6px);opacity:.54;transform:rotate(-1.5deg);transition:opacity .22s ease,transform .24s cubic-bezier(.34,1.56,.64,1);border-radius:36% 28% 38% 24% / 24% 38% 24% 40%;clip-path:polygon(2% 12%,18% 5%,37% 9%,55% 2%,77% 7%,96% 4%,99% 24%,97% 44%,100% 66%,96% 88%,79% 95%,58% 91%,40% 98%,22% 92%,3% 96%,0 75%,3% 55%,0 34%)}
+.column-toggle .card-title,.library-heading .card-title{display:inline-block;position:relative;isolation:isolate;max-width:100%;padding:1px 16px;font-size:clamp(18px,2.4vh,22px);line-height:1.35;font-weight:400;letter-spacing:.05em;overflow-wrap:anywhere;transition:transform .22s cubic-bezier(.34,1.56,.64,1)}
+.column-toggle .card-title::before,.library-heading .card-title::before{display:block;content:"";position:absolute;z-index:-1;inset:4px -7px 1px;background-color:var(--accent);background-image:repeating-linear-gradient(-6deg,transparent 0 3px,#fff6 3px 4px,transparent 4px 6px);opacity:.54;transform:rotate(-1.5deg);transition:opacity .22s ease,transform .24s cubic-bezier(.34,1.56,.64,1);border-radius:36% 28% 38% 24% / 24% 38% 24% 40%;clip-path:polygon(2% 12%,18% 5%,37% 9%,55% 2%,77% 7%,96% 4%,99% 24%,97% 44%,100% 66%,96% 88%,79% 95%,58% 91%,40% 98%,22% 92%,3% 96%,0 75%,3% 55%,0 34%)}
 .column-toggle-icon{justify-self:end;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:52% 48% 54% 46% / 48% 54% 46% 52%;border:1.5px solid rgba(48,45,41,.32);background:rgba(255,253,250,.72);color:var(--ink);opacity:.82;transition:background .22s ease,border-color .22s ease,opacity .22s ease,transform .24s cubic-bezier(.34,1.56,.64,1);animation:column-hint-nudge 6s ease-in-out 1s infinite}
 .column-toggle-icon svg{width:12px;height:12px;display:block;transition:transform .28s cubic-bezier(.34,1.56,.64,1)}
 @keyframes column-hint-nudge{0%,16%,100%{transform:scale(1) rotate(0deg);box-shadow:0 0 0 0 transparent}6%{transform:scale(1.18) rotate(14deg);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 52%,transparent)}11%{transform:scale(.96) rotate(-4deg);box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 22%,transparent)}}
@@ -534,3 +534,7 @@ a.status-hero-text.is-news:hover,a.status-hero-text.is-news:focus-visible{text-d
 .zone-extra-foot{flex-direction:column;align-items:flex-start;justify-content:center}
 .zone-extra-foot>.zone-fact-line{white-space:normal;overflow:visible;text-overflow:clip}
 .heatmap-inspect-count{font-size:12px;line-height:1.5}
+
+/* Manually curated library: independent columns with static headings. */
+.library-heading{text-align:center;padding-top:2px}
+.library-content{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden}
