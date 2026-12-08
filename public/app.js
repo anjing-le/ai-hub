@@ -936,12 +936,15 @@ async function loadAllSnapshots() {
 
 function readInitialView() {
   const [module, item, ...rest] = location.hash.slice(1).split('/');
-  const selected = Object.hasOwn(modules, module) ? module : 'news';
+  let savedModule;
+  try { savedModule = sessionStorage.getItem('ai-hub:selected-module'); } catch {}
+  const selected = Object.hasOwn(modules, module) ? module : Object.hasOwn(modules, savedModule) ? savedModule : 'news';
   const match = !rest.length && modules[selected].items.find(([id]) => id === item);
   return { module: selected, item: match || null };
 }
 function navigate(module) {
   currentModule = Object.hasOwn(modules, module) ? module : 'news';
+  try { sessionStorage.setItem('ai-hub:selected-module', currentModule); } catch {}
   render(true);
   window.scrollTo(0, 0);
 }
