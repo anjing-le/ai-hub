@@ -599,14 +599,13 @@ a.status-hero-text.is-news:hover,a.status-hero-text.is-news:focus-visible{text-d
 .library-row:hover,.library-row:focus-visible{background:color-mix(in srgb,var(--accent) 15%,transparent)}
 .library-row:hover::after,.library-row:focus-visible::after{opacity:0}
 .library-row-main{display:flex;align-items:center;justify-content:center;gap:12px;max-width:100%;min-width:0}
-.library-icon{flex:none;width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:11px;background:color-mix(in srgb,var(--accent) 26%,var(--paper));color:#4e4941;transition:transform .22s cubic-bezier(.34,1.56,.64,1),background .2s ease}
+.library-icon{flex:none;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;background:transparent;color:#4e4941;transition:transform .22s cubic-bezier(.34,1.56,.64,1)}
 .library-icon.is-prompts{color:#4d6140}
 .library-icon.is-skills{color:#8a533e}
-.library-icon.is-tools,.library-icon.is-opensource{background:transparent;border-radius:9px}
-.library-icon svg{width:20px;height:20px;display:block}
-.library-icon.is-tools svg,.library-icon.is-opensource svg{width:32px;height:32px}
-.library-icon.is-img{background:transparent;overflow:visible}
-.library-icon.is-img img{width:32px;height:32px;object-fit:contain;display:block;mix-blend-mode:multiply}
+.library-icon svg{width:23px;height:23px;display:block}
+.library-icon.is-tools svg,.library-icon.is-opensource svg{width:26px;height:26px}
+.library-icon.is-img{overflow:visible}
+.library-icon.is-img img{width:28px;height:28px;object-fit:contain;display:block;mix-blend-mode:multiply}
 .library-row:hover .library-icon,.library-row:focus-visible .library-icon{transform:scale(1.1) rotate(-3deg)}
 .library-row-title-wrap{min-width:0}
 .library-row-title{display:inline-block;position:relative;isolation:isolate;max-width:100%;font-family:inherit;font-size:clamp(16px,2.25vh,19.5px);font-weight:600;line-height:1.35;letter-spacing:.02em;color:var(--ink);overflow-wrap:anywhere;transition:color .18s ease}
