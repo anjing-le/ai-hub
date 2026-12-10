@@ -578,7 +578,7 @@ a.status-hero-text.is-news:hover,a.status-hero-text.is-news:focus-visible{text-d
 .library-content{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden}
 
 /* Shared, quiet icon motion: same six-second beat as the expand hint. */
-.rank-medal-icon,.product-brand-icon,.contact-trigger img,.contact-trigger svg{
+.rank-medal-icon,.product-brand-icon,.contact-trigger img,.contact-trigger svg,.library-icon svg,.library-icon img{
   transform-box:fill-box;transform-origin:50% 60%;
   animation:hub-icon-nudge 6s ease-in-out 1s infinite;
 }
@@ -588,7 +588,7 @@ a.status-hero-text.is-news:hover,a.status-hero-text.is-news:focus-visible{text-d
   11%{transform:scale(.96) rotate(-4deg)}
 }
 @media(prefers-reduced-motion:reduce){
-  .rank-medal-icon,.product-brand-icon,.contact-trigger img,.contact-trigger svg,.traffic-flame,.flame-core,.flame-sheen{animation:none!important}
+  .rank-medal-icon,.product-brand-icon,.contact-trigger img,.contact-trigger svg,.library-icon svg,.library-icon img,.traffic-flame,.flame-core,.flame-sheen{animation:none!important}
 }
 
 /* Library icon + title rows: full-height even distribution, larger centered icon+title, smooth hover drawer with zero horizontal shift. */
