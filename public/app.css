@@ -165,13 +165,9 @@ button{font:inherit;color:inherit}button:focus-visible,a:focus-visible,[tabindex
 .status-hero.is-active .status-dot{background:#3aa652;box-shadow:0 0 0 4px rgba(58,166,82,.18)}
 .status-hero.is-active .status-hero-text:not(.is-news){color:#216b32}
 .status-hero.is-active .status-hero-note{color:#296c38}
-.status-hero.is-upcoming .status-dot{background:#22b65e;box-shadow:0 0 0 4px rgba(43,188,98,.2)}
-.status-hero.is-upcoming .status-hero-text{color:#107740}
-.status-hero.is-upcoming .status-hero-note{color:#277246;font-variant-numeric:tabular-nums}
-.status-hero.is-warn .status-dot{background:#d48b1f}
-.status-hero.is-warn .status-hero-text{color:#7c5211}
-.status-hero.is-expired .status-dot{background:#c96a4b}
-.status-hero.is-expired .status-hero-text{color:#853c24}
+.status-hero.is-upcoming .status-dot{background:#9957df;box-shadow:0 0 0 4px rgba(153,87,223,.16)}
+.status-hero.is-upcoming .status-hero-text{color:#8037bf}
+.status-hero.is-upcoming .status-hero-note{color:#74439c;font-variant-numeric:tabular-nums}
 
 /* Clean 2-line facts (Reset & Updates). */
 .zone-facts{display:grid;gap:clamp(2px,.55vh,6px);min-width:0}
@@ -243,11 +239,8 @@ button.hm-cell{cursor:pointer;transition:box-shadow .12s;touch-action:manipulati
 button.hm-cell:hover,button.hm-cell:focus-visible{z-index:2;outline:none;box-shadow:0 0 0 1.5px var(--ink)}
 button.hm-cell.is-selected{box-shadow:0 0 0 2px var(--ink)}
 .hm-cell.is-future{background:transparent;border:1px dashed rgba(48,45,41,.14)}
-.hm-cell.is-global,.hm-swatch.is-global{background:#66c275}
-.hm-cell.is-global.is-strong{background:#369e49}
-.hm-cell.is-banked,.hm-swatch.is-banked{background:#7cb0f7}
-.hm-cell.is-banked.is-strong{background:#4b89ee}
-.hm-cell.is-split,.hm-swatch.is-split{background:linear-gradient(135deg,#57b968 0 50%,#5a99f2 50% 100%)}
+.hm-cell.is-completed,.hm-swatch.is-completed{background:#66c275}
+.hm-cell.is-completed.is-strong{background:#369e49}
 .hm-cell.is-scheduled,.hm-swatch.is-scheduled{background:#a47cd9}
 .hm-cell{background-clip:padding-box}
 

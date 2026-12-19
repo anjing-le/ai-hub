@@ -1,4 +1,3 @@
-const dateKey = value => new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(value));
 const clock = value => new Intl.DateTimeFormat('zh-CN', {timeZone:'Asia/Shanghai',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(value));
 const typeLabel = type => type === 'banked' ? '重置卡' : type === 'global_and_banked' ? '全局 + 重置卡' : '全局重置';
 export function formatCountdown(ms) {
@@ -16,7 +15,7 @@ export function deriveAlertState(prod, freshness, nowMs) {
   const base = {activePending,activeElapsed,latest};
   const staleNote = freshness.isExpired ? ' · 数据待更新' : '';
   if (activePending) {
-    if (!Number.isFinite(end)) return {...base,tone:'warn',heroText:'有重置计划，时间待定',heroNote:`${typeLabel(schedule.resetType)}${staleNote}`};
+    if (!Number.isFinite(end)) return {...base,tone:'upcoming',heroText:'有重置计划，时间待定',heroNote:`${typeLabel(schedule.resetType)}${staleNote}`};
     const deadline = schedule.scheduleConstraint === 'deadline';
     const isWindow = !deadline && Number.isFinite(start) && start < end;
     const beforeWindow = isWindow && nowMs < start;
@@ -29,17 +28,20 @@ export function deriveAlertState(prod, freshness, nowMs) {
     const chance = known ? ` · ${confidence >= 0.99 ? '≥99%' : Math.floor(confidence * 100) + '%'}` : '';
     const label = typeLabel(schedule.resetType);
     const heroText = strong ? `${label}将至${chance}` : `${label}已排期${chance}`;
-    return {...base,tone:strong ? 'upcoming' : 'warn',heroText,
+    return {...base,tone:'upcoming',heroText,
       heroNote:`${timeText}（北京时间） · ${prefix} ${formatCountdown(target-nowMs)}${staleNote}`};
   }
   if (activeElapsed) {
     const elapsedTarget = Date.parse(activeElapsed.scheduleWindow?.endAt || '');
     const elapsedNote = Number.isFinite(elapsedTarget) && nowMs >= elapsedTarget
-      ? `预计 ${clock(elapsedTarget)}（北京时间） · 已过 ${formatCountdown(Math.floor((nowMs-elapsedTarget)/1000)*1000)} · 尚无完成确认`
+      ? `预计 ${clock(elapsedTarget)}（北京时间） · 已过 ${formatCountdown(Math.floor((nowMs-elapsedTarget)/1000)*1000)}`
       : '尚无完成确认，到点不代表已完成重置';
-    return {...base,tone:'warn',heroText:'预计时间已过，尚未确认重置',heroNote:`${elapsedNote}${staleNote}`};
+    return {...base,tone:'upcoming',heroText:'预计时间已到，等待确认',heroNote:`${elapsedNote}${staleNote}`};
   }
-  if (freshness.isExpired) return {...base,tone:'expired',heroText:'数据已过期，重置状态待核实',heroNote:''};
-  if (latest?.time && dateKey(latest.time) === dateKey(nowMs)) return {...base,tone:'active',heroText:latest.resetType === 'banked'?'今日已确认发放重置卡':'今日已确认重置',heroNote:''};
-  return {...base,tone:'idle',heroText:'今日暂无重置确认',heroNote:'暂无新的重置计划'};
+  const age = nowMs - Date.parse(latest?.time || '');
+  if (age >= 0 && age < 24 * 60 * 60 * 1000) {
+    const heroText = latest.resetType === 'banked' ? '重置卡已发放' : latest.resetType === 'global_and_banked' ? '全局已重置，重置卡已发放' : '全局重置已完成';
+    return {...base,tone:'active',heroText,heroNote:freshness.isExpired ? '数据待更新' : ''};
+  }
+  return {...base,tone:'idle',heroText:freshness.isExpired ? '数据待更新' : '暂无重置计划',heroNote:''};
 }

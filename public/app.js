@@ -354,11 +354,7 @@ function buildHeatmapModel(prod, nowMs) {
           cellKind = 'scheduled';
           intensity = 1;
         } else if (completed.length) {
-          const hasGlobal = completed.some(e => e.resetType === 'global' || e.resetType === 'global_and_banked');
-          const hasBanked = completed.some(e => e.resetType === 'banked' || e.resetType === 'global_and_banked');
-          if (hasGlobal && hasBanked) cellKind = 'split';
-          else if (hasBanked) cellKind = 'banked';
-          else cellKind = 'global';
+          cellKind = 'completed';
           intensity = completed.length >= 2 ? 2 : 1;
         }
       } else if (isFuture) {
@@ -460,9 +456,7 @@ function buildZoneExtra(key, prod, st, nowMs, isOpen) {
   extraHead.append(el('span', 'zone-extra-title', '近一年分布'));
 
   const legend = el('div', 'heatmap-legend');
-  const legendItems = key === 'codex'
-    ? [['is-global', '全局重置'], ['is-banked', '重置卡'], ['is-split', '全局+卡'], ['is-scheduled', '计划']]
-    : [['is-global', '全局重置'], ['is-scheduled', '计划']];
+  const legendItems = [['is-scheduled', '计划'], ['is-completed', '已完成']];
   for (const [cls, text] of legendItems) {
     const item = el('span', 'legend-item');
     item.append(el('span', `hm-swatch ${cls}`), document.createTextNode(text));

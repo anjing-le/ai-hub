@@ -114,7 +114,7 @@ function sanitizeRecord(cfg, raw) {
 
 function recordSortTime(rec) {
   if (rec.kind === 'reset_completed') {
-    return rec.announcedAt || rec.completedAt;
+    return rec.completedAt || rec.announcedAt;
   }
   return rec.scheduleWindow?.startAt || rec.announcedAt || rec.completedAt;
 }
@@ -124,7 +124,7 @@ function compactSummaryRecord(rec) {
   return {
     id: rec.id,
     resetType: rec.resetType,
-    time: rec.origin === 'operator' ? (rec.completedAt || rec.announcedAt) : (rec.announcedAt || rec.completedAt),
+    time: rec.completedAt || rec.announcedAt,
     announcedAt: rec.announcedAt,
     origin: rec.origin,
     plans: rec.scope.plans,
@@ -202,7 +202,7 @@ async function fetchProductData(cfg) {
     for (const s of linkedSchedules) {
       mergedScope = mergeScopes(mergedScope, s.scope);
     }
-    const time = comp.origin === 'operator' ? (comp.completedAt || comp.announcedAt) : (comp.announcedAt || comp.completedAt);
+    const time = comp.completedAt || comp.announcedAt;
     const fallbackPostUrl = comp.postUrl || linkedSchedules.find(s => s.postUrl)?.postUrl || null;
     events.push({
       id: comp.id.startsWith('manual:cl_') ? `manual:${time}` : comp.id,
@@ -269,10 +269,10 @@ async function fetchProductData(cfg) {
   // Latest completed signal across global or banked:
   const latestCompleted = [latestGlobal, latestBanked]
     .filter(Boolean)
-    .sort((a, b) => (Date.parse(b.announcedAt || b.completedAt || 0) || 0) - (Date.parse(a.announcedAt || a.completedAt || 0) || 0))[0] || null;
+    .sort((a, b) => (Date.parse(b.completedAt || b.announcedAt || 0) || 0) - (Date.parse(a.completedAt || a.announcedAt || 0) || 0))[0] || null;
 
   if (latestElapsedSchedule) {
-    const latestCompMs = Date.parse(latestCompleted?.announcedAt || latestCompleted?.completedAt || 0) || 0;
+    const latestCompMs = Date.parse(latestCompleted?.completedAt || latestCompleted?.announcedAt || 0) || 0;
     const elapsedMs = Date.parse(latestElapsedSchedule.announcedAt || latestElapsedSchedule.scheduleWindow?.endAt || 0) || 0;
     if (elapsedMs <= latestCompMs) latestElapsedSchedule = null;
   }
