@@ -393,11 +393,12 @@ function renderExtraInspect(stripNode, prod, events, isComplementary, complement
 
   stripNode.append(el('strong', 'heatmap-inspect-count', `${events.length} 条重置信号`));
   for (const event of events) {
-    const stateLabel = event.state === 'completed' ? '已完成' : '已排期';
+    const deadline = event.state !== 'completed' && event.scheduleConstraint === 'deadline';
+    const stateLabel = event.state === 'completed' ? '已完成' : event.state === 'elapsed' ? '已到期，待确认' : '已排期';
     const line = el('div', 'zone-fact-line');
     line.append(
       el('span', 'zone-line-muted', `${formatResetType(event.resetType)} · ${stateLabel} · `),
-      el('strong', 'zone-line-strong', `${formatSlashDateTime(event.time)} (北京时间)`)
+      el('strong', 'zone-line-strong', `${deadline ? '最晚于 ' : ''}${formatSlashDateTime(event.time)}${deadline ? ' 前' : ''} (北京时间)`)
     );
     stripNode.append(line);
   }

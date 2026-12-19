@@ -8,7 +8,7 @@ const fresh={isExpired:false};
 test('countdown rounds seconds, stays nonnegative and uses Beijing target',()=>{
  assert.equal(formatCountdown(3661000),'1小时01分01秒');assert.equal(formatCountdown(-1),'0小时00分00秒');
  const state=deriveAlertState(prod,fresh,target-1001);
- assert.equal(state.heroText,'有重置计划，尚未确认');assert.match(state.heroNote,/距预计重置 0小时00分02秒/);assert.match(state.heroNote,/12\/02 08:00/);
+ assert.equal(state.heroText,'全局重置已排期');assert.match(state.heroNote,/倒计时 0小时00分02秒/);assert.match(state.heroNote,/12\/02 08:00/);
 });
 test('exact endpoint and later wait for confirmation, never claim completion',()=>{
  for(const now of [target,target+1000])assert.equal(deriveAlertState(prod,fresh,now).heroText,'预计时间已过，尚未确认重置');
@@ -18,8 +18,8 @@ test('exact endpoint and later wait for confirmation, never claim completion',()
 });
 test('a schedule window counts to start then to end',()=>{
  const p={nextScheduled:{...schedule,scheduleWindow:{startAt:new Date(target).toISOString(),endAt:new Date(target+3600000).toISOString()}}};
- assert.match(deriveAlertState(p,fresh,target-1000).heroText,/尚未到预计时段/);assert.match(deriveAlertState(p,fresh,target-1000).heroNote,/距预计时段开始/);
- assert.equal(deriveAlertState(p,fresh,target).heroText,'预计时段内，尚未确认重置');assert.match(deriveAlertState(p,fresh,target).heroNote,/距预计时段结束/);assert.equal(deriveAlertState(p,fresh,target).tone,'warn');
+ assert.match(deriveAlertState(p,fresh,target-1000).heroText,/全局重置已排期/);assert.match(deriveAlertState(p,fresh,target-1000).heroNote,/距时段开始/);
+ assert.equal(deriveAlertState(p,fresh,target).heroText,'全局重置已排期');assert.match(deriveAlertState(p,fresh,target).heroNote,/距时段结束/);assert.equal(deriveAlertState(p,fresh,target).tone,'warn');
  assert.match(deriveAlertState(p,fresh,target+3600000).heroText,/尚未确认重置/);
 });
 test('expired snapshots retain known schedule with a clear freshness warning',()=>{
@@ -42,8 +42,27 @@ test('no confirmation means unknown occurrence, not proof of no reset; old compl
  assert.equal(deriveAlertState(previous,fresh,target).heroText,'今日暂无重置确认');
  assert.equal(deriveAlertState(previous,fresh,target).heroNote,'暂无新的重置计划');
  const earlier={latestCompleted:{time:new Date(target-1000).toISOString(),resetType:'global'},nextScheduled:{...schedule,scheduleWindow:{startAt:new Date(target+1000).toISOString(),endAt:new Date(target+3600000).toISOString()}}};
- assert.match(deriveAlertState(earlier,fresh,target).heroText,/有重置计划/);
+ assert.match(deriveAlertState(earlier,fresh,target).heroText,/全局重置已排期/);
  assert.equal(deriveAlertState({...earlier,nextScheduled:null},fresh,target).heroText,'今日已确认重置');
  assert.equal(deriveAlertState({latestCompleted:{time:new Date(target).toISOString(),resetType:'banked'}},fresh,target).heroText,'今日已确认发放重置卡');
  assert.match(deriveAlertState({}, {isExpired:true},target).heroText,/状态待核实/);
+});
+
+test('high-confidence deadline takes priority over window start; expiry is not completion',()=>{
+ const end=Date.parse('2026-12-20T00:00:00Z');
+ const nextScheduled={...schedule,confidence:0.99,scheduleConstraint:'deadline',
+   scheduleWindow:{startAt:new Date(end-3600000).toISOString(),endAt:new Date(end).toISOString()}};
+ const p={nextScheduled};
+ const now=end-16*3600000;
+ const state=deriveAlertState(p,fresh,now);
+ assert.equal(state.tone,'upcoming');
+ assert.equal(state.heroText,'全局重置将至 · ≥99%');
+ assert.match(state.heroNote,/最晚于 12\/20 08:00 前（北京时间） · 距最晚时间 16小时00分00秒/);
+ assert.equal(deriveAlertState(p,fresh,end).tone,'warn');
+ assert.equal(deriveAlertState(p,{isExpired:true},now).tone,'warn');
+ for(const confidence of [null,undefined,0.98,99,-1]){
+   const weak=deriveAlertState({nextScheduled:{...nextScheduled,confidence}},fresh,now);
+   assert.equal(weak.tone,'warn');
+   assert.doesNotMatch(weak.heroText,/≥99%/);
+ }
 });

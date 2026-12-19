@@ -17,12 +17,20 @@ export function deriveAlertState(prod, freshness, nowMs) {
   const staleNote = freshness.isExpired ? ' · 数据待更新' : '';
   if (activePending) {
     if (!Number.isFinite(end)) return {...base,tone:'warn',heroText:'有重置计划，时间待定',heroNote:`${typeLabel(schedule.resetType)}${staleNote}`};
-    const isWindow = Number.isFinite(start) && start < end;
+    const deadline = schedule.scheduleConstraint === 'deadline';
+    const isWindow = !deadline && Number.isFinite(start) && start < end;
     const beforeWindow = isWindow && nowMs < start;
     const target = beforeWindow ? start : end;
-    const prefix = beforeWindow ? '距预计时段开始' : isWindow ? '距预计时段结束' : schedule.scheduleConstraint === 'deadline' ? '距预计截止时间' : '距预计重置';
-    const timeText = isWindow ? `${clock(start)} ～ ${clock(end)}` : clock(end);
-    return {...base,tone:'warn',heroText:beforeWindow ? '有重置计划，尚未到预计时段' : isWindow ? '预计时段内，尚未确认重置' : '有重置计划，尚未确认',heroNote:`${prefix} ${formatCountdown(target-nowMs)} · 预计 ${timeText}（北京时间） · ${typeLabel(schedule.resetType)}${staleNote}`};
+    const prefix = deadline ? '距最晚时间' : beforeWindow ? '距时段开始' : isWindow ? '距时段结束' : '倒计时';
+    const timeText = deadline ? `最晚于 ${clock(end)} 前` : isWindow ? `预计 ${clock(start)} ～ ${clock(end)}` : `预计 ${clock(end)}`;
+    const {confidence} = schedule;
+    const known = Number.isFinite(confidence) && confidence >= 0 && confidence <= 1;
+    const strong = known && confidence >= 0.99 && !freshness.isExpired;
+    const chance = known ? ` · ${confidence >= 0.99 ? '≥99%' : Math.floor(confidence * 100) + '%'}` : '';
+    const label = typeLabel(schedule.resetType);
+    const heroText = strong ? `${label}将至${chance}` : `${label}已排期${chance}`;
+    return {...base,tone:strong ? 'upcoming' : 'warn',heroText,
+      heroNote:`${timeText}（北京时间） · ${prefix} ${formatCountdown(target-nowMs)}${staleNote}`};
   }
   if (activeElapsed) {
     const elapsedTarget = Date.parse(activeElapsed.scheduleWindow?.endAt || '');

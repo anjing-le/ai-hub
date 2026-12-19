@@ -100,6 +100,7 @@ function sanitizeRecord(cfg, raw) {
     handle: raw.source?.handle || raw.author?.handle || null,
     postUrl: raw.source?.url || null,
     detailUrl: resolveDetailUrl(cfg, raw),
+    confidence: Number.isFinite(raw.confidence) && raw.confidence >= 0 && raw.confidence <= 1 ? raw.confidence : null,
     schedulePrecision: raw.schedulePrecision ?? null,
     scheduleConstraint: raw.scheduleConstraint ?? null,
     scheduleWindow: raw.scheduleWindow
@@ -131,6 +132,7 @@ function compactSummaryRecord(rec) {
     modelIds: rec.scope.modelIds,
     postUrl: rec.postUrl,
     detailUrl: rec.detailUrl,
+    ...(rec.kind === 'reset_scheduled' ? {confidence: rec.confidence} : {}),
     schedulePrecision: rec.schedulePrecision,
     scheduleConstraint: rec.scheduleConstraint,
     scheduleWindow: rec.scheduleWindow
@@ -222,7 +224,7 @@ async function fetchProductData(cfg) {
   for (const sched of scheduleById.values()) {
     if (consumedScheduleIds.has(sched.id) || sched.scheduleState === 'fulfilled') continue;
     const state = sched.scheduleState === 'elapsed' ? 'elapsed' : 'pending';
-    const time = recordSortTime(sched);
+    const time = sched.scheduleConstraint === 'deadline' ? sched.scheduleWindow?.endAt || recordSortTime(sched) : recordSortTime(sched);
     if (
       state === 'elapsed' &&
       (!latestElapsedSchedule || Date.parse(time || 0) > Date.parse(latestElapsedSchedule.announcedAt || 0))
@@ -251,7 +253,10 @@ async function fetchProductData(cfg) {
 
   const latestGlobal = sanitizeRecord(cfg, statusRes.data.latestGlobal);
   const latestBanked = sanitizeRecord(cfg, statusRes.data.latestBanked);
-  const nextScheduled = sanitizeRecord(cfg, statusRes.data.nextScheduled);
+  const candidate = sanitizeRecord(cfg, statusRes.data.nextScheduled);
+  const nextScheduled = candidate?.kind === 'reset_scheduled' &&
+    (!candidate.scheduleState || candidate.scheduleState === 'pending') &&
+    !candidate.completionRecordId && !consumedScheduleIds.has(candidate.id) ? candidate : null;
 
   for (const topRec of [latestGlobal, latestBanked]) {
     if (!topRec) continue;

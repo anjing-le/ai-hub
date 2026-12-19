@@ -165,6 +165,9 @@ button{font:inherit;color:inherit}button:focus-visible,a:focus-visible,[tabindex
 .status-hero.is-active .status-dot{background:#3aa652;box-shadow:0 0 0 4px rgba(58,166,82,.18)}
 .status-hero.is-active .status-hero-text:not(.is-news){color:#216b32}
 .status-hero.is-active .status-hero-note{color:#296c38}
+.status-hero.is-upcoming .status-dot{background:#22b65e;box-shadow:0 0 0 4px rgba(43,188,98,.2)}
+.status-hero.is-upcoming .status-hero-text{color:#107740}
+.status-hero.is-upcoming .status-hero-note{color:#277246;font-variant-numeric:tabular-nums}
 .status-hero.is-warn .status-dot{background:#d48b1f}
 .status-hero.is-warn .status-hero-text{color:#7c5211}
 .status-hero.is-expired .status-dot{background:#c96a4b}
