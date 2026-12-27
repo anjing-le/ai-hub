@@ -21,7 +21,7 @@ export function buildPrimaryRankings(review, references, assembledAt = new Date(
   return {version:1,dataMode:'primary_source_reference',syncedAt:review.reviewedAt,assembledAt,displayTimeZone:'Asia/Shanghai',
     method:'Each direction follows one explicit primary leaderboard; no cross-source weights or alphabetic tie-breaking.',
     limitations:['Source rank is not an independent evaluation by this site. Source update date and review date are distinct.',
-      'Arena coding/text pages currently report 2026-11-22; fetched/reviewed today does not mean leaderboard updated today.',
+      'Arena source dates are recorded separately for each board and may predate review.',
       'Video follows the reviewed Megaton Video Index (updated 2026-11-03), not AA/Arena preference voting; Seedance 2.0 is fourth on that board.',
       'AA and Arena are manually reviewed snapshots; no scheduled scraping or authenticated commercial data integration has been enabled.',
       'Writing follows Arena Writing, Literature, & Language, not its Creative Writing filter or EQ-Bench; it is not a Chinese-writing overall ranking.',

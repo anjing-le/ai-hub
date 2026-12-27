@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "reviewedAt": "2026-12-02T07:28:57.946497Z",
+  "reviewedAt": "2026-12-27T03:09:32.321Z",
   "mode": "reviewed_public_pages",
   "note": "User requested one reviewed update. No scheduled scraping or API redistribution integration has been enabled. Page dates and review dates are separate.",
   "tracks": [
@@ -9,7 +9,7 @@
       "name": "编程开发",
       "sourceId": "arena",
       "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-      "sourceUpdatedOn": "2026-11-22",
+      "sourceUpdatedOn": "2026-12-23",
       "scope": "Arena Coding Index：代理真实编程任务表现；保留推理档位，初步结果另存标识。",
       "items": [
         {
@@ -17,8 +17,24 @@
           "priceModel": "Claude Fable 5.2"
         },
         {
+          "name": "Claude Opus 5.6 (High)",
+          "priceModel": "Claude Opus 5.6"
+        },
+        {
+          "name": "GPT-6.3 Astra (Max)",
+          "priceModel": "GPT-6.3 Astra"
+        },
+        {
           "name": "Claude Opus 5.5 (Max)",
           "priceModel": "Claude Opus 5.5"
+        },
+        {
+          "name": "Claude Sonnet 5.6 (Max)",
+          "priceModel": "Claude Sonnet 5.6"
+        },
+        {
+          "name": "GPT-6.3 Astra (Medium)",
+          "priceModel": "GPT-6.3 Astra"
         },
         {
           "name": "Claude Sonnet 5.5 (Max)",
@@ -26,36 +42,23 @@
         },
         {
           "name": "Gemini 4 Neon (xHigh)",
-          "priceModel": "Gemini 4 Neon",
-          "preliminary": true
-        },
-        {
-          "name": "Claude Opus 5.5 (High)",
-          "priceModel": "Claude Opus 5.5"
-        },
-        {
-          "name": "GPT-6.2 Astra (Max)",
-          "priceModel": "GPT-6.2 Astra"
-        },
-        {
-          "name": "Gemini 4 Carbon (High)",
-          "priceModel": "Gemini 4 Carbon"
-        },
-        {
-          "name": "GPT-6 Astra (Max)",
-          "priceModel": "GPT-6 Astra"
+          "priceModel": "Gemini 4 Neon"
         }
       ],
-      "checkedAt": "2026-12-01T14:02:01.309561Z"
+      "checkedAt": "2026-12-27T03:09:32.321Z"
     },
     {
       "id": "assistant",
       "name": "通用助理",
       "sourceId": "arena",
       "sourceUrl": "https://arena.ai/leaderboard/chat/text",
-      "sourceUpdatedOn": "2026-11-22",
+      "sourceUpdatedOn": "2026-12-24",
       "scope": "Arena Text Overall：匿名对比投票的日常对话偏好；不等同办公或知识正确率。",
       "items": [
+        {
+          "name": "GPT-6.3 Astra (Max)",
+          "priceModel": "GPT-6.3 Astra"
+        },
         {
           "name": "Gemini 4 Carbon (High)",
           "priceModel": "Gemini 4 Carbon"
@@ -73,8 +76,8 @@
           "priceModel": null
         },
         {
-          "name": "Claude Opus 5.5 (High)",
-          "priceModel": "Claude Opus 5.5"
+          "name": "Claude Fable 5.2 (Max)",
+          "priceModel": "Claude Fable 5.2"
         },
         {
           "name": "Claude Fable 5 (High)",
@@ -83,46 +86,42 @@
         {
           "name": "Claude Opus 4.6 (High)",
           "priceModel": null
-        },
-        {
-          "name": "Claude Fable 5.2 (Max)",
-          "priceModel": "Claude Fable 5.2"
         }
       ],
-      "checkedAt": "2026-12-01T14:02:01.309561Z"
+      "checkedAt": "2026-12-27T03:09:32.321Z"
     },
     {
       "id": "writing",
       "name": "写作",
       "sourceId": "arena",
       "sourceUrl": "https://arena.ai/leaderboard/chat/text/industry-writing-and-literature-and-language",
-      "sourceUpdatedOn": "2026-11-22",
+      "sourceUpdatedOn": "2026-12-24",
       "scope": "Arena Writing, Literature, & Language：写作、文学与语言请求的人类偏好分榜；不是纯创意写作、中文专项或客观正确率总榜。",
-      "checkedAt": "2026-12-02T07:28:57.946497Z",
+      "checkedAt": "2026-12-27T03:09:32.321Z",
       "items": [
         {
           "name": "Gemini 4 Carbon (High)"
         },
         {
+          "name": "GPT-6.3 Astra (Max)"
+        },
+        {
           "name": "Gemini 4 Argon (High)"
-        },
-        {
-          "name": "Claude Opus 5.5 (High)"
-        },
-        {
-          "name": "Claude Fable 5.2 (Max)"
-        },
-        {
-          "name": "Claude Fable 5 (High)"
         },
         {
           "name": "Gemini 4 Neon (xHigh)"
         },
         {
-          "name": "Claude Opus 4.6 (High)"
+          "name": "Claude Fable 5.2 (Max)"
         },
         {
-          "name": "Muse Wonder (Max)"
+          "name": "Claude Opus 5.5 (High)"
+        },
+        {
+          "name": "Claude Fable 5 (High)"
+        },
+        {
+          "name": "Gemini Helium (xHigh)"
         }
       ]
     },
@@ -142,13 +141,6 @@
           ]
         },
         {
-          "name": "GPT Image 2.5 Sunburst (max)",
-          "rankRange": [
-            2,
-            4
-          ]
-        },
-        {
           "name": "GPT Image 2.6 Flare (max)",
           "rankRange": [
             2,
@@ -156,50 +148,57 @@
           ]
         },
         {
-          "name": "MAI-Image-2.7",
+          "name": "GPT Image 2.5 Sunburst (max)",
           "rankRange": [
-            3,
-            5
+            2,
+            3
           ]
         },
         {
           "name": "GPT Image 2.5 Flare (max)",
           "rankRange": [
             4,
-            5
+            6
+          ]
+        },
+        {
+          "name": "Nano Banana 3",
+          "rankRange": [
+            3,
+            7
+          ]
+        },
+        {
+          "name": "MAI-Image-2.7",
+          "rankRange": [
+            4,
+            7
           ]
         },
         {
           "name": "GPT Image 2 (high)",
           "rankRange": [
             6,
-            6
+            8
           ]
         },
         {
-          "name": "Kling Image 4.0",
+          "name": "Muse Image 2",
           "rankRange": [
             7,
-            9
-          ]
-        },
-        {
-          "name": "Nano Banana 2.1",
-          "rankRange": [
-            7,
-            10
+            12
           ]
         }
       ],
-      "checkedAt": "2026-12-01T14:02:01.309561Z"
+      "checkedAt": "2026-12-27T03:09:32.321Z"
     },
     {
       "id": "video",
       "name": "生视频",
       "sourceId": "megaton-video",
-      "sourceUrl": "https://megaton.ai/leaderboard/best-models-2025",
+      "sourceUrl": "https://megaton.ai/leaderboard",
       "sourceUpdatedOn": "2026-11-03",
-      "scope": "Megaton V-Benchmark Video Index：固定提示词下的专业评审与技术检查，侧重遵循指令、物理、场景一致性等；与AA/Arena偏好票选口径不同，不是所有视频任务的统一冠军。页面路径仍含2025，采用页面明示的2026-11-03更新时间。",
+      "scope": "Megaton V-Benchmark Video Index：固定提示词下的专业评审与技术检查，侧重遵循指令、物理、场景一致性等；与AA/Arena偏好票选口径不同，不是所有视频任务的统一冠军。",
       "items": [
         {
           "name": "Seedance 2.5"
@@ -226,7 +225,7 @@
           "name": "Kling 3 Pro"
         }
       ],
-      "checkedAt": "2026-12-02T07:28:57.946497Z"
+      "checkedAt": "2026-12-27T03:09:32.321Z"
     }
   ]
 }
