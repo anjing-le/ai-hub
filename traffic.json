@@ -6,12 +6,12 @@
   "excludeBots": true,
   "windowStart": "2026-12-27T09:00:00.000Z",
   "windowEnd": "2026-12-28T09:00:00.000Z",
-  "generatedAt": "2026-12-28T09:30:05.064Z",
-  "expiresAt": "2026-12-28T12:30:05.064Z",
+  "generatedAt": "2026-12-28T09:49:58.995Z",
+  "expiresAt": "2026-12-28T12:49:58.995Z",
   "bucketMinutes": 60,
   "completeHours": true,
   "sampled": false,
-  "totalVisits": 0,
+  "totalVisits": 1,
   "hourly": [
     {
       "at": "2026-12-27T09:00:00.000Z",
@@ -95,7 +95,7 @@
     },
     {
       "at": "2026-12-28T05:00:00.000Z",
-      "visits": 0
+      "visits": 1
     },
     {
       "at": "2026-12-28T06:00:00.000Z",
