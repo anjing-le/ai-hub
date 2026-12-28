@@ -4,19 +4,15 @@
   "host": "ai-hub.anjing.cc",
   "metric": "visits",
   "excludeBots": true,
-  "windowStart": "2026-12-27T06:00:00.000Z",
-  "windowEnd": "2026-12-28T06:00:00.000Z",
-  "generatedAt": "2026-12-28T06:08:54.812Z",
-  "expiresAt": "2026-12-28T09:08:54.812Z",
+  "windowStart": "2026-12-27T07:00:00.000Z",
+  "windowEnd": "2026-12-28T07:00:00.000Z",
+  "generatedAt": "2026-12-28T07:29:00.415Z",
+  "expiresAt": "2026-12-28T10:29:00.415Z",
   "bucketMinutes": 60,
   "completeHours": true,
   "sampled": false,
   "totalVisits": 1,
   "hourly": [
-    {
-      "at": "2026-12-27T06:00:00.000Z",
-      "visits": 0
-    },
     {
       "at": "2026-12-27T07:00:00.000Z",
       "visits": 0
@@ -108,6 +104,10 @@
     {
       "at": "2026-12-28T05:00:00.000Z",
       "visits": 1
+    },
+    {
+      "at": "2026-12-28T06:00:00.000Z",
+      "visits": 0
     }
   ]
 }
