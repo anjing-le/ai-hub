@@ -13,7 +13,7 @@ test('primary boards preserve reviewed order, variants and provenance without sc
 });
 test('review time never replaces source update date and missing prices stay missing',()=>{
  const out=buildPrimaryRankings(review,refs,'2099-01-01T00:00:00Z');
- assert.equal(out.syncedAt,review.reviewedAt);assert.equal(out.tracks[1].sourceUpdatedOn,'2026-12-24');
+ assert.equal(out.syncedAt,review.reviewedAt);assert.equal(out.tracks[1].sourceUpdatedOn,'2026-12-28');
  const argon=out.tracks[1].items.find(x=>x.name.includes('Argon'));assert.equal(argon.apiPrice,null);
  assert.equal(out.tracks[2].checkedAt,review.tracks[2].checkedAt);assert.equal(out.tracks[4].items[0].name,review.tracks[4].items[0].name);
  assert.ok(out.tracks.slice(2).every(t=>t.items.every(x=>x.apiPrice===null)));

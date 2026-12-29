@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "reviewedAt": "2026-12-27T03:09:32.321Z",
+  "reviewedAt": "2026-12-29T08:47:29.543Z",
   "mode": "reviewed_public_pages",
   "note": "User requested one reviewed update. No scheduled scraping or API redistribution integration has been enabled. Page dates and review dates are separate.",
   "tracks": [
@@ -9,7 +9,7 @@
       "name": "编程开发",
       "sourceId": "arena",
       "sourceUrl": "https://arena.ai/leaderboard/agent/code",
-      "sourceUpdatedOn": "2026-12-23",
+      "sourceUpdatedOn": "2026-12-28",
       "scope": "Arena Coding Index：代理真实编程任务表现；保留推理档位，初步结果另存标识。",
       "items": [
         {
@@ -45,14 +45,14 @@
           "priceModel": "Gemini 4 Neon"
         }
       ],
-      "checkedAt": "2026-12-27T03:09:32.321Z"
+      "checkedAt": "2026-12-29T08:47:29.543Z"
     },
     {
       "id": "assistant",
       "name": "通用助理",
       "sourceId": "arena",
       "sourceUrl": "https://arena.ai/leaderboard/chat/text",
-      "sourceUpdatedOn": "2026-12-24",
+      "sourceUpdatedOn": "2026-12-28",
       "scope": "Arena Text Overall：匿名对比投票的日常对话偏好；不等同办公或知识正确率。",
       "items": [
         {
@@ -76,28 +76,28 @@
           "priceModel": null
         },
         {
-          "name": "Claude Fable 5.2 (Max)",
-          "priceModel": "Claude Fable 5.2"
-        },
-        {
           "name": "Claude Fable 5 (High)",
           "priceModel": null
         },
         {
-          "name": "Claude Opus 4.6 (High)",
-          "priceModel": null
+          "name": "Claude Fable 5.2 (Max)",
+          "priceModel": "Claude Fable 5.2"
+        },
+        {
+          "name": "Claude Opus 5.5 (High)",
+          "priceModel": "Claude Opus 5.5"
         }
       ],
-      "checkedAt": "2026-12-27T03:09:32.321Z"
+      "checkedAt": "2026-12-29T08:47:29.543Z"
     },
     {
       "id": "writing",
       "name": "写作",
       "sourceId": "arena",
       "sourceUrl": "https://arena.ai/leaderboard/chat/text/industry-writing-and-literature-and-language",
-      "sourceUpdatedOn": "2026-12-24",
+      "sourceUpdatedOn": "2026-12-28",
       "scope": "Arena Writing, Literature, & Language：写作、文学与语言请求的人类偏好分榜；不是纯创意写作、中文专项或客观正确率总榜。",
-      "checkedAt": "2026-12-27T03:09:32.321Z",
+      "checkedAt": "2026-12-29T08:47:29.543Z",
       "items": [
         {
           "name": "Gemini 4 Carbon (High)"
@@ -190,7 +190,7 @@
           ]
         }
       ],
-      "checkedAt": "2026-12-27T03:09:32.321Z"
+      "checkedAt": "2026-12-29T08:47:29.543Z"
     },
     {
       "id": "video",
@@ -225,7 +225,7 @@
           "name": "Kling 3 Pro"
         }
       ],
-      "checkedAt": "2026-12-27T03:09:32.321Z"
+      "checkedAt": "2026-12-29T08:47:29.543Z"
     }
   ]
 }
