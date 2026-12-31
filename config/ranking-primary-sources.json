@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "reviewedAt": "2026-12-29T08:47:29.543Z",
+  "reviewedAt": "2026-12-31T04:24:38.181Z",
   "mode": "reviewed_public_pages",
   "note": "User requested one reviewed update. No scheduled scraping or API redistribution integration has been enabled. Page dates and review dates are separate.",
   "tracks": [
@@ -45,7 +45,7 @@
           "priceModel": "Gemini 4 Neon"
         }
       ],
-      "checkedAt": "2026-12-29T08:47:29.543Z"
+      "checkedAt": "2026-12-31T04:24:38.181Z"
     },
     {
       "id": "assistant",
@@ -88,7 +88,7 @@
           "priceModel": "Claude Opus 5.5"
         }
       ],
-      "checkedAt": "2026-12-29T08:47:29.543Z"
+      "checkedAt": "2026-12-31T04:24:38.181Z"
     },
     {
       "id": "writing",
@@ -97,7 +97,7 @@
       "sourceUrl": "https://arena.ai/leaderboard/chat/text/industry-writing-and-literature-and-language",
       "sourceUpdatedOn": "2026-12-28",
       "scope": "Arena Writing, Literature, & Language：写作、文学与语言请求的人类偏好分榜；不是纯创意写作、中文专项或客观正确率总榜。",
-      "checkedAt": "2026-12-29T08:47:29.543Z",
+      "checkedAt": "2026-12-31T04:24:38.181Z",
       "items": [
         {
           "name": "Gemini 4 Carbon (High)"
@@ -165,7 +165,7 @@
           "name": "Nano Banana 3",
           "rankRange": [
             3,
-            7
+            6
           ]
         },
         {
@@ -183,14 +183,14 @@
           ]
         },
         {
-          "name": "Muse Image 2",
+          "name": "Qwen-Image-3.5",
           "rankRange": [
             7,
-            12
+            11
           ]
         }
       ],
-      "checkedAt": "2026-12-29T08:47:29.543Z"
+      "checkedAt": "2026-12-31T04:24:38.181Z"
     },
     {
       "id": "video",
@@ -225,7 +225,7 @@
           "name": "Kling 3 Pro"
         }
       ],
-      "checkedAt": "2026-12-29T08:47:29.543Z"
+      "checkedAt": "2026-12-31T04:24:38.181Z"
     }
   ]
 }
